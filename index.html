@@ -2126,7 +2126,7 @@ body.cta-away #upload-docs .flowfoot{bottom:-160px}
 div[style*="border:1px solid"],section[style*="border:1px solid"]{border:0!important;box-shadow:var(--shadow)!important}
 /* NESTED CARDS — a card that sits inside another card gets the lighter --shadow-nested (75% opacity, 75% tighter), at any depth.
    Parents keep the full --shadow. Page-level cards (landing, dashboard, underwriter header) are unaffected. */
-#app :is(.flowcard,.card,.newqcard,.dsec,.seg,.acc,.scard,.aoc,.subacc,.ownacc,.fcard,.idvbox,.rmcard,.ud-seg,.zd-card,.segment,.hbox,.disc-blk,.tbl-wrap,.et-wrap,.caltbl,.calside,.hist-card,.nq-card,#det-1,#det-2)
+#app :is(.flowcard.fc-card,.card,.newqcard,.dsec,.seg,.acc,.scard,.aoc,.subacc,.ownacc,.fcard,.idvbox,.rmcard,.ud-seg,.zd-card,.segment,.hbox,.disc-blk,.tbl-wrap,.et-wrap,.caltbl,.calside,.hist-card,.nq-card,#det-1,#det-2)
 :is(.card,.newqcard,.dsec,.seg,.acc,.scard,.aoc,.subacc,.ownacc,.sbox,.fcard,.idvbox,.rmcard,.ud-seg,.zd-card,.segment,.age-block,.hbox,.dinf,.rc,.ri,.disc-blk,.tbl-wrap,.et-wrap,.caltbl,.calside,.hist-card,.nq-card,.nq-chip,.stat-file,.rm-metric,.rec-warnbar,.itbtn,.evalbtn,.choice,.a4,#det-1,#det-2)
 {box-shadow:var(--shadow-nested)!important}
 #uwdetail .card #det-1,#uwdetail .card #det-2{box-shadow:var(--shadow-nested)!important}
@@ -2392,6 +2392,10 @@ b,strong{font-weight:600}
 #fleet-success .flowfoot{position:sticky;bottom:0;z-index:20;margin-top:auto}
 #fleet-success .fs-page{flex:1}
 .fs-step .d{font-size-adjust:none!important}
+/* "review" tone (sent to an Underwriter): same page, platform amber instead of green, no confetti */
+.fs-hero.review{background:#FFF3E3!important}
+.fs-hero.review .fs-tick circle{fill:#B26A00}
+.fs-hero.review .fs-tick .fs-ring{border-color:rgba(178,106,0,.35)}
 @media(max-width:1000px){.fs-cols{grid-template-columns:1fr}.fs-hero{flex-wrap:wrap}}
 
 /* =====================================================================================================================
@@ -2403,6 +2407,46 @@ b,strong{font-weight:600}
          .btn.ghost,.btn.ud-ol,.rm-close,.btn-close,.btn-reject-rec,.btn-ol,.ao-cta-edit,.ao-cta-cancel,.ao-cta-update,.viewbtn,.ud-guide) :is(svg,.msym,.ms),
 #landing .role.agent .go .msym,
 #rc-modal :is(.btn.primary,.btn.ghost) :is(svg,.msym,.ms){display:none!important}
+
+/* =====================================================================================================================
+   CARDS ON THE BASE SURFACE — platform-wide (Agent, Underwriter, Regional Manager), same approach as the Dashboard and the
+   Fleet Evaluated page. The big white page wrapper (.flowcard) is no longer a card: it is transparent, so every card inside it
+   sits directly on the grey surface with the full card shadow (--shadow). Grouping, order and gaps are unchanged.
+   • List pages (Evaluated Cases, Calendar, U/W and RM lists): the page title sits on the surface (moved out by the small script at
+     the end of <body>); the wrapper stays ONE white card (.fc-card) holding tabs, filters, table and pagination.
+   • Flow pages: the step tracker (.istep) and the breadcrumb / title bar (.subhead) each become their own card.
+   • Sticky bottom bars are unchanged (left edge = content edge, right edge = screen edge).
+   ===================================================================================================================== */
+#app .screen .flowcard{background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+#app .screen .flowcard > .flowbody{padding:0 0 20px;overflow:visible}
+/* list card: the wrapper keeps its card look */
+#app .screen .flowcard.fc-card{background:#fff!important;box-shadow:var(--shadow)!important;border-radius:20px!important}
+#app .screen .flowcard.fc-card > .flowbody{padding:20px}
+/* breadcrumb / title bar = its own card (the inline stepper sits on its right, see INLINE STEPPER) */
+#app .screen .flowcard > .subhead,#app #uwdetail > .subhead{background:#fff;border-bottom:0;border-radius:16px;padding:14px 20px;margin-bottom:20px;box-shadow:var(--shadow)}
+/* Vehicle Details: header, toolbar, table, pagination and note grouped in one card (same 24px rhythm as before) */
+#details .vd-card{display:flex;flex-direction:column;gap:24px}
+
+/* INLINE STEPPER — breadcrumb (left) and stepper (right) share one line in the breadcrumb card.
+   "Step 2 of 3" muted 12/500 · separator #BDBDBD · current step 12/600 ink · bars 40×4px, 6px apart:
+   current = Orange-500 (--brand) · completed = Orange-300 #FFD6C2 (shown lighter) · upcoming = #EEEEEE. */
+#app .screen .flowcard > .subhead{flex-wrap:wrap;row-gap:10px}
+#app .screen .subhead .istep{margin-left:auto;width:auto;display:flex;align-items:center;gap:16px;flex-wrap:nowrap;background:none;box-shadow:none;border-radius:0;padding:0}
+.istep .is-tx{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:16px;white-space:nowrap;font-size-adjust:none}
+.istep .is-n{color:var(--muted);font-weight:500}
+.istep .is-sep{color:#BDBDBD}
+.istep .is-cur{color:var(--ink2);font-weight:600}
+.istep .is-bars{display:inline-flex;align-items:center;gap:6px}
+.istep .is-bar{display:block;width:40px;height:4px;border-radius:100px;background:#EEEEEE}
+.istep .is-bar.done{background:#FFD6C2}
+.istep .is-bar.on{background:var(--brand)}
+
+/* Review Recommendations cards (ZD + every segment, every state): header -> description = 4px (platform type rule).
+   The Modify / Reset link sits in the title row; its button padding no longer adds height to the row, so the description
+   follows the header directly. The link keeps its size, position and click area. */
+#recommend :is(.seg-topbar,.zd-card-title-row){margin-bottom:0!important;padding-bottom:0!important;min-height:0!important;align-items:center!important}
+#recommend :is(.seg-topbar,.zd-card-title-row) .seg-action-link{margin-top:-10px!important;margin-bottom:-10px!important}
+#recommend :is(.seg-topbar,.zd-card-title-row) + .seg-subtitle{margin-top:4px!important}
 </style>
 </head>
 <body>
@@ -2426,32 +2470,32 @@ b,strong{font-weight:600}
 
 <!-- ===== LANDING ===== -->
 <div id="landing">
-  <div class="land-top"><div class="illogo"><svg class="il-svg" viewBox="0 0 171 30" role="img" aria-label="ICICI Lombard"><use href="#il-logo"/></svg></div></div>
+  <!-- no logo bar on the landing page: the ICICI Lombard header appears once the user enters a workspace -->
   <div class="land-body">
     <div class="ey">FLEET MANAGEMENT SYSTEM</div>
     <h1>Choose your workspace</h1>
-    <p class="lead">Select a flow to continue. Each role has a tailored journey — start with the Agent workspace to generate quotes and book policies.</p>
-    <div class="land-hint"><span class="msym">laptop_mac</span><span>Best experienced on a laptop &mdash; this journey is designed for a larger screen.</span></div>
+    <p class="lead">Select a workspace to continue. Each role has a dedicated workflow. Start with Agent Flow to generate fleet quotes and book policies.</p>
+    <div class="land-hint"><span class="msym">laptop_mac</span><span>For the best experience, use a laptop. This workflow is designed for larger screens.</span></div>
     <div class="roles">
       <button class="role agent" onclick="enterAgent()">
         <span class="ptag">Primary</span>
         <div class="ricon"><span class="msym">group</span></div>
-        <h3>Agent Flow</h3><p>Generate bulk fleet quotes, validate vehicle data, configure plans and book policies.</p>
-        <div class="cta"><span class="go">Enter workspace <span class="msym">arrow_forward</span></span></div>
+        <h3>Agent Flow</h3><p>Generate bulk fleet quotes, validate vehicle details, configure plans, and book policies.</p>
+        <div class="cta"><span class="go">Enter workspace <span class="msym">chevron_right</span></span></div>
       </button>
       <button class="role uw" onclick="enterUnderwriter()">
         <div class="ricon"><span class="msym">verified_user</span></div>
-        <h3>Underwrite Flow</h3><p>Risk assessment, referrals and quote approvals for submitted fleet evaluations.</p>
-        <div class="cta"><span class="go">Enter workspace <span class="msym">arrow_forward</span></span></div>
+        <h3>Underwrite Flow</h3><p>Assess risks, review referrals, and approve quotes for submitted fleet evaluations.</p>
+        <div class="cta"><span class="go">Enter workspace <span class="msym">chevron_right</span></span></div>
       </button>
       <button class="role rm" onclick="enterRM()">
         <div class="ricon"><span class="msym">handshake</span></div>
-        <h3>Regional Manager Flow</h3><p>Enter commission values for pending fleet cases and submit for approval.</p>
-        <div class="cta"><span class="go">Enter workspace <span class="msym">arrow_forward</span></span></div>
+        <h3>Regional Manager Flow</h3><p>Set commission values for pending fleet cases and submit them for approval.</p>
+        <div class="cta"><span class="go">Enter workspace <span class="msym">chevron_right</span></span></div>
       </button>
     </div>
   </div>
-  <div class="land-foot">ICICI Lombard · Fleet Management System — interactive prototype</div>
+  <div class="land-foot">ICICI Lombard Fleet Management System | Interactive Prototype</div>
 </div>
 
 <!-- ===== APP ===== -->
@@ -2786,9 +2830,10 @@ b,strong{font-weight:600}
       <!-- VEHICLE DETAILS (flow card — matched to spec) -->
       <section class="screen" id="details">
         <div class="flowcard">
-          <div class="subhead"><svg class="back" onclick="go('upload')" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg><nav class="bc" aria-label="Breadcrumb"><button class="bc-lk" onclick="go('upload')">New Quotes</button><span class="bc-sep">/</span><span class="cur">Vehicle Details</span></nav></div>
+          <div class="subhead"><svg class="back" onclick="go('upload')" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg><nav class="bc" aria-label="Breadcrumb"><button class="bc-lk" onclick="go('upload')">New Quotes</button><span class="bc-sep">/</span><span class="cur">Vehicle Details</span></nav><div class="istep" id="istep-details"></div></div>
           <div class="flowbody">
-            <div class="istep" id="istep-details"></div>
+            <!-- one card: header, toolbar, table, pagination and note stay grouped on the base surface -->
+            <div class="card pad vd-card">
             <div class="steprow"><div class="stepic"><span class="msym">local_shipping</span></div><div>
               <div style="display:flex;align-items:center;gap:16px"><span style="font-size:20px;font-weight:700">Vehicle details</span><span class="count-pill" id="vd-count">100</span></div>
               <div class="sub" style="margin-top:4px">The vehicle details below are sourced from VAHAN. Please review and correct any discrepancies to ensure the information is accurate.</div>
@@ -2804,6 +2849,7 @@ b,strong{font-weight:600}
             </div>
             <div class="pager" id="vd-pager"></div>
             <div class="notebar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span><b>Note:</b> If vehicle data is missing or incorrect, and you make changes, you may be required to upload supporting documents after the fleet is approved.</span></div>
+            </div>
           </div>
           <div class="flowfoot"><button class="btn ghost" onclick="go('upload')">Save and exit</button><button class="btn primary" data-go="plan">Proceed to Plan selection</button></div>
         </div>
@@ -2812,9 +2858,8 @@ b,strong{font-weight:600}
       <!-- PLAN (flow card) -->
       <section class="screen" id="plan">
         <div class="flowcard">
-          <div class="subhead"><svg class="back" onclick="go('details')" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg><nav class="bc" aria-label="Breadcrumb"><button class="bc-lk" onclick="go('upload')">New Quotes</button><span class="bc-sep">/</span><button class="bc-lk" onclick="go('details')">Vehicle Details</button><span class="bc-sep">/</span><span class="cur">Plan Selection</span></nav></div>
+          <div class="subhead"><svg class="back" onclick="go('details')" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg><nav class="bc" aria-label="Breadcrumb"><button class="bc-lk" onclick="go('upload')">New Quotes</button><span class="bc-sep">/</span><button class="bc-lk" onclick="go('details')">Vehicle Details</button><span class="bc-sep">/</span><span class="cur">Plan Selection</span></nav><div class="istep" id="istep-plan"></div></div>
           <div class="flowbody">
-            <div class="istep" id="istep-plan"></div>
 
             <!-- Choose Insurance Type -->
             <div class="card pad" style="display:flex;flex-direction:column;gap:16px">
@@ -2879,8 +2924,8 @@ b,strong{font-weight:600}
       <!-- QUOTE (flow card) -->
       <section class="screen" id="quote">
         <div class="flowcard">
+          <div class="subhead"><svg class="back" onclick="go('upload')" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg><nav class="bc" aria-label="Breadcrumb"><button class="bc-lk" onclick="go('upload')">New Quotes</button><span class="bc-sep">/</span><span class="cur">Quote List</span></nav><div class="istep" id="istep-quote"></div></div>
           <div class="flowbody">
-            <div class="istep" id="istep-quote"></div>
 
             <!-- Summary -->
             <div class="card pad">
@@ -2988,14 +3033,14 @@ b,strong{font-weight:600}
             <div class="fs-confetti" id="fs-confetti" aria-hidden="true"></div>
             <div class="fs-tick" id="fs-tick" aria-hidden="true"></div>
             <div class="fs-hero-tx">
-              <div class="dtitle">Fleet Evaluated and Sent for Commission Finalization</div>
-              <div class="dsub">Congratulations! The fleet has been evaluated. The Regional Manager will soon contact you to finalize the commission.</div>
+              <div class="dtitle" id="fs-title">Fleet Evaluated and Sent for Commission Finalization</div>
+              <div class="dsub" id="fs-desc">Congratulations! The fleet has been evaluated. The Regional Manager will soon contact you to finalize the commission.</div>
             </div>
           </div>
           <div class="fs-cols">
             <div class="dsec">
-              <div class="dsechd"><span class="sic"><span class="msym">fact_check</span></span><span class="stt">Evaluation summary</span></div>
-              <div class="fs-rows">
+              <div class="dsechd"><span class="sic"><span class="msym">fact_check</span></span><span class="stt" id="fs-sumttl">Evaluation summary</span></div>
+              <div class="fs-rows" id="fs-rows">
                 <div class="fs-row"><span class="l">Fleet ID</span><span class="v" id="fs-fid">FMS_1111</span></div>
                 <div class="fs-row"><span class="l">Total vehicles</span><span class="v mono" id="fs-veh">100</span></div>
                 <div class="fs-row"><span class="l">Requested discount</span><span class="v mono" id="fs-disc">&mdash;</span></div>
@@ -3005,14 +3050,14 @@ b,strong{font-weight:600}
             </div>
             <div class="dsec">
               <div class="dsechd"><span class="sic"><span class="msym">route</span></span><span class="stt">What happens next</span></div>
-              <ol class="fs-steps">
+              <ol class="fs-steps" id="fs-steps">
                 <li class="fs-step done"><span class="fs-dot"><span class="msym">check</span></span><div><div class="t">Fleet evaluated</div><div class="d">Completed just now</div></div></li>
                 <li class="fs-step now"><span class="fs-dot"></span><div><div class="t">Commission finalization <span class="st amber">In progress</span></div><div class="d">Your Regional Manager will contact you shortly.</div></div></li>
                 <li class="fs-step"><span class="fs-dot"></span><div><div class="t">Quote generated</div><div class="d">Your quote is generated once the commission is finalized.</div></div></li>
               </ol>            </div>
           </div>
         </div>
-        <div class="flowfoot">
+        <div class="flowfoot" id="fs-foot">
           <button class="btn ghost" type="button" onclick="go('dashboard')">Go to Dashboard</button>
           <button class="btn primary" type="button" onclick="approveAnother()">Evaluate another fleet</button>
         </div>
@@ -3964,10 +4009,13 @@ document.getElementById('brk').innerHTML=brk.map(b=>`<div class="brkrow"><span c
 
 /* icon stepper */
 const STEPS=[['Vehicle details','M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M5 11h14v5H5zM7.5 13.5h.01M16.5 13.5h.01M6 16v1.5M18 16v1.5'],['Plan Selection','M11 6h9M11 12h9M11 18h9M4 5.5l1.3 1.3L7.5 4.5M4 11.5l1.3 1.3L7.5 10.5M4 17.5l1.3 1.3L7.5 16.5'],['Book Policy','M6 2h9l3 3v15a1 1 0 0 1-1.4.9L15 20l-2 1-2-1-2 1-2-1-1.6.9A1 1 0 0 1 6 20zM9 8h6M9 12h6M9 16h3']];
-function istep(active){return STEPS.map((s,i)=>{const n=i+1;const st=n<active?'done':n===active?'active':'todo';const dot=st==='done'?'<span class="msym">check</span>':n;const ln=i<2?`<span class="ln${n<active?' fill':''}"></span>`:'';return `<div class="s ${st}"><span class="dot ${st}">${dot}</span><span class="lb ${st}">${s[0]}</span></div>${ln}`;}).join('');}
-document.getElementById('istep-details').innerHTML=istep(1);
-document.getElementById('istep-plan').innerHTML=istep(2);
-document.getElementById('istep-quote').innerHTML=istep(3);
+/* Inline stepper (sits on the right of the breadcrumb bar): "Step 2 of 3 · Plan Selection" + one short bar per step.
+   current = Orange-500, completed = lighter (Orange-300), upcoming = #EEEEEE */
+function istep(active){
+  var bars=STEPS.map(function(s,i){var n=i+1,st=n<active?'done':n===active?'on':'todo';return '<i class="is-bar '+st+'" title="'+s[0]+(st==='done'?' · completed':'')+'"></i>';}).join('');
+  return '<span class="is-tx"><span class="is-n">Step '+active+' of '+STEPS.length+'</span><span class="is-sep" aria-hidden="true">&middot;</span><span class="is-cur">'+STEPS[active-1][0]+'</span></span><span class="is-bars" aria-hidden="true">'+bars+'</span>';
+}
+[['istep-details',1],['istep-plan',2],['istep-quote',3]].forEach(function(p){var el=document.getElementById(p[0]);if(!el)return;el.innerHTML=istep(p[1]);el.setAttribute('role','group');el.setAttribute('aria-label','Step '+p[1]+' of '+STEPS.length+', '+STEPS[p[1]-1][0]);});
 
 /* labels become spans so the text can fold away; every item keeps an accessible name and a hover label */
 (function(){document.querySelectorAll('#nav button:not(.collapse)').forEach(function(b){var t=null;b.childNodes.forEach(function(n){if(n.nodeType===3&&n.textContent.trim())t=n;});
@@ -4064,7 +4112,7 @@ function nqAdd(files){
 function nqFetch(){
   var up=nqFiles.some(function(f){return f.status==='up';}),ok=nqFiles.some(function(f){return f.status==='ok';});
   if(up||!ok)return;
-  analyse(['Reading file','Fetching VAHAN details','Fetching insurance details','Preparing table'],'This only takes a moment. Please don’t refresh or close this page.',function(){
+  analyse(['Reading file','Fetching VAHAN details','Fetching insurance details'],'This only takes a moment. Please don’t refresh or close this page.',function(){
     if(document.getElementById('upload').classList.contains('on')){go('details');window.scrollTo(0,0);}
   },5000);
 }
@@ -4703,7 +4751,8 @@ function udShow(id,trig){var m=document.getElementById(id);udTrig=trig||document
 function udHide(id){var m=document.getElementById(id);if(!m.classList.contains('on'))return;m.classList.remove('on');if(!document.querySelector('.rc-mask.on'))document.body.style.overflow='';if(udTrig&&document.body.contains(udTrig))udTrig.focus();udTrig=null;}
 function udGuideOpen(b){udShow('ud-guide',b);}
 function udGuideClose(){udHide('ud-guide');}
-function udSubmitOpen(){if(!udAllMet()||udLocked)return;udShow('ud-confirm',document.getElementById('ud-submit'));}
+/* Submit goes straight to authentication (the "Ready to verify your documents?" confirmation was removed) */
+function udSubmitOpen(){if(!udAllMet()||udLocked)return;udConfirmGo();}
 function udConfirmClose(){udHide('ud-confirm');}
 function udOutcomeClose(){udHide('ud-outcome');}
 document.addEventListener('keydown',function(e){
@@ -4716,24 +4765,26 @@ function udOutcome(key){
   var o=UD_OUT[key];document.getElementById('ud-oic').className='rc-ic lg '+o.ic;document.querySelector('#ud-oic .msym').textContent=o.icon;
   document.getElementById('ud-otitle').textContent=o.t;document.getElementById('ud-obody').textContent=o.b;udShow('ud-outcome',document.getElementById('ud-submit'));
 }
-/* Submit → authenticate every uploaded row once (random 5–10s each) → outcome */
+/* Submit → the platform's standard loading pop-up (analyse: "Reading documents…" → "Authenticating documents…" → "Almost complete…", 5s)
+   → every uploaded row is verified → full-page confirmation (#fleet-success, green), never a pop-up:
+   Documents verified · Commission finalization (in progress) · Quote generated */
 function udConfirmGo(){
   udHide('ud-confirm');udLocked=true;udStates[udCur].locked=true;
-  var b=document.getElementById('ud-submit');b.disabled=true;b.innerHTML='<span class="msym spin">progress_activity</span>Authenticating…';
-  document.getElementById('ud-loader').classList.add('on');document.body.style.overflow='hidden';
+  var b=document.getElementById('ud-submit');b.disabled=true;b.textContent='Authenticating…';
   var pend=[];
   Object.keys(udSegs).forEach(function(k){var s=udSegs[k];s.rows.forEach(function(r){if(udDone(r,s.mandatory)&&r.auth==='pending'){r.auth='authenticating';pend.push(r);}});});
   udRender();
-  var left=pend.length;
-  function fin(){
-    document.getElementById('ud-loader').classList.remove('on');document.body.style.overflow='';
-    var bad=0;Object.keys(udSegs).forEach(function(k){udSegs[k].rows.forEach(function(r){if(r.auth!=='approved')bad++;});});
-    b.innerHTML='<span class="msym">check_circle</span>Submitted';
-    if(bad>0){udOutcome('review');return;}
-    udOutcome(Math.random()<0.5?'ready':'commission');
-  }
-  if(!left){fin();return;}
-  pend.forEach(function(r){setTimeout(function(){r.auth=Math.random()<0.72?'approved':'rejected';left--;udRender();if(left===0)fin();},5000+Math.random()*5000);});
+  analyse(['Reading documents','Authenticating documents'],'This only takes a moment. Please don’t refresh or close this page.',function(){
+    /* documents always pass: the fleet goes straight to commission finalization (no Underwriter step from here) */
+    pend.forEach(function(r){r.auth='approved';});
+    udRender();
+    b.textContent='Submitted';
+    var fid=(typeof PEND!=='undefined'&&PEND[udCur])?'FMS_'+PEND[udCur][0]:undefined;
+    fsShow({tone:'success',nav:'evaluated',id:fid,
+      title:'Documents Verified and Sent for Commission Finalization',
+      desc:'Congratulations! All documents have been verified. The Regional Manager will soon contact you to finalize the commission.',
+      steps:[{s:'done',t:'Documents verified',d:'Completed just now'},FS_STEP_COMMISSION,FS_STEP_QUOTE]});
+  },5000);
 }
 
 
@@ -5040,19 +5091,25 @@ function uwSubmit(){
   var fid=((fs&&fs.textContent)||'FMS_1111').replace(/^\s*Fleet ID:\s*/,'').trim();
   var cps=basic?[1]:[2,1],total=0,approved=0,lc=0;
   cps.forEach(function(n){total+=UWS_CP[n].veh;lc+=UWS_CP[n].lc;if(dec[n]==='ap')approved+=UWS_CP[n].veh;});
-  var row=function(l,r){return '<div class="appr-row"><span class="l">'+l+'</span><span class="r">'+r+'</span></div>';};
-  var rows=row('Fleet ID',fid)
-    +row('Vehicles approved',approved+' of '+total)
-    +row('Loss cost (entire fleet)','\u20b9'+lc.toLocaleString('en-IN'))
-    +row('Evaluated on',uwsStamp());
-  document.getElementById('uws-det').innerHTML=rows;
-  document.getElementById('uws-body').textContent=basic
-    ?'Your decision has been recorded. The remark will be shared with the Agent and Relationship Manager via email.'
-    :'Your decisions have been recorded. Remarks will be shared with the respective Agents and Relationship Managers via email.';
-  document.getElementById('uws-tick').innerHTML='<svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg"><circle class="appr-circle" cx="26" cy="26" r="24"/><path class="appr-check" d="M15 27l7 7 15-16"/></svg>';
-  document.getElementById('uws-modal').classList.add('on');document.body.style.overflow='hidden';
-  setTimeout(function(){var b=document.querySelector('#uws-modal .btn.primary');if(b)b.focus();},30);
+  /* full-page confirmation (same page and design language as the Agent's Fleet Evaluated page), not a pop-up */
+  var steps=approved>0
+    ?[{s:'done',t:'Fleet evaluated',d:'Completed just now'},
+      {s:'now',t:'Commission finalization',pill:'In progress',d:'The Regional Manager will set commission values for the approved vehicles.'},
+      {s:'',t:'Quote generated',d:'The Agent receives the quote once the commission is finalized.'}]
+    :[{s:'done',t:'Fleet evaluated',d:'Completed just now'},
+      {s:'now',t:'Agent notified',pill:'In progress',d:'The Agent receives your remarks by email.'}];
+  fsShow({tone:'success',nav:'uw-pending',
+    title:'Fleet Evaluation Submitted',
+    desc:basic
+      ?'Your decision has been recorded. The remark will be shared with the Agent and Regional Manager via email.'
+      :'Your decisions have been recorded. Remarks will be shared with the respective Agents and Regional Managers via email.',
+    sumTitle:'Evaluation summary',
+    rows:[['Fleet ID',fid],['Vehicles approved',approved+' of '+total],['Loss cost (entire fleet)','\u20b9'+lc.toLocaleString('en-IN')],['Evaluated on',uwsStamp()]],
+    steps:steps,
+    actions:[{label:'View other cases',kind:'primary',fn:'uwsDone()'}]});
 }
+/* "View other cases" on the confirmation page: fresh decision form next time, back to the Pending list */
+function uwsDone(){uwdReset();go('uw-pending');window.scrollTo(0,0);}
 function uwdReset(){
   [1,2].forEach(function(n){dec[n]=null;});
   document.querySelectorAll('#uwdetail .rg .ro').forEach(function(r){r.className='ro';var i=r.querySelector('input');if(i)i.checked=false;});
@@ -5546,16 +5603,22 @@ function rmSubmit(){
   });
   var fin=appr?Math.round(wsum/appr*100)/100:0;   /* commission and discount, each weighted by the approved vehicles in its segment */
   var disc=appr?Math.round(dsum/appr*100)/100:0;
-  var row=function(l,r){return '<div class="appr-row"><span class="l">'+l+'</span><span class="r">'+r+'</span></div>';};
-  document.getElementById('rms-det').innerHTML=row('Fleet ID',kv('Evaluation ID')||'FMS_1111')
-    +row('Fleet type',kv('Fleet Type')||'—')
-    +row('Vehicles approved',appr+' of '+total)
-    +row('Final discount',disc+'%')
-    +row('Final commission',fin+'%')
-    +row('Submitted on',uwsStamp());
-  document.getElementById('rms-tick').innerHTML='<svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg"><circle class="appr-circle" cx="26" cy="26" r="24"/><path class="appr-check" d="M15 27l7 7 15-16"/></svg>';
-  document.getElementById('rms-modal').classList.add('on');document.body.style.overflow='hidden';
-  setTimeout(function(){var b=document.querySelector('#rms-modal .btn.primary');if(b)b.focus();},30);
+  /* full-page confirmation (same page and design language as the Agent's Fleet Evaluated page), not a pop-up */
+  fsShow({tone:'success',nav:'rm-pending',
+    title:'Fleet Approved',
+    desc:'Commission values have been saved. The fleet is approved and ready for sourcing.',
+    sumTitle:'Commission summary',
+    rows:[['Fleet ID',kv('Evaluation ID')||'FMS_1111'],['Fleet type',kv('Fleet Type')||'Exclusive Fleet'],['Vehicles approved',appr+' of '+total],
+          ['Final discount',disc+'%'],['Final commission',fin+'%'],['Submitted on',uwsStamp()]],
+    steps:[{s:'done',t:'Fleet evaluated',d:'Approved by the Underwriter'},
+           {s:'done',t:'Commission finalized',d:'Completed just now'},
+           {s:'done',t:'Quote generated',d:'Shared with the Agent to book policies.'}],   /* the quote is generated instantly once commission is entered */
+    actions:[{label:'View other cases',kind:'primary',fn:'rmsDone()'}]});
+}
+/* "View other cases" on the confirmation page: fresh commission form next time, back to the Pending list */
+function rmsDone(){
+  [].forEach.call(document.querySelectorAll('#rmdetail .rm-comm'),function(i){if(!i.dataset.rej)i.value='';});
+  rmValidate();go('rm-pending');window.scrollTo(0,0);
 }
 function rmsClose(){
   var m=document.getElementById('rms-modal');if(!m.classList.contains('on'))return;
@@ -6373,27 +6436,66 @@ function approvalSummary() {
   var zd = (zdFinal !== null && zdFinal !== undefined) ? Number(zdFinal) : Number(zdRecommended);
   return { id: FLEET_ID, vehicles: zdTotalCount, avg: avg, zd: zd, zdVeh: Math.ceil(zdEligibleCount * zd / 100) };
 }
-/* Fleet qualified -> full-page confirmation (screen #fleet-success) instead of the old pop-up */
+/* ===== Full-page confirmation (screen #fleet-success) — one page, used by every "fleet moves on" outcome =====
+   fsShow(cfg): cfg.tone 'success' (green + confetti) | 'review' (amber, no confetti) · cfg.title · cfg.desc · cfg.steps [{s:'done'|'now'|'', t, d, pill}]
+   · cfg.nav = left-nav item to keep selected · cfg.id = fleet ID. Fleet details come from the fleet's current figures. */
 function fsMoney(n){ return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN'); }
-function approveFleet() {
-  var s = approvalSummary();
-  document.getElementById('fs-fid').textContent = s.id;
-  document.getElementById('fs-veh').textContent = s.vehicles;
-  document.getElementById('fs-disc').textContent = s.avg + '%';
-  document.getElementById('fs-zd').textContent = s.zd + '% (' + s.zdVeh + ' vehicles)';
-  /* same B2C price figures as the plan / recommendation footers */
-  var f = null; try { f = (typeof recPriceLast !== 'undefined' && recPriceLast) || window.planLast; } catch (e) { f = window.planLast; }
-  if (f) {
-    document.getElementById('fs-prem').textContent = fsMoney(f.net);
-    document.getElementById('fs-sav').textContent = fsMoney(f.sav);
-    document.getElementById('fs-save-chip').hidden = !(f.sav > 0);
+function fsSummary(id) {
+  var s = null; try { s = approvalSummary(); } catch (e) { s = null; }
+  if (!s || !s.avg) {   /* no recommendation run yet in this session -> the fleet's plan figures */
+    var zd = (typeof zdRecommended !== 'undefined') ? Number(zdRecommended) : 90;
+    var tot = (typeof zdTotalCount !== 'undefined') ? zdTotalCount : 100, el = (typeof zdEligibleCount !== 'undefined') ? zdEligibleCount : 92;
+    s = { id: FLEET_ID, vehicles: tot, avg: (window.planLast && window.planLast.disc) || 21, zd: zd, zdVeh: Math.ceil(el * zd / 100) };
   }
-  var ev = document.getElementById('q-evid'); if (ev) ev.textContent = s.id;
+  if (id) s.id = id;
+  return s;
+}
+function fsShow(cfg) {
+  var s = fsSummary(cfg.id);
+  document.getElementById('fs-title').textContent = cfg.title;
+  document.getElementById('fs-desc').textContent = cfg.desc;
+  document.getElementById('fs-steps').innerHTML = cfg.steps.map(function (st) {
+    var dot = st.s === 'done' ? '<span class="fs-dot"><span class="msym">check</span></span>' : '<span class="fs-dot"></span>';
+    var pill = st.pill ? ' <span class="st amber">' + st.pill + '</span>' : '';
+    return '<li class="fs-step' + (st.s ? ' ' + st.s : '') + '">' + dot + '<div><div class="t">' + st.t + pill + '</div><div class="d">' + st.d + '</div></div></li>';
+  }).join('');
+  /* summary card: cfg.rows = [[label, value(html), extraClass?]]; default = the Agent's fleet figures */
+  var rows = cfg.rows;
+  if (!rows) {
+    var f = null; try { f = (typeof recPriceLast !== 'undefined' && recPriceLast) || window.planLast; } catch (e) { f = window.planLast; }
+    var price = f ? ((f.sav > 0 ? '<span class="fs-chip">Saved <span class="mono">' + fsMoney(f.sav) + '</span></span>' : '') + '<span class="mono">' + fsMoney(f.net) + '</span>') : '&mdash;';
+    rows = [['Fleet ID', s.id], ['Total vehicles', s.vehicles], ['Requested discount', s.avg + '%'],
+            ['ZD declaration', s.zd + '% (' + s.zdVeh + ' vehicles)'], ['Estimated Annual Premium', price, 'fs-price']];
+  }
+  document.getElementById('fs-sumttl').textContent = cfg.sumTitle || 'Evaluation summary';
+  document.getElementById('fs-rows').innerHTML = rows.map(function (r) {
+    return '<div class="fs-row"><span class="l">' + r[0] + '</span><span class="v' + (r[2] ? ' ' + r[2] : '') + '">' + r[1] + '</span></div>';
+  }).join('');
+  /* footer CTAs: cfg.actions = [{label, kind:'ghost'|'primary', fn:'js'}]; default = the Agent's two CTAs */
+  var acts = cfg.actions || [{ label: 'Go to Dashboard', kind: 'ghost', fn: "go('dashboard')" }, { label: 'Evaluate another fleet', kind: 'primary', fn: 'approveAnother()' }];
+  document.getElementById('fs-foot').innerHTML = acts.map(function (a) {
+    return '<button class="btn ' + a.kind + '" type="button" onclick="' + a.fn + '">' + a.label + '</button>';
+  }).join('');
+  var hero = document.querySelector('#fleet-success .fs-hero');
+  if (hero) hero.classList.toggle('review', cfg.tone === 'review');
   /* tick is re-inserted each time so its animation replays */
   var tick = document.getElementById('fs-tick');
   if (tick) tick.innerHTML = '<span class="fs-ring"></span><svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>';
   go('fleet-success');
-  setTimeout(fsConfetti, 60);
+  if (cfg.nav) document.querySelectorAll('#nav button').forEach(function (b) { b.classList.toggle('on', b.dataset.go === cfg.nav); });
+  var box = document.getElementById('fs-confetti'); if (box) box.innerHTML = '';
+  if (cfg.tone !== 'review') setTimeout(fsConfetti, 60);
+}
+var FS_STEP_COMMISSION = { s: 'now', t: 'Commission finalization', pill: 'In progress', d: 'Your Regional Manager will contact you shortly.' };
+var FS_STEP_QUOTE = { s: '', t: 'Quote generated', d: 'Your quote is generated once the commission is finalized.' };
+/* Recommendations: all segments qualified */
+function approveFleet() {
+  var s = fsSummary();
+  var ev = document.getElementById('q-evid'); if (ev) ev.textContent = s.id;
+  fsShow({ tone: 'success', nav: 'upload',
+    title: 'Fleet Evaluated and Sent for Commission Finalization',
+    desc: 'Congratulations! The fleet has been evaluated. The Regional Manager will soon contact you to finalize the commission.',
+    steps: [{ s: 'done', t: 'Fleet evaluated', d: 'Completed just now' }, FS_STEP_COMMISSION, FS_STEP_QUOTE] });
 }
 /* soft confetti, top to bottom, clipped inside the top card; runs once per arrival, then cleans up */
 var fsConfT = null;
@@ -6657,6 +6759,17 @@ function relPick(v){if(!relCur)return;relCur.querySelector('.val').textContent=v
     .observe(nav,{attributes:true,subtree:true,attributeFilter:['class','style']});
   if(window.ResizeObserver) new ResizeObserver(pos).observe(nav);   /* also fires when the app is first shown */
   window.addEventListener('resize',pos); window.addEventListener('load',pos); pos();
+})();
+</script>
+<script>
+/* Cards on the base surface (see CSS): on list pages the page title (.evhead) moves out of the white wrapper onto the grey surface,
+   and the wrapper is marked .fc-card so it stays ONE card with the tabs, filters, table and pagination. Runs once on load. */
+(function(){
+  document.querySelectorAll('#app .screen .flowcard > .flowbody > .evhead:first-child').forEach(function(h){
+    var fc=h.parentNode.parentNode;
+    fc.parentNode.insertBefore(h,fc);
+    fc.classList.add('fc-card');
+  });
 })();
 </script>
 <script>
