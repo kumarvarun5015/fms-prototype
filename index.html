@@ -7,7 +7,7 @@
 <title>FMS · ICICI Lombard Fleet Management System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -19,7 +19,7 @@
   --green:#01A252; --green-bg:#F2FFF5; --green-tx:#003C1B;
   --red:#E00903;
   --bg:#F5F5F5; --card:#FFFFFF;
-  /* Unified card treatment (reference: the Upload card): white surface, 1px var(--line) stroke, this soft shadow. Every card uses these two tokens. */
+  /* Unified card treatment: white surface, no outline, the soft shadow tokens below. */
   /* Summary-metric figures (Dashboard KPIs, Underwriter fleet header, Total Discount): one size platform-wide */
   --metric-fs:20px;--metric-fw:600;--metric-lh:28px;
   /* Card elevation (no outlines anywhere): three soft layers in neutral grey with a trace of sky blue — a tight contact shadow,
@@ -2258,7 +2258,7 @@ body.cta-away .sfoot,body.cta-away .rmfoot,.sfoot.hidden-foot{transform:none!imp
 /* =====================================================================================================================
    LOADING POP-UP (modal progress dialog) — one pattern for every loader: vehicle fetch, Get Quote, recommendation review.
    Centred stack:  HERO = the step running now (it rolls up when the step changes)  ·  "NN% complete"  ·  bar  ·  shared description.
-   Sequence: "Starting …" (first ~12%) → the main steps → "Almost complete…" (last ~12%).  Platform tokens only.
+   Sequence: the main steps share 0-88% equally → "Almost complete…" (88-100% plus a short hold).  Platform tokens only.
    ===================================================================================================================== */
 .ov-card{max-width:500px!important;width:calc(100% - 48px);padding:36px 40px 32px!important;text-align:center!important;border-radius:20px}
 .ov-card .ov-title{display:none!important}
@@ -2279,13 +2279,13 @@ body.cta-away .sfoot,body.cta-away .rmfoot,.sfoot.hidden-foot{transform:none!imp
 #recommend .rec-action-box::before{inset:0 auto 0 0!important;width:3px;border-radius:0!important;box-shadow:none!important;background:var(--brand)}
 
 /* =====================================================================================================================
-   TYPE ROLES — one style per role, every screen, all three users. Font = Inter everywhere (Inter is not loaded).
+   TYPE ROLES — one style per role, every screen, all three users. Font = Inter everywhere (loaded from Google Fonts, weights 400-700).
    Role             Header        Description         Used for
-   Page title       24 / 700      14 / 400            Dashboard, list pages, Evaluated Cases, Calendar, Upload documents, Review Recommendations
-   Pop-up title     20 / 800      14 / 400            status, success, filter, date, history and guidelines pop-ups
-   Card title       20 / 800      14 / 400            every main card (agent flow, underwriter case cards + fleet header, RM cards)
-   Sub-card title   16 / 800      12 / 400            recommendation cards, dashboard sections, Fleet Discount segment cards
-   Section label    14 / 700      12 / 400            headings inside a card: form sections, add-on panels, decision blocks, premium breakdown
+   Page title       24 / 600      14 / 400            Dashboard, list pages, Evaluated Cases, Calendar, Upload documents, Review Recommendations
+   Pop-up title     20 / 700      14 / 400            status, success, filter, date, history and guidelines pop-ups
+   Card title       20 / 700      14 / 400            every main card (agent flow, underwriter case cards + fleet header, RM cards)
+   Sub-card title   16 / 700      12 / 400            recommendation cards, dashboard sections, Fleet Discount segment cards
+   Section label    14 / 600      12 / 400            headings inside a card: form sections, add-on panels, decision blocks, premium breakdown
    Headers: #212121, line-height 1.3 · Descriptions: #616161, line-height 1.5 · Header -> description gap: 4px.
    (The loading pop-up keeps its own hero pattern.)
    ===================================================================================================================== */
@@ -2342,6 +2342,67 @@ b,strong{font-weight:600}
 /* Inter reads best with slightly tighter tracking at display sizes */
 #landing h1{letter-spacing:-.02em!important}
 .dtitle,.ov-hero,.rc-modal-title,.hist-title,.flt-title,.steptitle,.aotitle,.ch-tx h2,#uwdetail .ch-l h2,#uwdetail .fleet-id,.role h3{letter-spacing:-.01em!important}
+
+/* =====================================================================================================================
+   FLEET EVALUATED — full-page confirmation (replaces the success pop-up). Laid out like the Dashboard: no flow card behind it,
+   every block is a page-level .dsec card on the grey surface (white, 20px radius, 20px padding, no outline, --shadow via CARD TREATMENT).
+   Success colour = platform green (#01A252 / #DFFFE6 / --green-bg #F2FFF5). Nested panels = #FAFAFA fill, no outline, no shadow.
+   ===================================================================================================================== */
+#fleet-success.screen.on{display:flex!important;flex-direction:column;min-height:calc(100vh - 82px);min-height:calc(100dvh - 82px)}
+.fs-page{display:flex;flex-direction:column;gap:20px;padding-bottom:20px}
+#fleet-success .dsec{margin:0}
+#fleet-success .dsechd{margin-bottom:12px}
+.fs-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:20px;background:var(--green-bg)!important}
+.fs-hero-tx{position:relative;z-index:2;flex:1;min-width:0}
+.fs-confetti{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fs-confetti i{position:absolute;top:-14px;display:block;opacity:0;animation:fsFall linear forwards}
+@keyframes fsFall{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}12%{opacity:var(--o)}80%{opacity:var(--o)}100%{transform:translate3d(var(--dx),var(--h),0) rotate(var(--r));opacity:0}}
+.fs-tick{position:relative;z-index:2;width:64px;height:64px;flex:none}
+.fs-tick svg{position:relative;z-index:1;width:100%;height:100%;display:block;overflow:visible}
+.fs-tick circle{fill:var(--green);transform-origin:50% 50%;animation:fsPop .5s cubic-bezier(.34,1.56,.64,1) both}
+.fs-tick path{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44;animation:fsDraw .4s .4s cubic-bezier(.65,0,.45,1) forwards}
+.fs-tick .fs-ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(1,162,82,.35);opacity:0;animation:fsRing 1.6s .8s ease-out 2}
+@keyframes fsPop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes fsDraw{to{stroke-dashoffset:0}}
+@keyframes fsRing{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fs-tick circle,.fs-tick path,.fs-tick .fs-ring{animation:none}.fs-tick path{stroke-dashoffset:0}.fs-confetti{display:none}}
+.fs-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:stretch}   /* both cards share the row height */
+.fs-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.fs-row:first-child{border-top:0}
+.fs-row .l{font-size:14px;color:var(--muted2)}
+.fs-row .v{font-size:14px;font-weight:600;color:var(--ink2);text-align:right}
+/* premium = a normal summary row (as in the old pop-up): green "Saved" chip + amount, same size as the other values */
+.fs-price{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.fs-chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:200px;background:#DFFFE6;color:#03602E;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;font-size-adjust:none}
+.fs-steps{list-style:none;margin:4px 0 0;padding:0}
+.fs-step{position:relative;display:flex;gap:14px;padding-bottom:40px}
+.fs-step:last-child{padding-bottom:0}
+.fs-step:not(:last-child)::before{content:"";position:absolute;left:12px;top:32px;bottom:6px;width:2px;border-radius:2px;background:var(--e0)}
+.fs-step.done:not(:last-child)::before{background:var(--green)}
+.fs-dot{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;background:#fff;border:1.5px solid var(--e0);color:var(--muted)}
+.fs-step.done .fs-dot{background:var(--green);border-color:var(--green);color:#fff}
+.fs-step.now .fs-dot{background:#FFF3E3;border-color:#E9A83A;color:#835900}   /* in progress = platform amber (same as the "In progress" pill) */
+.fs-dot .msym{font-size:16px}
+/* no step numbers: done = tick, in progress / upcoming = a small centre dot */
+.fs-step:not(.done) .fs-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:#BDBDBD}
+.fs-step.now .fs-dot::after{background:#E9A83A}
+.fs-step .t{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px;font-weight:600;line-height:1.3;color:var(--ink2);min-height:26px}
+.fs-step:not(.done):not(.now) .t{color:var(--cell);font-weight:500}
+.fs-step .d{font-size:12px;line-height:1.5;color:var(--muted2);margin-top:2px}
+#fleet-success .flowfoot{position:sticky;bottom:0;z-index:20;margin-top:auto}
+#fleet-success .fs-page{flex:1}
+.fs-step .d{font-size-adjust:none!important}
+@media(max-width:1000px){.fs-cols{grid-template-columns:1fr}.fs-hero{flex-wrap:wrap}}
+
+/* =====================================================================================================================
+   CTA RULE — primary and secondary CTAs are TEXT ONLY, platform-wide (all roles + the landing Agent CTA).
+   Any icon element inside them is hidden; typed arrow characters are stripped by the small script at the end of <body>.
+   Tertiary links, icon-only buttons, tabs, chips, filters and close (x) buttons are not affected.
+   ===================================================================================================================== */
+#app :is(.btn.primary,.uploadbtn,.btn-sub,.rm-submit,.btn-accept-rec,.bookbtn,.btn-update,
+         .btn.ghost,.btn.ud-ol,.rm-close,.btn-close,.btn-reject-rec,.btn-ol,.ao-cta-edit,.ao-cta-cancel,.ao-cta-update,.viewbtn,.ud-guide) :is(svg,.msym,.ms),
+#landing .role.agent .go .msym,
+#rc-modal :is(.btn.primary,.btn.ghost) :is(svg,.msym,.ms){display:none!important}
 </style>
 </head>
 <body>
@@ -2385,7 +2446,7 @@ b,strong{font-weight:600}
       </button>
       <button class="role rm" onclick="enterRM()">
         <div class="ricon"><span class="msym">handshake</span></div>
-        <h3>Relationship Manager Flow</h3><p>Enter commission values for pending fleet cases and submit for approval.</p>
+        <h3>Regional Manager Flow</h3><p>Enter commission values for pending fleet cases and submit for approval.</p>
         <div class="cta"><span class="go">Enter workspace <span class="msym">arrow_forward</span></span></div>
       </button>
     </div>
@@ -2809,7 +2870,7 @@ b,strong{font-weight:600}
             </div>
             <div style="display:flex;gap:12px">
               <button class="btn ghost" onclick="go('upload')">Save and exit</button>
-              <button class="btn primary" id="plan-cta" data-mode="quote" onclick="planCta()">Get Quote →</button>
+              <button class="btn primary" id="plan-cta" data-mode="quote" onclick="planCta()">Get Quote</button>
             </div>
           </div>
         </div>
@@ -2920,6 +2981,43 @@ b,strong{font-weight:600}
         </div>
       </section>
 
+      <!-- FLEET EVALUATED — full-page confirmation (replaces the success pop-up) -->
+      <section class="screen" id="fleet-success">
+        <div class="fs-page">
+          <div class="dsec fs-hero" role="status" aria-live="polite">
+            <div class="fs-confetti" id="fs-confetti" aria-hidden="true"></div>
+            <div class="fs-tick" id="fs-tick" aria-hidden="true"></div>
+            <div class="fs-hero-tx">
+              <div class="dtitle">Fleet Evaluated and Sent for Commission Finalization</div>
+              <div class="dsub">Congratulations! The fleet has been evaluated. The Regional Manager will soon contact you to finalize the commission.</div>
+            </div>
+          </div>
+          <div class="fs-cols">
+            <div class="dsec">
+              <div class="dsechd"><span class="sic"><span class="msym">fact_check</span></span><span class="stt">Evaluation summary</span></div>
+              <div class="fs-rows">
+                <div class="fs-row"><span class="l">Fleet ID</span><span class="v" id="fs-fid">FMS_1111</span></div>
+                <div class="fs-row"><span class="l">Total vehicles</span><span class="v mono" id="fs-veh">100</span></div>
+                <div class="fs-row"><span class="l">Requested discount</span><span class="v mono" id="fs-disc">&mdash;</span></div>
+                <div class="fs-row"><span class="l">ZD declaration</span><span class="v mono" id="fs-zd">&mdash;</span></div>
+                <div class="fs-row"><span class="l">Estimated Annual Premium</span><span class="v fs-price"><span class="fs-chip" id="fs-save-chip">Saved <span class="mono" id="fs-sav"></span></span><span class="mono" id="fs-prem">&mdash;</span></span></div>
+              </div>
+            </div>
+            <div class="dsec">
+              <div class="dsechd"><span class="sic"><span class="msym">route</span></span><span class="stt">What happens next</span></div>
+              <ol class="fs-steps">
+                <li class="fs-step done"><span class="fs-dot"><span class="msym">check</span></span><div><div class="t">Fleet evaluated</div><div class="d">Completed just now</div></div></li>
+                <li class="fs-step now"><span class="fs-dot"></span><div><div class="t">Commission finalization <span class="st amber">In progress</span></div><div class="d">Your Regional Manager will contact you shortly.</div></div></li>
+                <li class="fs-step"><span class="fs-dot"></span><div><div class="t">Quote generated</div><div class="d">Your quote is generated once the commission is finalized.</div></div></li>
+              </ol>            </div>
+          </div>
+        </div>
+        <div class="flowfoot">
+          <button class="btn ghost" type="button" onclick="go('dashboard')">Go to Dashboard</button>
+          <button class="btn primary" type="button" onclick="approveAnother()">Evaluate another fleet</button>
+        </div>
+      </section>
+
             <!-- EVALUATED CASES -->
       <section class="screen" id="evaluated">
         <div class="flowcard" style="border-radius:20px">
@@ -2981,7 +3079,7 @@ b,strong{font-weight:600}
       <section class="screen" id="comingsoon">
         <div class="soon-wrap"><div class="soon-card">
           <div class="ic" id="soon-ic"></div><h2 id="soon-title">Coming soon</h2><p id="soon-desc"></p>
-          <button class="btn primary" onclick="backToLanding()">← Back to workspace selection</button>
+          <button class="btn primary" onclick="backToLanding()">Back to workspace selection</button>
         </div></div>
       </section>
 
@@ -3900,7 +3998,7 @@ function polPrice(){
   var rate=f.gross?f.sav/f.gross:0,gross=rate>0?Math.round(POL_NET/(1-rate)):POL_NET;
   priceWrite('pol',{net:POL_NET,gross:gross,sav:gross-POL_NET});
 }
-function go(id){if(window.ctHide)ctHide();if(id==='policy')polPrice();document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));const map={dashboard:'dashboard',upload:'upload',details:'upload',plan:'upload',quote:'upload',policy:'upload',recommend:'upload',evaluated:'evaluated','upload-docs':'evaluated',calendar:'calendar','uw-pending':'uw-pending','uw-approved':'uw-approved','uw-rejected':'uw-rejected','uw-detail':'uw-pending','rm-pending':'rm-pending','rm-approved':'rm-approved','rm-rejected':'rm-rejected','rm-detail':'rm-pending'};document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===map[id]));if(id==='uw-detail'){setTimeout(function(){try{syncH();}catch(e){}},40);}if(id==='rm-detail'){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===rmFrom));}window.scrollTo({top:0,behavior:'smooth'});}
+function go(id){if(window.ctHide)ctHide();if(id==='policy')polPrice();document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));const map={dashboard:'dashboard',upload:'upload',details:'upload',plan:'upload',quote:'upload',policy:'upload',recommend:'upload','fleet-success':'upload',evaluated:'evaluated','upload-docs':'evaluated',calendar:'calendar','uw-pending':'uw-pending','uw-approved':'uw-approved','uw-rejected':'uw-rejected','uw-detail':'uw-pending','rm-pending':'rm-pending','rm-approved':'rm-approved','rm-rejected':'rm-rejected','rm-detail':'rm-pending'};document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===map[id]));if(id==='uw-detail'){setTimeout(function(){try{syncH();}catch(e){}},40);}if(id==='rm-detail'){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===rmFrom));}window.scrollTo({top:0,behavior:'smooth'});}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){go(t.dataset.go);}});
 function pick(el){el.parentNode.querySelectorAll('.choice').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
 function pick2(el){el.parentNode.querySelectorAll('.evalbtn').forEach(c=>c.classList.remove('on'));el.classList.add('on');nqGate();}
@@ -6275,24 +6373,48 @@ function approvalSummary() {
   var zd = (zdFinal !== null && zdFinal !== undefined) ? Number(zdFinal) : Number(zdRecommended);
   return { id: FLEET_ID, vehicles: zdTotalCount, avg: avg, zd: zd, zdVeh: Math.ceil(zdEligibleCount * zd / 100) };
 }
+/* Fleet qualified -> full-page confirmation (screen #fleet-success) instead of the old pop-up */
+function fsMoney(n){ return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN'); }
 function approveFleet() {
-  var tick = document.getElementById('appr-tick');
-  if (tick) tick.innerHTML = '<svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg"><circle class="appr-circle" cx="26" cy="26" r="24"/><path class="appr-check" d="M15 27l7 7 15-16"/></svg>';
   var s = approvalSummary();
-  document.getElementById('appr-fid').textContent = s.id;
-  document.getElementById('appr-veh').textContent = s.vehicles;
-  document.getElementById('appr-disc').textContent = s.avg + '%';
-  document.getElementById('appr-zd').textContent = s.zd + '% (' + s.zdVeh + ' vehicles)';
-  priceWrite('appr', recPriceLast || window.planLast);   // same B2C price block as the footers
+  document.getElementById('fs-fid').textContent = s.id;
+  document.getElementById('fs-veh').textContent = s.vehicles;
+  document.getElementById('fs-disc').textContent = s.avg + '%';
+  document.getElementById('fs-zd').textContent = s.zd + '% (' + s.zdVeh + ' vehicles)';
+  /* same B2C price figures as the plan / recommendation footers */
+  var f = null; try { f = (typeof recPriceLast !== 'undefined' && recPriceLast) || window.planLast; } catch (e) { f = window.planLast; }
+  if (f) {
+    document.getElementById('fs-prem').textContent = fsMoney(f.net);
+    document.getElementById('fs-sav').textContent = fsMoney(f.sav);
+    document.getElementById('fs-save-chip').hidden = !(f.sav > 0);
+  }
   var ev = document.getElementById('q-evid'); if (ev) ev.textContent = s.id;
-  document.getElementById('appr-modal').classList.add('on');
+  /* tick is re-inserted each time so its animation replays */
+  var tick = document.getElementById('fs-tick');
+  if (tick) tick.innerHTML = '<span class="fs-ring"></span><svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>';
+  go('fleet-success');
+  setTimeout(fsConfetti, 60);
 }
-function approveViewQuotes() {
-  document.getElementById('appr-modal').classList.remove('on');
-  go('quote');
+/* soft confetti, top to bottom, clipped inside the top card; runs once per arrival, then cleans up */
+var fsConfT = null;
+function fsConfetti() {
+  var box = document.getElementById('fs-confetti'); if (!box) return;
+  box.innerHTML = ''; clearTimeout(fsConfT);
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var hero = box.parentNode, h = hero.offsetHeight + 24, w = hero.offsetWidth || 900;
+  var cols = ['#01A252', '#75A5FF', '#FFD6C2', '#E3530F', '#01A252', '#FFE4D6'];
+  var n = Math.min(40, Math.round(w / 24));
+  for (var i = 0; i < n; i++) {
+    var e = document.createElement('i'), sz = 5 + Math.random() * 5, round = Math.random() > .55;
+    e.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + sz + 'px;height:' + (round ? sz : sz * 1.8) + 'px;background:' + cols[i % cols.length] +
+      ';border-radius:' + (round ? '50%' : '2px') + ';--o:' + (.35 + Math.random() * .3).toFixed(2) + ';--dx:' + ((Math.random() - .5) * 60) + 'px;--h:' + h + 'px;--r:' + ((Math.random() - .5) * 720) + 'deg' +
+      ';animation-duration:' + (2.6 + Math.random() * 2) + 's;animation-delay:' + (.3 + Math.random() * 1.4) + 's';
+    box.appendChild(e);
+  }
+  fsConfT = setTimeout(function(){ box.innerHTML = ''; }, 6500);
 }
+function approveViewQuotes() { go('quote'); }
 function approveAnother() {
-  document.getElementById('appr-modal').classList.remove('on');
   if (window.nqReset) nqReset();
   go('upload');
 }
@@ -6535,6 +6657,27 @@ function relPick(v){if(!relCur)return;relCur.querySelector('.val').textContent=v
     .observe(nav,{attributes:true,subtree:true,attributeFilter:['class','style']});
   if(window.ResizeObserver) new ResizeObserver(pos).observe(nav);   /* also fires when the app is first shown */
   window.addEventListener('resize',pos); window.addEventListener('load',pos); pos();
+})();
+</script>
+<script>
+/* CTA rule (see CSS): primary / secondary CTAs carry no icons. This strips typed arrow characters (→ ← etc.) from their labels,
+   including CTAs the app builds later (pop-ups, re-rendered footers). Icon elements are hidden by CSS. */
+(function(){
+  var SEL='#app .btn.primary,#app .uploadbtn,#app .btn-sub,#app .rm-submit,#app .btn-accept-rec,#app .bookbtn,#app .btn-update,'+
+          '#app .btn.ghost,#app .btn.ud-ol,#app .rm-close,#app .btn-close,#app .btn-reject-rec,#app .btn-ol,#app .ao-cta-edit,#app .ao-cta-cancel,#app .ao-cta-update,#app .viewbtn,#app .ud-guide,'+
+          '#landing .role.agent .go,#rc-modal .btn.primary,#rc-modal .btn.ghost';
+  var RX=/[←-↙⇐-⇕→›‹»«➜-➿]/g;   /* arrows, ›‹ »« and dingbat arrows */
+  function clean(){
+    document.querySelectorAll(SEL).forEach(function(b){
+      b.childNodes.forEach(function(n){
+        if(n.nodeType===3){var t=n.textContent;if(RX.test(t)){RX.lastIndex=0;n.textContent=t.replace(RX,'');}RX.lastIndex=0;}
+      });
+    });
+  }
+  var q=false;
+  function later(){if(q)return;q=true;requestAnimationFrame(function(){q=false;clean();});}
+  clean();
+  new MutationObserver(later).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 </script>
 </body>
