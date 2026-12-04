@@ -2448,6 +2448,473 @@ b,strong{font-weight:600}
 #recommend :is(.seg-topbar,.zd-card-title-row){margin-bottom:0!important;padding-bottom:0!important;min-height:0!important;align-items:center!important}
 #recommend :is(.seg-topbar,.zd-card-title-row) .seg-action-link{margin-top:-10px!important;margin-bottom:-10px!important}
 #recommend :is(.seg-topbar,.zd-card-title-row) + .seg-subtitle{margin-top:4px!important}
+
+/* =====================================================================================================================
+   MODAL OVERLAY (v2) — platform-wide, every scrim behind a pop-up: loader (.ov-mask) and all pop-ups / bottom sheets (.rc-mask:
+   status, filter, date, history, guidelines, upload, confirmation). Warm-dark scrim plus a light background blur.
+   Intent: the page behind stays recognisable (layout, cards, colours) but its text can't be read.
+   History: v1 .55 no blur -> v2 .72 / 8px -> v3 .50 / 8px -> v4 .40 / 4px -> v5 .40 / 3.2px (blur -20%) -> v6 .10 / 3.2px -> v9 .10 / 1.6px (blur -50%; v7/v8 were design-system experiments, set aside) -> v10 .12 / 1.6px (darkness +20%) -> v11 .20 / 1.6px. Kept last so it wins over earlier rules.
+   ===================================================================================================================== */
+:root{--scrim:rgba(26,14,4,.20);--scrim-blur:1.6px}
+.ov-mask,.rc-mask{background:var(--scrim)!important;-webkit-backdrop-filter:blur(var(--scrim-blur));backdrop-filter:blur(var(--scrim-blur))}
+
+/* =====================================================================================================================
+   PAGINATION (v14) — one look on every list: Vehicle Details (.pager), Dashboard + Quote List (.qpager), Evaluated Cases,
+   Calendar, Underwriter and RM lists (.epager) and Upload Documents (.ud-pg).
+   No "Back" / "Next" text: chevron icon buttons only. Page numbers and chevrons are 32px circles; the selected page is a
+   perfect circle in Orange-500 with white text. Hover = #F5F5F5, disabled chevron = 35% opacity. Kept last so it wins.
+   ===================================================================================================================== */
+.pager,.qpager,.epager{gap:4px!important}
+.pgnav,.qarrow,.epager .enav,.ud-pgb,.pg,.qpg,.epager .epg{box-sizing:border-box;width:32px!important;min-width:32px!important;height:32px!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;background:transparent!important;display:inline-grid!important;place-items:center;font-family:inherit;font-size:13px!important;line-height:1!important;font-weight:500!important;color:var(--ink2)!important;opacity:1!important;cursor:pointer;transition:background .15s,color .15s;font-size-adjust:none!important}
+.pgnav,.qarrow,.epager .enav,.ud-pgb{color:var(--muted2)!important}
+.pgnav svg,.qarrow svg{width:16px!important;height:16px!important}
+.epager .enav .msym,.ud-pgb .msym{font-size:20px!important}
+:is(.pgnav,.qarrow,.epager .enav,.ud-pgb,.pg,.qpg,.epager .epg):hover:not(:disabled):not(.on){background:#F5F5F5!important}
+.pg.on,.qpg.on,.epager .epg.on{background:var(--brand)!important;color:#fff!important;font-weight:600!important}
+:is(.pgnav,.qarrow,.epager .enav,.ud-pgb,.pg,.qpg,.epager .epg):disabled{opacity:.35!important;cursor:not-allowed;background:transparent!important}
+:is(.pgnav,.qarrow,.epager .enav,.ud-pgb,.pg,.qpg,.epager .epg):focus-visible{outline:2px solid rgba(236,102,37,.45);outline-offset:2px}
+
+/* =====================================================================================================================
+   QUOTE LIST (v15) — Evaluated Cases › Active › Evaluation ID. Content from quote-list-filter-table.html, styled with the
+   platform's own components: header card + amber banner + summary panel, Filter / Search toolbar (Select Filter modal),
+   removable filter chips, wide table (.et), secondary pill CTAs, kebab menu, round pagination, sticky footer CTAs.
+   ===================================================================================================================== */
+#quote .ql-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.ql-pill{display:inline-flex;align-items:center;gap:7px;flex:none;background:var(--soft);color:var(--brand);border-radius:100px;padding:7px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.ql-pill .msym{font-size:16px;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 20}
+.ql-alert{display:flex;align-items:center;gap:10px;margin:20px 0 0;padding:12px 14px;border-radius:12px;background:#FFF3E3;color:#835900;font-size:13px;font-weight:500;line-height:1.5}
+.ql-alert[hidden]{display:none}
+.ql-alert>.msym{font-size:18px;color:#B8860B;flex:none;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 20}
+.ql-alert-x{margin-left:auto;flex:none;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#835900;display:grid;place-items:center;cursor:pointer;padding:0}
+.ql-alert-x:hover{background:rgba(131,89,0,.08)}
+.ql-alert-x .msym{font-size:18px}
+#quote .ql-sum{margin-top:20px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#quote .ql-sum .v .mut{color:var(--muted);font-weight:400}
+@media(max-width:1280px){#quote .ql-sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ql-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-8px 0 20px}
+.ql-chips[hidden]{display:none}
+.ql-chip{display:inline-flex;align-items:center;gap:4px;background:var(--soft);color:var(--brand);border-radius:100px;padding:4px 6px 4px 12px;font-size:12px;font-weight:600}
+.ql-chip button{width:20px;height:20px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;padding:0}
+.ql-chip button:hover{background:#FFE4D6}
+.ql-chip .msym{font-size:14px}
+.ql-tbl{min-width:1800px;table-layout:fixed}
+#quote .ql-tbl th{white-space:normal;line-height:1.35;height:64px;padding:0 14px}
+#quote .ql-tbl td{padding:0 14px;height:64px;overflow:hidden;text-overflow:ellipsis}
+#quote .ql-tbl th:first-child,#quote .ql-tbl td:first-child{padding-left:24px;padding-right:8px}
+#quote .ql-tbl td:last-child{overflow:visible;padding-right:20px}
+#quote .ql-tbl .dash{color:var(--muted)}
+.ql-act{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.ql-act .viewbtn{min-width:136px}
+.ql-kb{width:32px;height:32px;flex:none;border:0;border-radius:50%;background:transparent;color:var(--brand);display:grid;place-items:center;cursor:pointer;padding:0}
+.ql-kb:hover,.ql-kb[aria-expanded="true"]{background:#F5F5F5}
+.ql-kb:focus-visible{outline:2px solid rgba(236,102,37,.45);outline-offset:1px}
+.ql-kb .msym{font-size:20px}
+.ql-menu{position:fixed;z-index:250;min-width:260px;background:#fff;border-radius:12px;box-shadow:0 14px 34px rgba(16,20,28,.16);padding:6px}
+.ql-menu[hidden]{display:none}
+.ql-menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:8px;font:inherit;font-size:13.5px;color:var(--ink2);cursor:pointer}
+.ql-menu button:hover,.ql-menu button:focus-visible{background:#F5F5F5;outline:none}
+.ql-menu .msym{font-size:18px;color:var(--muted2);font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 20}
+.ql-menu .fy{margin-left:auto;font-size:11px;font-weight:600;color:#5b6472;background:#eef0f3;border-radius:6px;padding:1px 7px}
+#quote .qpager{padding-top:20px}
+#quote .flowfoot{position:sticky;bottom:0;z-index:30}
+
+/* =====================================================================================================================
+   CONTROL SIZE SYSTEM (v19) — one scale for every button, filter, date, search, field, tab, row action and pagination.
+   Sizes: sm 28 · md 32 (default) · lg 36 (sticky footers + pop-ups). Text 13/500 (sm 12). Icons 16 (sm 14).
+   Corners: BUTTONS stay fully rounded (pill); filter / date / search / fields 8px; compact cell fields + row icon buttons 6px.
+   Borders: one neutral #D6D6D6 → hover #BDBDBD → focus brand. Secondary = white + border. Disabled = #F5F5F5 / #BDBDBD.
+   Kept last so it wins over the older layers (button system, radius scale, toolbar height, Inter adjust).
+   ===================================================================================================================== */
+:root{--ctl-h-sm:28px;--ctl-h-md:32px;--ctl-h-lg:36px;--ctl-px-sm:10px;--ctl-px-md:14px;--ctl-px-lg:16px;
+  --ctl-fs:13px;--ctl-fs-sm:12px;--ctl-fw:500;--ctl-icon:16px;--ctl-gap:6px;
+  --ctl-bd:#D6D6D6;--ctl-bd-hover:#BDBDBD;--ctl-bg-hover:#FAFAFA;--ctl-ghost-hover:#F5F5F5;
+  --ctl-dis-bg:#F5F5F5;--ctl-dis-fg:#BDBDBD;--ctl-dis-bd:#EEEEEE;--ctl-t:120ms;
+  --r-ctl:8px;--r-ctl-sm:6px;--h-tool:32px;--btn-r:999px}
+
+/* ---- buttons: shared structure (md 32, pill) ---- */
+#app :is(.btn.primary,.uploadbtn,.btn-sub,.rm-submit,.btn-accept-rec,.bookbtn,.btn-update,
+         .btn.ghost,.btn.ud-ol,.rm-close,.btn-close,.btn-reject-rec,.btn-ol,.ao-cta-edit,.ao-cta-cancel,.ao-cta-update,.viewbtn,.ud-guide,
+         .btn.link,.samplebtn,.lbtn,.seg-action-link,.viewlink,#details .qempty .btn.link){
+  height:var(--ctl-h-md)!important;min-height:0!important;padding:0 var(--ctl-px-md)!important;gap:var(--ctl-gap)!important;
+  font-size:var(--ctl-fs)!important;font-weight:var(--ctl-fw)!important;line-height:1!important;border-radius:999px!important;
+  min-width:0;transition:background var(--ctl-t),border-color var(--ctl-t),color var(--ctl-t)!important;font-size-adjust:none!important}
+/* (#app#app doubles the ID weight so these beat the older button-system rule, whose list contains an ID selector) */
+/* secondary: white + neutral border, ink text */
+#app#app :is(.btn.ghost,.btn.ud-ol,.rm-close,.btn-close,.btn-reject-rec,.btn-ol,.ao-cta-edit,.ao-cta-cancel,.ao-cta-update,.viewbtn,.ud-guide){
+  /* v22: secondary = Orange-100 fill + Orange-500 text (1px transparent border keeps the same height as other controls) */
+  background:var(--o100)!important;color:var(--o500)!important;border:1px solid transparent!important}
+#app#app :is(.btn.ghost,.btn.ud-ol,.rm-close,.btn-close,.btn-reject-rec,.btn-ol,.ao-cta-edit,.ao-cta-cancel,.ao-cta-update,.viewbtn,.ud-guide):hover{background:var(--o200)!important;border-color:transparent!important}
+#app#app :is(.btn.ghost,.btn.ud-ol,.rm-close,.btn-close,.btn-reject-rec,.btn-ol,.ao-cta-edit,.ao-cta-cancel,.ao-cta-update,.viewbtn,.ud-guide):active{background:var(--o300)!important}
+/* tertiary: text only */
+#app#app :is(.btn.link,.samplebtn,.lbtn,.seg-action-link,.viewlink,#details .qempty .btn.link){padding:0 4px!important}
+#app#app #recommend :is(.seg-topbar,.zd-card-title-row) .seg-action-link{margin-top:-6px!important;margin-bottom:-6px!important}
+/* disabled, all types */
+#app#app :is(.btn.primary,.uploadbtn,.btn-sub,.rm-submit,.btn-accept-rec,.bookbtn,.btn-update,
+         .btn.ghost,.btn.ud-ol,.rm-close,.btn-close,.btn-reject-rec,.btn-ol,.ao-cta-edit,.ao-cta-cancel,.ao-cta-update,.viewbtn,.ud-guide):disabled{
+  background:var(--ctl-dis-bg)!important;color:var(--ctl-dis-fg)!important;border:1px solid var(--ctl-dis-bd)!important;cursor:not-allowed}
+/* lg 36: sticky action bars and pop-ups */
+#app#app :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot,.rc-dialog) :is(.btn.primary,.uploadbtn,.btn-sub,.rm-submit,.btn-accept-rec,.bookbtn,.btn-update,.btn.ghost,.btn.ud-ol,.rm-close,.btn-close,.btn-reject-rec){
+  height:var(--ctl-h-lg)!important;padding:0 var(--ctl-px-lg)!important}
+/* sm 28: actions inside table rows */
+#app#app :is(td,.ql-act) :is(.viewbtn,.btn.ghost,.btn.primary){height:var(--ctl-h-sm)!important;padding:0 var(--ctl-px-sm)!important;font-size:var(--ctl-fs-sm)!important}
+.ql-act .viewbtn{min-width:0!important}
+/* pop-up footers: content-width buttons, not 240px */
+.flt-foot{justify-content:flex-end!important;gap:8px!important;padding:16px 32px 24px!important}
+.flt-foot .btn{flex:0 0 auto!important;min-width:112px!important}
+.rc-modal-actions{gap:8px!important}
+.rc-modal-actions .btn,.rc-modal-actions.two .btn{min-width:112px!important}
+.rc-modal-actions.two{display:flex!important;justify-content:center}
+.stat-done{min-width:112px!important}
+/* landing CTAs */
+#landing .role .go{display:inline-flex;align-items:center;height:var(--ctl-h-md);font-size:var(--ctl-fs)!important;font-weight:var(--ctl-fw)!important;line-height:1;font-size-adjust:none!important}
+#landing .role.agent .go{padding:0 var(--ctl-px-md)!important}
+#landing .role:not(.agent) .go{padding:0 4px 0 0!important}
+
+/* ---- toolbar: Filter / Date (md 32, 8px) ---- */
+.ebtn,.dbtn{height:var(--ctl-h-md)!important;min-height:var(--ctl-h-md)!important;padding:0 12px!important;gap:var(--ctl-gap)!important;border:1px solid var(--ctl-bd)!important;border-radius:var(--r-ctl)!important;
+  background:#fff;color:var(--ink2)!important;font-size:var(--ctl-fs)!important;font-weight:var(--ctl-fw)!important;line-height:1;font-size-adjust:none!important;transition:background var(--ctl-t),border-color var(--ctl-t)}
+.ebtn:hover,.dbtn:hover{background:var(--ctl-bg-hover);border-color:var(--ctl-bd-hover)!important}
+.ebtn .msym,.dbtn svg,.dbtn .msym{font-size:var(--ctl-icon)!important;width:auto;color:var(--muted2)}
+.ebtn.on{border-color:var(--brand)!important;color:var(--brand)!important}.ebtn.on .msym{color:var(--brand)}
+.fbadge{min-width:16px!important;height:16px!important;padding:0 4px!important;font-size:10px!important;font-weight:600!important}
+.evtools{gap:8px!important}
+
+/* ---- search (one component everywhere: md 32, 280px, 8px) ---- */
+.evsearch,.srch,.calsearch{height:var(--ctl-h-md)!important;min-height:var(--ctl-h-md)!important;padding:0 10px!important;gap:var(--ctl-gap)!important;border:1px solid var(--ctl-bd)!important;border-radius:var(--r-ctl)!important;
+  background:#fff;font-size:var(--ctl-fs)!important;font-size-adjust:none!important;min-width:0!important}
+.evsearch{flex:0 1 280px!important}
+.srch,.qtabs .qsrch,#details .srch{width:280px!important;flex:0 1 280px!important}
+.calsearch{width:280px}
+.evsearch:hover,.srch:hover{border-color:var(--ctl-bd-hover)!important}
+.evsearch:focus-within,.srch:focus-within{border-color:var(--brand)!important}
+.evsearch .msym,.srch svg{font-size:var(--ctl-icon)!important;width:16px;height:16px;color:#757575;stroke:#757575}
+.evsearch input,.srch input{font-size:var(--ctl-fs)!important;font-size-adjust:none!important}
+.evsearch .sq-x{width:20px!important;height:20px!important}.evsearch .sq-x .msym{font-size:14px!important}
+
+/* ---- form fields (md 32, 8px); table-cell fields (sm 28, 6px) ---- */
+.ff .box,.field2 .inp2,.rm-comm,#recommend .zd-input,#recommend .custom-disc-input,.ud-sel{height:var(--ctl-h-md)!important;border:1px solid var(--ctl-bd)!important;border-radius:var(--r-ctl)!important;font-size:var(--ctl-fs)!important;font-size-adjust:none!important}
+.ff .box,.field2 .inp2{padding:0 10px!important}
+.ff .box.dis{border-color:var(--ctl-dis-bd)!important}
+#recommend .zd-input,#recommend .custom-disc-input{font-size:14px!important;font-weight:600}
+.ud-sel{background-position:right 10px center!important;padding-right:30px!important}
+.vf{height:var(--ctl-h-sm)!important;border-color:var(--ctl-bd)!important;border-radius:var(--r-ctl-sm)!important;font-size:12px}
+.ao-slider-val{height:var(--ctl-h-sm);border-radius:var(--r-ctl-sm)!important}
+.ds-fi{height:40px!important}
+.ds-ft{top:44px!important}
+#app .itbtn{height:44px!important}
+
+/* ---- row icon buttons (28 × 28, borderless, 6px) ---- */
+.eact .hbtn{width:var(--ctl-h-sm);height:var(--ctl-h-sm);padding:0!important;margin:0!important;display:inline-grid!important;place-items:center;border-radius:var(--r-ctl-sm)!important}
+.eact .hbtn:hover{background:var(--ctl-ghost-hover)!important}
+.eact .ic .msym,.eact .kb .msym{font-size:18px!important}
+.eact{gap:4px!important}
+.del,.dlbtn,.morebtn,.flgbtn,.ql-kb{width:var(--ctl-h-sm)!important;height:var(--ctl-h-sm)!important;border:0!important;border-radius:var(--r-ctl-sm)!important;background:transparent!important}
+.del:hover,.dlbtn:hover,.morebtn:hover,.flgbtn:hover,.ql-kb:hover,.ql-kb[aria-expanded="true"]{background:var(--ctl-ghost-hover)!important}
+.ql-kb .msym{font-size:18px!important}
+
+/* ---- tabs (~36px) ---- */
+.qtabs{gap:20px!important}
+.qtab{padding:8px 0 10px!important;gap:6px!important;font-size:var(--ctl-fs)!important;font-weight:500!important;font-size-adjust:none!important}
+.qtab.on{font-weight:600!important;color:var(--ink2)!important;border-bottom-color:var(--brand)!important}
+.qtab .qn{padding:0 6px!important;font-size:11px!important;line-height:16px!important}
+
+/* ---- pagination (28px circles) ---- */
+.pgnav,.qarrow,.epager .enav,.ud-pgb,.pg,.qpg,.epager .epg{width:var(--ctl-h-sm)!important;min-width:var(--ctl-h-sm)!important;height:var(--ctl-h-sm)!important;font-size:12px!important}
+.epager .enav .msym,.ud-pgb .msym{font-size:18px!important}
+
+/* ---- pop-up close (28px, transparent) ---- */
+.rc-x{width:var(--ctl-h-sm)!important;height:var(--ctl-h-sm)!important;background:transparent!important}
+.rc-x:hover{background:var(--ctl-ghost-hover)!important}
+.rc-x .msym{font-size:18px!important}
+
+/* ---- one focus ring for every control ---- */
+#app :is(.btn,.uploadbtn,.btn-sub,.rm-submit,.btn-accept-rec,.btn-reject-rec,.btn-ol,.ao-cta-edit,.ao-cta-cancel,.ao-cta-update,.viewbtn,.ud-guide,.samplebtn,.lbtn,.seg-action-link,.viewlink,
+  .ebtn,.dbtn,.hbtn,.del,.dlbtn,.morebtn,.flgbtn,.ql-kb,.qtab,.rc-x):focus-visible{outline:2px solid var(--brand)!important;outline-offset:2px!important}
+
+/* =====================================================================================================================
+   TYPE ROLES (v20) — sized to sit with the 32px controls. Every header / description below renders at EXACTLY the size set
+   (font-size-adjust off for these roles). Headers #212121 lh 1.3 · descriptions #616161 lh 1.5.
+   Role            Header      Description   Gap
+   Page title      20 / 600    13 / 400      4px
+   Card + pop-up   16 / 600    13 / 400      2px
+   Sub-card        14 / 600    12 / 400      2px
+   Section label   13 / 600    12 / 400      2px
+   Space from a card's header block to its content: 16px.
+   ===================================================================================================================== */
+/* page title */
+.dtitle,#recommend .rec-head :is(h1,h2,.dtitle){font-size:20px!important;font-weight:600!important;line-height:1.3!important;color:var(--ink2)!important;font-size-adjust:none!important}
+.dsub,.ud-sub,#rec-sub{font-size:13px!important;font-weight:400!important;line-height:1.5!important;color:var(--muted2)!important;margin-top:4px!important;font-size-adjust:none!important}
+/* card title */
+.steptitle,.aotitle,#details .steprow > div:last-child > div:first-child > span:first-child,.ch-tx h2,#uwdetail .ch-l h2,#uwdetail .fleet-id
+{font-size:16px!important;font-weight:600!important;line-height:1.3!important;color:var(--ink2)!important;font-size-adjust:none!important}
+.stepsub,.steprow .sub,.aosub,.ch-tx p,#uwdetail .ch-l p,#uwdetail .fleet-sub
+{font-size:13px!important;font-weight:400!important;line-height:1.5!important;color:var(--muted2)!important;margin-top:2px!important;font-size-adjust:none!important}
+/* pop-up title (the Upload guidelines pop-up used the page-title style: now a pop-up title like every other pop-up) */
+.rc-modal-title,.hist-title,.flt-title,.rc-dialog .dtitle,.rc-dialog h2.dtitle{font-size:16px!important;font-weight:600!important;line-height:1.3!important;color:var(--ink2)!important;font-size-adjust:none!important}
+.rc-modal-title{margin-bottom:2px!important}
+.rc-modal-body,.hist-sub,.ud-gsub{font-size:13px!important;font-weight:400!important;line-height:1.5!important;color:var(--muted2)!important;font-size-adjust:none!important}
+.hist-sub,.ud-gsub{margin-top:2px!important}
+/* sub-card title (Fleet Discount segment cards had no gap: now 2px like the rest) */
+.seg-name,#recommend .zd-card-title,.dsechd .stt,.scard .snm{font-size:14px!important;font-weight:600!important;line-height:1.3!important;color:var(--ink2)!important;font-size-adjust:none!important}
+.seg-subtitle,.scard .ssub{font-size:12px!important;font-weight:400!important;line-height:1.5!important;color:var(--muted2)!important;font-size-adjust:none!important}
+.scard .ssub,.seg-subtitle{margin-top:2px!important}
+#recommend :is(.seg-topbar,.zd-card-title-row) + .seg-subtitle{margin-top:2px!important}
+/* section label */
+.fsectitle,.sectitle,.ao-panel-title,.brkhead,#uwdetail .dbname{font-size:13px!important;font-weight:600!important;line-height:1.3!important;color:var(--ink2)!important;font-size-adjust:none!important}
+.ao-panel-sub,#uwdetail .dbsub{font-size:12px!important;font-weight:400!important;line-height:1.5!important;color:var(--muted2)!important;margin-top:2px!important;font-size-adjust:none!important}
+/* header block -> content: 16px everywhere (Quote List used 20px) */
+#quote .ql-sum{margin-top:16px!important}
+/* landing hero: same 4px header -> description gap and description style as the rest of the platform */
+.land-body h1{margin:10px 0 4px!important}
+.land-body .lead{font-size:14px!important;line-height:1.5!important;color:var(--muted2)!important}
+
+/* =====================================================================================================================
+   QUOTE LIST · ACTIONS COLUMN (v23) — header and content share one left edge and the same 16px side padding;
+   the Book Renewal / Book Rollover button has one fixed width so every kebab (⋮) lines up in a straight column;
+   the column is pinned to the right edge of the table so actions stay visible while the wide table scrolls sideways.
+   ===================================================================================================================== */
+#quote .ql-tbl th:last-child,#quote .ql-tbl td:last-child{position:sticky;right:0;padding-left:16px!important;padding-right:16px!important;text-align:left;box-shadow:-10px 0 12px -10px rgba(16,20,28,.18)}
+#quote .ql-tbl th:last-child{z-index:3;background:var(--bhead)}
+#quote .ql-tbl td:last-child{z-index:2;background:#fff}
+#quote .ql-act{justify-content:flex-start!important;gap:8px!important}
+#app#app #quote .ql-act .viewbtn{width:112px!important;min-width:112px!important;justify-content:center!important;flex:none}
+#quote .ql-act .ql-kb{flex:none}
+
+/* =====================================================================================================================
+   MISSING COLOUR TOKENS (v24) — some components read colour variables that only exist inside the Underwriter screen
+   (#uwdetail). Outside it the variables were empty, so chips lost their fill (white on white) or their accent colour.
+   The values are now defined where those components live, matching the Underwriter definitions.
+   ===================================================================================================================== */
+/* Review Recommendations: vehicle-count chips next to segment names and age groups (were white on white) */
+#recommend{--cp1:#2168F6;--cp1t:#EDF3FF;--cp1b:#C7DBFF}
+#recommend .seg-count,#recommend .age-count{background:var(--cp1t);color:var(--cp1);font-size:11px;font-weight:600;line-height:18px;padding:0 8px;border-radius:100px}
+/* Plan > Add-on Covers: selected add-on in the left list lost its orange text */
+#ag-addon{--odark:#E3530F}
+
+/* =====================================================================================================================
+   COUNT CHIP NEXT TO A TITLE (v25) — one rule for every "title + count" pair:
+   chip text 11px (was 14px, −21% → next size on the platform scale) at weight 500 (one step lighter than 600),
+   2px × 8px padding, 16px line, and exactly 2px between the title and the chip.
+   Applies to: Vehicle Details (title + vehicle count) · Review Recommendations (segment name + count, age group + count).
+   ===================================================================================================================== */
+.count-pill{font-size:11px!important;font-weight:500!important;line-height:16px!important;padding:2px 8px!important;font-size-adjust:none!important}
+/* v29: title → count chip spacing is 8px everywhere (was 2px) */
+#details .steprow > div:last-child > div:first-child{gap:8px!important}
+#recommend .seg-name-row,#recommend .age-header{gap:8px!important}
+#recommend .seg-count,#recommend .age-count{font-weight:500!important;padding:2px 8px!important;line-height:16px!important;font-size-adjust:none!important}
+
+/* =====================================================================================================================
+   NO 11px TEXT (v26) — the small end of the type scale is 10px and 12px only. Every 10.5 / 11 / 11.5px size is moved:
+   • numeric count chips and badges → 10px (a count chip must be ≥20% smaller than its 13–14px label; 12px is not)
+   • text labels, tags, captions → 12px (11 / 11.5 round to 12; 10.5 rounds to 10)
+   All set exactly (font-size-adjust off). The mock RC / Aadhaar document drawings in the Underwriter viewer are
+   illustrations of a scanned document and keep their miniature sizes.
+   ===================================================================================================================== */
+/* count chips and badges: 10px */
+.count-pill,#recommend .seg-count,#recommend .age-count,#recommend .disc-chip-vpill,.qtab .qn,.flt-tab .n,.vd-opt .ct,.tab .n,.fbadge
+{font-size:10px!important;font-size-adjust:none!important}
+/* 10.5px → 10px */
+#recommend .disc-chip-label,#recommend .zd-locked-tag,#uwdetail .badge,#uwdetail .fs,#uwdetail .sbg,#uwdetail .nav
+{font-size:10px!important;font-size-adjust:none!important}
+/* 11 / 11.5px text → 12px */
+.role .ptag,.umore,.spool,.vfm-hd,.vfm-opt .vm,.ql-menu .fy,.ud-tag,.ud-lbl,.ud-box.bad,
+#recommend .status-pill,#recommend .zd-info-tooltip,#recommend .addons-display-label,#recommend .addons-display-tag,
+#ag-addon .ao-frac,#ag-addon .ao-ab,#uwdetail .ao-frac,#uwdetail .ao-ab,
+#uwdetail .fhs-s,#uwdetail .dstat,#uwdetail .vsp-l,#uwdetail .seg-cmp .fl2,#uwdetail .dnbtn,#uwdetail .dnpos,#uwdetail .fch-pl,
+#uwdetail .hg-l,#uwdetail .hrk .hg-l,#uwdetail .fn-note,#uwdetail .tp,#uwdetail .bc-row,#uwdetail .tbl-foot,
+.rm-file .fd,.rmhist .hgrid .l,.rmhist .hrem .l,
+.kpi .trend,.chartlegend,.seg .save,.acc .hd small,.sbox .k,.field label,.total-box .k
+{font-size:12px!important;font-size-adjust:none!important}
+
+/* =====================================================================================================================
+   COUNT CHIPS MUST HAVE A VISIBLE FILL (v27) — Add-on Covers (Agent Plan page + Underwriter case):
+   • "30 Applied" sat on the grey age-group header with a #EDF3FF fill + light-blue border, which reads as a white chip.
+     Now: solid blue tint #DCE8FF (visible on #F5F5F5), no border, #2168F6 text.
+   • The vehicle count next to each vehicle type ("Bus 10") was plain orange text with no chip.
+     Now: an Orange-100 chip with Orange-500 text, 2px from its label.
+   Both follow the count-chip rule: 10px / 500, 2px × 8px padding, 16px line, fully rounded.
+   Also: on Review Recommendations the grey "Requested" card's vehicle pill (#E8E8E8 on #F2F2F2) was near-invisible → #E0E0E0.
+   ===================================================================================================================== */
+#ag-addon .ao-ab,#uwdetail .ao-ab{background:#DCE8FF!important;border:0!important;color:#2168F6!important;font-size:10px!important;font-weight:500!important;line-height:16px!important;padding:2px 8px!important;border-radius:100px!important;font-size-adjust:none!important}
+#ag-addon .ao-cnt,#uwdetail .ao-cnt{display:inline-block;background:var(--soft);color:var(--brand)!important;font-size:10px!important;font-weight:500!important;line-height:16px;padding:2px 8px;border-radius:100px;margin-left:-4px;font-size-adjust:none!important}   /* 12px row gap − 4px = 8px from the label (v29) */
+#recommend .disc-chip.prev .disc-chip-vpill{background:#E0E0E0!important;color:#424242!important}
+
+/* =====================================================================================================================
+   STICKY BOTTOM BARS (v28) — slide out while scrolling down, slide back in on a small scroll up (driven by body.cta-away).
+   Replaces the old "always visible" override. Applies to every sticky action bar: New Quotes, Vehicle Details, Plan Selection,
+   Review Recommendations, Quote List, Create Policy, Fleet Evaluated, Upload Documents, Underwriter case, RM case.
+   ===================================================================================================================== */
+.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot{transition:transform .25s cubic-bezier(.2,.8,.2,1)!important;will-change:transform}
+body.cta-away :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){transform:translateY(calc(100% + 24px))!important;pointer-events:none!important}
+body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){transform:none!important;opacity:1!important;pointer-events:auto!important}
+@media(prefers-reduced-motion:reduce){.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot{transition:none!important}}
+
+/* Plan > Fleet Discount: "Total Discount" label and its value on one line; label in ink (#212121), same size/weight as before (v30) */
+.totdisc{display:flex;align-items:baseline;gap:8px;padding:10px 16px!important}
+.totdisc .k{color:var(--ink2)!important;white-space:nowrap}
+.totdisc .v{margin-top:0!important}
+
+/* =====================================================================================================================
+   TOOLBAR GROUPING (v34) — Filter / Search sit closer to the table they control, so toolbar + table read as one group,
+   and the group sits closer to the header above it.
+   • toolbar → table: 24px → 19px (−20%)
+   • header / tabs → toolbar: 24px → 20px (Vehicle Details) · 20px → 16px (tabs and page titles on list pages)
+   The header gap stays a little larger than the toolbar → table gap (the description's line height adds ~4px more),
+   so the toolbar visibly belongs to the table. Everything below the table (pagination, notes) is unchanged.
+   ===================================================================================================================== */
+/* Vehicle Details: one card holding header, toolbar, table, pagination, note */
+#details .vd-card{gap:0!important}
+#details .vd-card > .steprow{margin-bottom:20px}
+#details .vd-card > .toolbar{margin-bottom:19px}
+#details .vd-card > .pager{margin-top:24px}
+#details .vd-card > .notebar{margin-top:24px}
+/* list toolbars (Evaluated Cases, Calendar, Underwriter + RM lists, Quote List) */
+.evtools{margin-bottom:19px!important}
+/* Evaluated Cases: tabs → toolbar */
+#evtabs{margin-bottom:16px!important}
+/* page title → list card (Evaluated Cases, Calendar, Underwriter + RM lists) */
+.evhead{margin-bottom:16px!important}
+/* Dashboard › Strategic Customer List: section header → tabs + search, tabs + search → table */
+#dashboard .dsec:has(.qtabs) .dsechd{margin-bottom:16px!important}
+.dsec .qtabs{margin-bottom:19px!important}
+
+/* Quote List summary (v36): 4 fields per row (10 fields → 4 / 4 / 2). The earlier 5-column and ≤1280px 3-column rules are replaced. */
+#quote .ql-sum{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+
+/* Dashboard (v36): the date selector sits opposite the page header, top right, vertically centred on the title block */
+#dashboard .dhead-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+#dashboard .dhead-row .evhead{margin-bottom:0!important}
+#dashboard .dhead-row .evtools{margin:0!important;flex:none}
+
+/* =====================================================================================================================
+   VEHICLE DETAILS HEADER ROW (v37) — same treatment as the Dashboard: header + description take 70% of the card width,
+   5% stays empty, and Filter + Search sit in the remaining 25% at the top right, vertically centred on the header.
+   The toolbar column never drops below 320px so Filter, Clear filters and Search stay usable on smaller laptops.
+   Header → table keeps the 19px toolbar → table gap. Below 1000px it stacks (header, then toolbar).
+   ===================================================================================================================== */
+/* v39: header + description 80%, Filter + Search the remaining 20% (a fixed 24px gutter separates them) */
+#details .vd-card{display:grid!important;grid-template-columns:minmax(0,80fr) 24px minmax(300px,20fr);row-gap:0;align-items:start}
+
+/* v40: pop-up footer buttons are centred in the modal, platform-wide (Select Filter, Select Date and every other
+   pop-up with action buttons). Equal-width pair, 8px apart. */
+.flt-foot{justify-content:center!important}
+.rc-modal-actions,.rc-modal-actions.two{justify-content:center!important}
+.flt-foot .btn,.rc-modal-actions .btn{min-width:140px!important}
+
+/* =====================================================================================================================
+   TABLE HEADERS · SOFT STEEL BLUE (v42) — every table header on the platform: #DCE6F5 fill with dark navy text #14233C,
+   a clear step darker than the page background. (Built on v40; the v41 Lombard navy headers are reverted.)
+   Covers all list tables, Vehicle Details, Quote List (incl. the pinned Actions column), Upload Documents, RM commission
+   and every Underwriter case table (segments, compare tables, document tables).
+   ===================================================================================================================== */
+#app#app thead th{background:#DCE6F5!important;color:#14233C!important;border-bottom-color:#DCE6F5!important}
+
+/* v40: UNDERWRITER + RM LIST PAGES — same treatment as Calendar: title + description 70%, 5% gap, Filter + Select Date +
+   Search 25% at the top right; the white list card is removed so the table and pagination sit on the page background. */
+#app :is(#uw-pending,#uw-approved,#uw-rejected,#rm-pending,#rm-approved,#rm-rejected).screen.on{display:grid!important;grid-template-columns:minmax(0,70fr) minmax(16px,5fr) minmax(420px,25fr);align-items:start}
+#app :is(#uw-pending,#uw-approved,#uw-rejected,#rm-pending,#rm-approved,#rm-rejected) :is(.flowcard,.flowcard > .flowbody){display:contents!important}
+#app :is(#uw-pending,#uw-approved,#uw-rejected,#rm-pending,#rm-approved,#rm-rejected) .evhead{grid-column:1;grid-row:1;margin:0 0 19px!important}
+#app :is(#uw-pending,#uw-approved,#uw-rejected,#rm-pending,#rm-approved,#rm-rejected) .evtools{grid-column:3;grid-row:1;align-self:center;margin:0 0 19px!important;justify-content:flex-end;flex-wrap:nowrap}
+#app :is(#uw-pending,#uw-approved,#uw-rejected,#rm-pending,#rm-approved,#rm-rejected) .evtools .ebtn{flex:none;white-space:nowrap}
+#app :is(#uw-pending,#uw-approved,#uw-rejected,#rm-pending,#rm-approved,#rm-rejected) .evtools .evsearch{flex:1 1 auto!important;min-width:140px!important;margin-left:0}
+#app :is(#uw-pending,#uw-approved,#uw-rejected,#rm-pending,#rm-approved,#rm-rejected) :is(.et-wrap,.epager){grid-column:1 / -1;min-width:0}
+#app#app :is(#uw-pending,#uw-approved,#uw-rejected,#rm-pending,#rm-approved,#rm-rejected) .et-wrap{box-shadow:var(--shadow)!important}
+@media(max-width:1000px){
+  #app :is(#uw-pending,#uw-approved,#uw-rejected,#rm-pending,#rm-approved,#rm-rejected).screen.on{grid-template-columns:minmax(0,1fr)}
+  #app :is(#uw-pending,#uw-approved,#uw-rejected,#rm-pending,#rm-approved,#rm-rejected) .evtools{grid-column:1;grid-row:2;justify-content:flex-start;flex-wrap:wrap}
+}
+#details .vd-card > *{grid-column:1 / -1;min-width:0}
+#details .vd-card > .steprow{grid-column:1;grid-row:1;margin-bottom:19px!important}
+#details .vd-card > .toolbar{grid-column:3;grid-row:1;align-self:center;margin:0 0 19px!important;justify-content:flex-end;flex-wrap:nowrap;gap:8px}
+#details .vd-card > .toolbar .srch{flex:1 1 auto!important;width:auto!important;min-width:140px!important;margin-left:0!important}
+#details .vd-card > .toolbar .vd-clear{flex:none;white-space:nowrap}
+@media(max-width:1000px){
+  #details .vd-card{grid-template-columns:minmax(0,1fr)}
+  #details .vd-card > .toolbar{grid-column:1;grid-row:2;justify-content:flex-start}
+}
+
+/* =====================================================================================================================
+   CALENDAR HEADER ROW (v38) — same treatment as Dashboard and Vehicle Details: title + description take 70%, 5% stays
+   empty, and Filter + Select Date + Search sit in the remaining 25% at the top right, centred on the header.
+   The white list card behind the table is removed: the table (its own card, full card shadow) and the pagination sit
+   directly on the page background. The toolbar column keeps a 420px minimum so all three controls stay usable.
+   ===================================================================================================================== */
+#app #calendar.screen.on{display:grid!important;grid-template-columns:minmax(0,70fr) minmax(16px,5fr) minmax(420px,25fr);align-items:start}
+#app #calendar .flowcard,#app #calendar .flowcard > .flowbody{display:contents!important}
+#app #calendar .evhead{grid-column:1;grid-row:1;margin:0 0 19px!important}
+#app #calendar .evtools{grid-column:3;grid-row:1;align-self:center;margin:0 0 19px!important;justify-content:flex-end;flex-wrap:nowrap}
+#app #calendar .evtools .ebtn{flex:none;white-space:nowrap}
+#app #calendar .evtools .evsearch{flex:1 1 auto!important;min-width:140px!important;margin-left:0}
+#app #calendar .et-wrap,#app #calendar .epager{grid-column:1 / -1;min-width:0}
+#app#app #calendar .et-wrap{box-shadow:var(--shadow)!important}   /* now a page-level card: full shadow, not the nested one */
+@media(max-width:1000px){
+  #app #calendar.screen.on{grid-template-columns:minmax(0,1fr)}
+  #app #calendar .evtools{grid-column:1;grid-row:2;justify-content:flex-start;flex-wrap:wrap}
+}
+
+/* =====================================================================================================================
+   SUCCESS CONFIRMATION (v31) — Fleet Evaluated / Documents Verified / UW + RM submitted (#fleet-success hero).
+   Sequence, plays once (≈1.9s):
+   0.00s  a thin ring draws itself round the badge, like a loader completing
+   0.45s  the ring fills into a solid disc (springy overshoot) while the ring fades
+   0.80s  a soft ripple expands once · confetti bursts out from behind the badge (subtle: ~24 small pieces, short travel, fades)
+   0.85s  the tick draws on (rounded strokes)
+   1.00s  three sparkles twinkle round the badge, one in brand orange
+   1.15s  a single light sweep crosses the disc
+   0.45s+ heading + description fade up beside it
+   Review tone (amber) gets the same motion in amber, without confetti. Reduced motion: final state, no confetti.
+   ===================================================================================================================== */
+.fs-tick{width:72px!important;height:72px!important}
+.fs-tick svg{width:100%;height:100%;overflow:visible}
+.fs-tick :is(.fs-track,.fs-arc,.fs-disc,.fs-ripple,.fs-check,.fs-spark,.fs-sheen,.fs-glow){transform-box:fill-box;transform-origin:center}
+.fs-tick .fs-track{fill:none;stroke:#DFFFE6;stroke-width:3;animation:fsFade .3s .85s ease forwards}
+.fs-tick .fs-arc{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;transform:rotate(-90deg);
+  animation:fsArc .55s cubic-bezier(.65,0,.35,1) forwards,fsFade .3s .85s ease forwards}
+.fs-tick .fs-glow{fill:var(--green);opacity:0;animation:fsGlow 1.1s .6s ease-out forwards}
+.fs-tick .fs-disc{fill:var(--green);transform:scale(0);animation:fsDisc .5s .45s cubic-bezier(.34,1.56,.64,1) forwards}
+.fs-tick .fs-ripple{fill:none;stroke:var(--green);stroke-width:2;opacity:0;animation:fsRip .9s .8s ease-out forwards}
+.fs-tick .fs-check{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:fsChk .38s .85s cubic-bezier(.65,0,.45,1) forwards}
+.fs-tick .fs-sheen{fill:#fff;opacity:0;animation:fsSheen .75s 1.15s ease-in-out forwards}
+.fs-tick .fs-spark{opacity:0;transform:scale(0);animation:fsSpark .7s cubic-bezier(.34,1.56,.64,1) forwards}
+.fs-tick .fs-spark.s1{fill:#FFB693;animation-delay:1s}
+.fs-tick .fs-spark.s2{fill:#7FD3A6;animation-delay:1.12s}
+.fs-tick .fs-spark.s3{fill:var(--green);animation-delay:1.24s}
+.fs-tick .fs-spark.s4{fill:#fff;animation-delay:1.3s}
+@keyframes fsArc{to{stroke-dashoffset:0}}
+@keyframes fsFade{to{opacity:0}}
+@keyframes fsDisc{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes fsGlow{0%{opacity:0;transform:scale(.9)}30%{opacity:.18}100%{opacity:0;transform:scale(1.7)}}
+@keyframes fsRip{0%{opacity:.5;transform:scale(.95)}100%{opacity:0;transform:scale(1.55)}}
+@keyframes fsChk{to{stroke-dashoffset:0}}
+@keyframes fsSheen{0%{opacity:0;transform:translateX(0) rotate(22deg)}20%{opacity:.32}80%{opacity:.32}100%{opacity:0;transform:translateX(92px) rotate(22deg)}}
+/* v32: sparkles pop in, twinkle once, then shrink, spin on and fade out completely (≈1.6s each, staggered) */
+.fs-tick .fs-spark{animation-duration:1.6s!important;animation-timing-function:ease-in-out!important}
+@keyframes fsSpark{
+  0%{opacity:0;transform:scale(0) rotate(0)}
+  18%{opacity:1;transform:scale(1.25) rotate(45deg)}
+  32%{opacity:1;transform:scale(.85) rotate(70deg)}
+  46%{opacity:1;transform:scale(1.05) rotate(90deg)}
+  62%{opacity:.9;transform:scale(1) rotate(110deg)}
+  100%{opacity:0;transform:scale(0) rotate(180deg)}}
+/* review tone (sent to Underwriter): amber */
+.fs-hero.review .fs-tick .fs-track{stroke:#FFE7C2!important;fill:none!important}
+.fs-hero.review .fs-tick :is(.fs-arc,.fs-ripple){stroke:#B26A00!important;fill:none!important}
+.fs-hero.review .fs-tick :is(.fs-disc,.fs-glow){fill:#B26A00!important}
+.fs-hero.review .fs-tick .fs-spark.s2,.fs-hero.review .fs-tick .fs-spark.s3{fill:#E9A83A!important}
+/* text beside the badge fades up */
+.fs-hero.fs-play .fs-hero-tx{animation:fsTx .5s .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fsTx{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* confetti burst */
+.fs-confetti i.fsb{top:0;left:0}
+@keyframes fsBurst{
+  0%{opacity:0;transform:translate(-50%,-50%) translate(0,0) scale(.3) rotate(0)}
+  12%{opacity:var(--o)}
+  65%{opacity:var(--o);transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1) rotate(var(--r))}
+  100%{opacity:0;transform:translate(-50%,-50%) translate(var(--dx),calc(var(--dy) + 34px)) scale(.85) rotate(calc(var(--r) * 1.5))}}
+@media(prefers-reduced-motion:reduce){
+  .fs-tick :is(.fs-track,.fs-arc,.fs-disc,.fs-ripple,.fs-check,.fs-spark,.fs-sheen,.fs-glow),.fs-hero.fs-play .fs-hero-tx{animation:none!important}
+  .fs-tick .fs-disc{transform:none;opacity:1}.fs-tick .fs-check{stroke-dashoffset:0}
+  .fs-tick :is(.fs-track,.fs-arc,.fs-ripple,.fs-sheen,.fs-glow,.fs-spark){opacity:0}}
 </style>
 </head>
 <body>
@@ -2539,8 +3006,10 @@ b,strong{font-weight:600}
 
       <!-- DASHBOARD (plain, grey) -->
       <section class="screen" id="dashboard">
-        <div class="evhead"><div class="dtitle">Dashboard</div><div class="dsub">Track key KPIs and gain insights to drive smarter decisions.</div></div>
-        <div class="evtools"><button class="ebtn" type="button" id="dsb-dashboard" onclick="dsOpen('dashboard')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">calendar_today</span><span id="dsl-dashboard">Select Date</span></button></div>
+        <div class="dhead-row">
+          <div class="evhead"><div class="dtitle">Dashboard</div><div class="dsub">Track key KPIs and gain insights to drive smarter decisions.</div></div>
+          <div class="evtools"><button class="ebtn" type="button" id="dsb-dashboard" onclick="dsOpen('dashboard')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">calendar_today</span><span id="dsl-dashboard">Select Date</span></button></div>
+        </div>
         <div class="kcards">
           <div class="kcard"><div class="kh"><span class="kic"><span class="msym">currency_rupee</span></span><span class="klab">Net Premium</span></div><div class="kv"><span class="knum">₹50,000</span><span class="kpill up"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>+15%</span></div></div>
           <div class="kcard"><div class="kh"><span class="kic"><span class="msym">data_check</span></span><span class="klab">Policy Booked</span></div><div class="kv"><span class="knum">10,000</span><span class="kpill up"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>+15%</span></div></div>
@@ -2596,13 +3065,11 @@ b,strong{font-weight:600}
   </div>
   <div class="qpager">
     <button class="qarrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <button class="qpg">Back</button>
     <button class="qpg on">1</button>
     <button class="qpg">2</button>
     <button class="qpg">3</button>
     <button class="qpg">4</button>
     <button class="qpg">5</button>
-    <button class="qpg">Next</button>
     <button class="qarrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
   </div>
 </div>
@@ -2757,7 +3224,7 @@ b,strong{font-weight:600}
         <div class="rc-dialog appr-dialog">
           <button class="rc-x" aria-label="Close" onclick="approveAnother()"><span class="msym">close</span></button>
           <div class="appr-tick" id="appr-tick"></div>
-          <div class="rc-modal-title">Fleet Evaluated and Sent for Commission Finalization</div>
+          <div class="rc-modal-title">Fleet Evaluated and Sent for Commission Approval</div>
           <div class="rc-modal-body">Congratulations! The fleet has been evaluated. The Regional Manager will soon contact you to finalize the commission.</div>
           <div class="appr-det" id="appr-det">
             <div class="appr-row"><span class="l">Fleet ID</span><span class="r" id="appr-fid">FMS_1111</span></div>
@@ -2840,7 +3307,7 @@ b,strong{font-weight:600}
               <div class="sub" style="margin-top:4px">The vehicle details below are sourced from VAHAN. Please review and correct any discrepancies to ensure the information is accurate.</div>
             </div></div>
             <div class="toolbar">
-              <button class="ebtn vd-fbtn" type="button" id="vd-fbtn" onclick="vdOpenFilter()" aria-haspopup="dialog"><span class="msym">filter_alt</span>Apply Filter<span class="fbadge" id="vd-fbadge" hidden>0</span></button>
+              <button class="ebtn vd-fbtn" type="button" id="vd-fbtn" onclick="vdOpenFilter()" aria-haspopup="dialog"><span class="msym">filter_alt</span>Filter<span class="fbadge" id="vd-fbadge" hidden>0</span></button>
               <button class="btn link vd-clear" id="vd-clear" hidden onclick="vdClear()">Clear filters</button>
               <label class="srch" style="margin-left:auto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#BDBDBD" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="vd-q" placeholder="Search vehicles" aria-label="Search vehicles" oninput="vdSearch(this.value)" autocomplete="off"></label>
             </div>
@@ -2925,59 +3392,59 @@ b,strong{font-weight:600}
       <!-- QUOTE (flow card) -->
       <section class="screen" id="quote">
         <div class="flowcard">
-          <div class="subhead"><svg class="back" onclick="go('upload')" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg><nav class="bc" aria-label="Breadcrumb"><button class="bc-lk" onclick="go('upload')">New Quotes</button><span class="bc-sep">/</span><span class="cur">Quote List</span></nav><div class="istep" id="istep-quote"></div></div>
+          <div class="subhead"><svg class="back" onclick="qlBack()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg><nav class="bc" aria-label="Breadcrumb"><button class="bc-lk" onclick="qlBack()">Evaluated Cases</button><span class="bc-sep">/</span><span class="cur">Quote List</span></nav><div class="istep" id="istep-quote"></div></div>
           <div class="flowbody">
 
-            <!-- Summary -->
+            <!-- v15: Quote List (redesigned from quote-list-filter-table.html, in the FMS design language) -->
             <div class="card pad">
-              <div class="steprow"><div class="stepic"><span class="msym">receipt_long</span></div><div><div class="aotitle">Quote Details</div><div class="sub" style="margin:4px 0 16px">Generate quotes for all fleet vehicles, and update details as needed to book your policy.</div></div></div>
-              <div class="qsum">
+              <div class="ql-top">
+                <div class="steprow"><div class="stepic"><span class="msym">receipt_long</span></div><div><div class="aotitle">Quote List</div><div class="sub" style="margin-top:4px">View and modify quotes for all fleet vehicles, and update details as needed to book your policy.</div></div></div>              </div>
+              <div class="qsum ql-sum">
                 <div class="qf"><div class="k">Business Name</div><div class="v name" title="Bhavani Enterprises Pvt. Ltd.">Bhavani Enterprises Pvt. Ltd.</div></div>
-                <div class="qf"><div class="k">Evaluation ID</div><div class="v" id="q-evid">FMS_1111</div></div>
-                <div class="qf"><div class="k">Total Premium</div><div class="v">₹805,000</div></div>
+                <div class="qf"><div class="k">Fleet ID</div><div class="v" id="q-evid">FMS_1111</div></div>
                 <div class="qf"><div class="k">Fleet Type</div><div class="v">Exclusive</div></div>
-                <div class="qf"><div class="k">Total Vehicles</div><div class="v">200</div></div>
-                <div class="qf"><div class="k">ZD Declaration</div><div class="v">60% (90 vehicles)</div></div>
-                <div class="qf"><div class="k">Phone Number</div><div class="v">8507290504</div></div>
+                <div class="qf"><div class="k">Vehicles (Approved / Total)</div><div class="v">180 / 200</div></div>
+                <div class="qf"><div class="k">Total Premium</div><div class="v">₹50,00,000</div></div>
+                <div class="qf"><div class="k">ZD Declaration</div><div class="v">60% <span class="mut">(72 / 120 eligible)</span></div></div>
+                <div class="qf"><div class="k">Current ZD Penetration</div><div class="v">17% <span class="mut">(12 / 72)</span></div></div>
+                <div class="qf"><div class="k">Overall Penetration</div><div class="v">55% <span class="mut">(99 / 180)</span></div></div>
+                <div class="qf"><div class="k">Overall Retention</div><div class="v">78% <span class="mut">(78 / 100)</span></div></div>
+                <div class="qf"><div class="k">Phone Number</div><div class="v">9112345678</div></div>
               </div>
             </div>
 
-            <!-- Table -->
-            <div class="card" style="border:1px solid var(--line);border-radius:16px;padding:8px 20px 20px">
-              <div class="qtabs">
-                <button class="qtab on" onclick="qtab(this)">All <span class="qn">20</span></button>
-                <button class="qtab" onclick="qtab(this)">Pending <span class="qn">20</span></button>
-                <button class="qtab" onclick="qtab(this)">Booked <span class="qn">20</span></button>
-                <div class="srch qsrch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#BDBDBD" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="text" id="qsearch" placeholder="Search &ldquo;Reg number&rdquo;" oninput="qsearch(this.value)" autocomplete="off"></div>
-              </div>
-              <div class="tbl-wrap"><table class="qtbl">
-                <colgroup><col style="width:22%"><col style="width:18%"><col style="width:18%"><col style="width:20%"><col style="width:22%"></colgroup>
+            <div class="card pad">
+              <div class="evtools"><button class="ebtn" type="button" id="ql-fbtn" onclick="qlOpenFilter()" aria-haspopup="dialog"><span class="msym" style="font-size:18px">filter_alt</span>Filter<span class="fbadge" id="ql-fbadge" hidden></span></button><label class="evsearch"><span class="msym" aria-hidden="true">search</span><input type="search" id="ql-q" placeholder="Search &ldquo;Reg number, Quote ID&rdquo;" aria-label="Search by Reg number or Quote ID" autocomplete="off" oninput="qlSearch(this.value)"><button type="button" class="sq-x" id="ql-qx" aria-label="Clear search" hidden onclick="qlSearch('',true)"><span class="msym">close</span></button></label></div>
+              <div class="et-wrap"><div class="et-scroll"><table class="et ql-tbl">
+                <colgroup><col style="width:170px"><col style="width:120px"><col style="width:130px"><col style="width:130px"><col style="width:110px"><col style="width:130px"><col style="width:150px"><col style="width:100px"><col style="width:100px"><col style="width:120px"><col style="width:130px"><col style="width:130px"><col style="width:184px"></colgroup>
                 <thead><tr>
-                  <th style="white-space:nowrap">Reg Number</th>
-                  <th><span class="qthch">Policy Expiry <span class="msym" style="font-size:16px" aria-hidden="true">keyboard_arrow_down</span></span></th>
-                  <th>Premium Amount</th>
-                  <th><span class="qthch">Policy Status <span class="msym" style="font-size:16px" aria-hidden="true">keyboard_arrow_down</span></span></th>
-                  <th>Actions</th>
+                  <th>Registration Number</th><th>Transaction Type</th><th>Current Policy Booked Date</th><th>Current Policy Expiry Date</th><th>Current Policy Provider</th><th>Current Policy Premium</th><th>Current Policy Status</th><th>Renewal Due</th><th>Rollover Due</th><th>Due Date</th><th>Quotation Premium</th><th>Next Policy Premium</th><th>Actions</th>
                 </tr></thead>
-                <tbody id="quotes"></tbody></table>
-              </div>
-              <div class="qpager">
-                <button class="qarrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
-                <button class="qpg">Back</button>
-                <button class="qpg on">1</button>
-                <button class="qpg">2</button>
-                <button class="qpg">3</button>
-                <button class="qpg">4</button>
-                <button class="qpg">5</button>
-                <button class="qpg">Next</button>
-                <button class="qarrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
-              </div>
+                <tbody id="ql-rows"></tbody></table></div></div>
+              <div class="qpager" id="ql-pager"></div>
             </div>
 
             <div class="notebar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span><b>Note:</b> Please ensure that the NCB and IDV values are accurately adjusted before generating or sending the quote.</span></div>
           </div>
+          <div class="flowfoot" id="ql-foot">
+            <button class="btn ghost" type="button" onclick="qlAdd()">Add Vehicles</button>
+            <button class="btn primary" type="button" onclick="qlDownload()"><span id="ql-dltxt">Download Quote Summary</span></button>
+          </div>
         </div>
       </section>
+
+      <!-- Quote List: book renewal / rollover confirmation -->
+      <div class="rc-mask" id="ql-book" onclick="if(event.target===this)qlBookClose()">
+        <div class="rc-dialog appr-dialog" role="dialog" aria-modal="true" aria-labelledby="ql-bt" aria-describedby="ql-bp">
+          <button class="rc-x" type="button" aria-label="Close" onclick="qlBookClose()"><span class="msym">close</span></button>
+          <div class="rc-ic lg"><span class="msym">event_available</span></div>
+          <h2 class="rc-modal-title" id="ql-bt">Book Renewal Policy</h2>
+          <div class="rc-modal-body" id="ql-bp"></div>
+          <div class="appr-det" id="ql-bd"></div>
+          <div class="rc-modal-actions two"><button class="btn ghost" type="button" onclick="qlBookClose()">Cancel</button><button class="btn primary" type="button" id="ql-bok" onclick="qlBookConfirm()">Book Renewal Policy</button></div>
+        </div>
+      </div>
+      <div class="ql-menu" id="ql-menu" role="menu" hidden></div>
 
       <!-- POLICY (flow card) -->
       <section class="screen" id="policy">
@@ -3034,7 +3501,7 @@ b,strong{font-weight:600}
             <div class="fs-confetti" id="fs-confetti" aria-hidden="true"></div>
             <div class="fs-tick" id="fs-tick" aria-hidden="true"></div>
             <div class="fs-hero-tx">
-              <div class="dtitle" id="fs-title">Fleet Evaluated and Sent for Commission Finalization</div>
+              <div class="dtitle" id="fs-title">Fleet Evaluated and Sent for Commission Approval</div>
               <div class="dsub" id="fs-desc">Congratulations! The fleet has been evaluated. The Regional Manager will soon contact you to finalize the commission.</div>
             </div>
           </div>
@@ -3053,7 +3520,7 @@ b,strong{font-weight:600}
               <div class="dsechd"><span class="sic"><span class="msym">route</span></span><span class="stt">What happens next</span></div>
               <ol class="fs-steps" id="fs-steps">
                 <li class="fs-step done"><span class="fs-dot"><span class="msym">check</span></span><div><div class="t">Fleet evaluated</div><div class="d">Completed just now</div></div></li>
-                <li class="fs-step now"><span class="fs-dot"></span><div><div class="t">Commission finalization <span class="st amber">In progress</span></div><div class="d">Your Regional Manager will contact you shortly.</div></div></li>
+                <li class="fs-step now"><span class="fs-dot"></span><div><div class="t">Commission approval <span class="st amber">In progress</span></div><div class="d">Your Regional Manager will contact you shortly.</div></div></li>
                 <li class="fs-step"><span class="fs-dot"></span><div><div class="t">Quote generated</div><div class="d">Your quote is generated once the commission is finalized.</div></div></li>
               </ol>            </div>
           </div>
@@ -3113,11 +3580,11 @@ b,strong{font-weight:600}
             <section class="screen" id="calendar">
         <div class="flowcard" style="border-radius:20px"><div class="flowbody" style="gap:0">
           <div class="evhead"><div class="dtitle">Calendar</div><div class="dsub">Choose a date range to track fleet policy expirations.</div></div>
-          <div class="evtools"><button class="ebtn" type="button" id="lfb-calendar" onclick="lfOpen('calendar')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">filter_alt</span>Apply Filter<span class="fbadge" id="lfn-calendar" hidden></span></button><button class="ebtn" type="button" id="dsb-calendar" onclick="dsOpen('calendar')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">calendar_today</span><span id="dsl-calendar">Select Date</span></button><label class="evsearch"><span class="msym" aria-hidden="true">search</span><input type="search" id="sq-calendar" placeholder="Search “Reg No., Business name”" aria-label="Search by Reg No., Business name" autocomplete="off" oninput="sqSet('calendar',this.value,this.selectionStart)"><button type="button" class="sq-x" aria-label="Clear search" onclick="sqClear('calendar')" hidden><span class="msym">close</span></button></label></div>
+          <div class="evtools"><button class="ebtn" type="button" id="lfb-calendar" onclick="lfOpen('calendar')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">filter_alt</span>Filter<span class="fbadge" id="lfn-calendar" hidden></span></button><button class="ebtn" type="button" id="dsb-calendar" onclick="dsOpen('calendar')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">calendar_today</span><span id="dsl-calendar">Select Date</span></button><label class="evsearch"><span class="msym" aria-hidden="true">search</span><input type="search" id="sq-calendar" placeholder="Search “Reg No., Business name”" aria-label="Search by Reg No., Business name" autocomplete="off" oninput="sqSet('calendar',this.value,this.selectionStart)"><button type="button" class="sq-x" aria-label="Clear search" onclick="sqClear('calendar')" hidden><span class="msym">close</span></button></label></div>
           <div class="et-wrap"><div class="et-scroll"><table class="et"><thead><tr>
             <th><span class="thsort">Reg No. <span class="msym">unfold_more</span></span></th><th><span class="thsort">Business Name <span class="msym">unfold_more</span></span></th><th><span class="thsort">Policy Expiry <span class="msym">unfold_more</span></span></th><th><span class="thsort">Policy Status <span class="msym">unfold_more</span></span></th><th>Premium</th><th>Actions</th>
           </tr></thead><tbody id="calrows"></tbody></table></div></div>
-          <div class="epager"><button class="enav"><span class="msym">chevron_left</span>Back</button><button class="epg">1</button><button class="epg on">2</button><button class="epg">3</button><button class="epg">4</button><button class="epg">5</button><button class="enav">Next<span class="msym">chevron_right</span></button></div>
+          <div class="epager"><button class="enav" aria-label="Previous page"><span class="msym">chevron_left</span></button><button class="epg">1</button><button class="epg on">2</button><button class="epg">3</button><button class="epg">4</button><button class="epg">5</button><button class="enav" aria-label="Next page"><span class="msym">chevron_right</span></button></div>
         </div></div>
       </section>
 
@@ -3132,31 +3599,31 @@ b,strong{font-weight:600}
       <section class="screen" id="uw-pending">
         <div class="flowcard" style="border-radius:20px"><div class="flowbody" style="gap:0">
           <div class="evhead"><div class="dtitle">Pending cases</div><div class="dsub">Discover pending fleet cases that require underwriter evaluation.</div></div>
-          <div class="evtools"><button class="ebtn" type="button" id="lfb-uw-pending" onclick="lfOpen('uw-pending')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">filter_alt</span>Apply Filter<span class="fbadge" id="lfn-uw-pending" hidden></span></button><button class="ebtn" type="button" id="dsb-uw-pending" onclick="dsOpen('uw-pending')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">calendar_today</span><span id="dsl-uw-pending">Select Date</span></button><label class="evsearch"><span class="msym" aria-hidden="true">search</span><input type="search" id="sq-uw-pending" placeholder="Search “Evaluation ID, Business name”" aria-label="Search by Evaluation ID, Business name" autocomplete="off" oninput="sqSet('uw-pending',this.value,this.selectionStart)"><button type="button" class="sq-x" aria-label="Clear search" onclick="sqClear('uw-pending')" hidden><span class="msym">close</span></button></label></div>
+          <div class="evtools"><button class="ebtn" type="button" id="lfb-uw-pending" onclick="lfOpen('uw-pending')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">filter_alt</span>Filter<span class="fbadge" id="lfn-uw-pending" hidden></span></button><button class="ebtn" type="button" id="dsb-uw-pending" onclick="dsOpen('uw-pending')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">calendar_today</span><span id="dsl-uw-pending">Select Date</span></button><label class="evsearch"><span class="msym" aria-hidden="true">search</span><input type="search" id="sq-uw-pending" placeholder="Search “Evaluation ID, Business name”" aria-label="Search by Evaluation ID, Business name" autocomplete="off" oninput="sqSet('uw-pending',this.value,this.selectionStart)"><button type="button" class="sq-x" aria-label="Clear search" onclick="sqClear('uw-pending')" hidden><span class="msym">close</span></button></label></div>
           <div class="et-wrap"><div class="et-scroll"><table class="et wide"><thead><tr>
             <th>Evaluation ID</th><th>Fleet Version</th><th>Business Name</th><th><span class="thsort">Date <span class="msym">unfold_more</span></span></th><th><span class="thsort">SLR (%) <span class="msym">unfold_more</span></span></th><th><span class="thsort">Reason <span class="msym">unfold_more</span></span></th><th>Agent Name</th><th>Location</th><th>U/W Assigned</th>
           </tr></thead><tbody id="uwp-rows"></tbody></table></div></div>
-          <div class="epager"><button class="enav"><span class="msym">chevron_left</span>Back</button><button class="epg">1</button><button class="epg on">2</button><button class="epg">3</button><button class="epg">4</button><button class="epg">5</button><button class="enav">Next<span class="msym">chevron_right</span></button></div>
+          <div class="epager"><button class="enav" aria-label="Previous page"><span class="msym">chevron_left</span></button><button class="epg">1</button><button class="epg on">2</button><button class="epg">3</button><button class="epg">4</button><button class="epg">5</button><button class="enav" aria-label="Next page"><span class="msym">chevron_right</span></button></div>
         </div></div>
       </section>
       <section class="screen" id="uw-approved">
         <div class="flowcard" style="border-radius:20px"><div class="flowbody" style="gap:0">
           <div class="evhead"><div class="dtitle">Approved cases</div><div class="dsub">Discover fleet cases approved by underwriters.</div></div>
-          <div class="evtools"><button class="ebtn" type="button" id="lfb-uw-approved" onclick="lfOpen('uw-approved')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">filter_alt</span>Apply Filter<span class="fbadge" id="lfn-uw-approved" hidden></span></button><button class="ebtn" type="button" id="dsb-uw-approved" onclick="dsOpen('uw-approved')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">calendar_today</span><span id="dsl-uw-approved">Select Date</span></button><label class="evsearch"><span class="msym" aria-hidden="true">search</span><input type="search" id="sq-uw-approved" placeholder="Search “Evaluation ID, Business name”" aria-label="Search by Evaluation ID, Business name" autocomplete="off" oninput="sqSet('uw-approved',this.value,this.selectionStart)"><button type="button" class="sq-x" aria-label="Clear search" onclick="sqClear('uw-approved')" hidden><span class="msym">close</span></button></label></div>
+          <div class="evtools"><button class="ebtn" type="button" id="lfb-uw-approved" onclick="lfOpen('uw-approved')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">filter_alt</span>Filter<span class="fbadge" id="lfn-uw-approved" hidden></span></button><button class="ebtn" type="button" id="dsb-uw-approved" onclick="dsOpen('uw-approved')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">calendar_today</span><span id="dsl-uw-approved">Select Date</span></button><label class="evsearch"><span class="msym" aria-hidden="true">search</span><input type="search" id="sq-uw-approved" placeholder="Search “Evaluation ID, Business name”" aria-label="Search by Evaluation ID, Business name" autocomplete="off" oninput="sqSet('uw-approved',this.value,this.selectionStart)"><button type="button" class="sq-x" aria-label="Clear search" onclick="sqClear('uw-approved')" hidden><span class="msym">close</span></button></label></div>
           <div class="et-wrap"><div class="et-scroll"><table class="et wide"><thead><tr>
             <th>Evaluation ID</th><th>Fleet Version</th><th>Business Name</th><th><span class="thsort">Date <span class="msym">unfold_more</span></span></th><th><span class="thsort">SLR (%) <span class="msym">unfold_more</span></span></th><th><span class="thsort">Status <span class="msym">unfold_more</span></span></th><th>Agent Name</th><th>Location</th><th>U/W Assigned</th>
           </tr></thead><tbody id="uwa-rows"></tbody></table></div></div>
-          <div class="epager"><button class="enav"><span class="msym">chevron_left</span>Back</button><button class="epg">1</button><button class="epg on">2</button><button class="epg">3</button><button class="epg">4</button><button class="epg">5</button><button class="enav">Next<span class="msym">chevron_right</span></button></div>
+          <div class="epager"><button class="enav" aria-label="Previous page"><span class="msym">chevron_left</span></button><button class="epg">1</button><button class="epg on">2</button><button class="epg">3</button><button class="epg">4</button><button class="epg">5</button><button class="enav" aria-label="Next page"><span class="msym">chevron_right</span></button></div>
         </div></div>
       </section>
       <section class="screen" id="uw-rejected">
         <div class="flowcard" style="border-radius:20px"><div class="flowbody" style="gap:0">
           <div class="evhead"><div class="dtitle">Rejected cases</div><div class="dsub">Discover fleet cases rejected for policy booking.</div></div>
-          <div class="evtools"><button class="ebtn" type="button" id="lfb-uw-rejected" onclick="lfOpen('uw-rejected')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">filter_alt</span>Apply Filter<span class="fbadge" id="lfn-uw-rejected" hidden></span></button><button class="ebtn" type="button" id="dsb-uw-rejected" onclick="dsOpen('uw-rejected')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">calendar_today</span><span id="dsl-uw-rejected">Select Date</span></button><label class="evsearch"><span class="msym" aria-hidden="true">search</span><input type="search" id="sq-uw-rejected" placeholder="Search “Evaluation ID, Business name”" aria-label="Search by Evaluation ID, Business name" autocomplete="off" oninput="sqSet('uw-rejected',this.value,this.selectionStart)"><button type="button" class="sq-x" aria-label="Clear search" onclick="sqClear('uw-rejected')" hidden><span class="msym">close</span></button></label></div>
+          <div class="evtools"><button class="ebtn" type="button" id="lfb-uw-rejected" onclick="lfOpen('uw-rejected')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">filter_alt</span>Filter<span class="fbadge" id="lfn-uw-rejected" hidden></span></button><button class="ebtn" type="button" id="dsb-uw-rejected" onclick="dsOpen('uw-rejected')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">calendar_today</span><span id="dsl-uw-rejected">Select Date</span></button><label class="evsearch"><span class="msym" aria-hidden="true">search</span><input type="search" id="sq-uw-rejected" placeholder="Search “Evaluation ID, Business name”" aria-label="Search by Evaluation ID, Business name" autocomplete="off" oninput="sqSet('uw-rejected',this.value,this.selectionStart)"><button type="button" class="sq-x" aria-label="Clear search" onclick="sqClear('uw-rejected')" hidden><span class="msym">close</span></button></label></div>
           <div class="et-wrap"><div class="et-scroll"><table class="et wide"><thead><tr>
             <th>Evaluation ID</th><th>Fleet Version</th><th>Business Name</th><th><span class="thsort">Date <span class="msym">unfold_more</span></span></th><th><span class="thsort">SLR (%) <span class="msym">unfold_more</span></span></th><th>Agent Name</th><th>Location</th><th>U/W Assigned</th>
           </tr></thead><tbody id="uwr-rows"></tbody></table></div></div>
-          <div class="epager"><button class="enav"><span class="msym">chevron_left</span>Back</button><button class="epg">1</button><button class="epg on">2</button><button class="epg">3</button><button class="epg">4</button><button class="epg">5</button><button class="enav">Next<span class="msym">chevron_right</span></button></div>
+          <div class="epager"><button class="enav" aria-label="Previous page"><span class="msym">chevron_left</span></button><button class="epg">1</button><button class="epg on">2</button><button class="epg">3</button><button class="epg">4</button><button class="epg">5</button><button class="enav" aria-label="Next page"><span class="msym">chevron_right</span></button></div>
         </div></div>
       </section>
       <section class="screen" id="uw-detail"><div id="uwdetail">
@@ -3773,25 +4240,25 @@ b,strong{font-weight:600}
       <section class="screen" id="rm-pending">
         <div class="flowcard" style="border-radius:20px"><div class="flowbody" style="gap:0">
           <div class="evhead"><div class="dtitle">Pending cases</div><div class="dsub">Review the pending cases of fleets received from agents that need further action for approval.</div></div>
-          <div class="evtools"><button class="ebtn" type="button" id="lfb-rm-pending" onclick="lfOpen('rm-pending')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">filter_alt</span>Apply Filter<span class="fbadge" id="lfn-rm-pending" hidden></span></button><button class="ebtn" type="button" id="dsb-rm-pending" onclick="dsOpen('rm-pending')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">calendar_today</span><span id="dsl-rm-pending">Select Date</span></button><label class="evsearch"><span class="msym" aria-hidden="true">search</span><input type="search" id="sq-rm-pending" placeholder="Search “Evaluation ID, Business name”" aria-label="Search by Evaluation ID, Business name" autocomplete="off" oninput="sqSet('rm-pending',this.value,this.selectionStart)"><button type="button" class="sq-x" aria-label="Clear search" onclick="sqClear('rm-pending')" hidden><span class="msym">close</span></button></label></div>
+          <div class="evtools"><button class="ebtn" type="button" id="lfb-rm-pending" onclick="lfOpen('rm-pending')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">filter_alt</span>Filter<span class="fbadge" id="lfn-rm-pending" hidden></span></button><button class="ebtn" type="button" id="dsb-rm-pending" onclick="dsOpen('rm-pending')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">calendar_today</span><span id="dsl-rm-pending">Select Date</span></button><label class="evsearch"><span class="msym" aria-hidden="true">search</span><input type="search" id="sq-rm-pending" placeholder="Search “Evaluation ID, Business name”" aria-label="Search by Evaluation ID, Business name" autocomplete="off" oninput="sqSet('rm-pending',this.value,this.selectionStart)"><button type="button" class="sq-x" aria-label="Clear search" onclick="sqClear('rm-pending')" hidden><span class="msym">close</span></button></label></div>
           <div class="et-wrap"><div class="et-scroll"><table class="et wide"><thead><tr><th>Evaluation ID</th><th>Fleet Version</th><th>Business Name</th><th><span class="thsort">Date <span class="msym">unfold_more</span></span></th><th>Status</th><th>Agent Name</th><th>Location</th><th>U/W Assigned</th></tr></thead><tbody id="rmp-rows"></tbody></table></div></div>
-          <div class="epager"><button class="enav"><span class="msym">chevron_left</span>Back</button><button class="epg">1</button><button class="epg on">2</button><button class="epg">3</button><button class="epg">4</button><button class="epg">5</button><button class="enav">Next<span class="msym">chevron_right</span></button></div>
+          <div class="epager"><button class="enav" aria-label="Previous page"><span class="msym">chevron_left</span></button><button class="epg">1</button><button class="epg on">2</button><button class="epg">3</button><button class="epg">4</button><button class="epg">5</button><button class="enav" aria-label="Next page"><span class="msym">chevron_right</span></button></div>
         </div></div>
       </section>
       <section class="screen" id="rm-approved">
         <div class="flowcard" style="border-radius:20px"><div class="flowbody" style="gap:0">
           <div class="evhead"><div class="dtitle">Approved cases</div><div class="dsub">Fleet cases where commission has been submitted and approved.</div></div>
-          <div class="evtools"><button class="ebtn" type="button" id="lfb-rm-approved" onclick="lfOpen('rm-approved')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">filter_alt</span>Apply Filter<span class="fbadge" id="lfn-rm-approved" hidden></span></button><button class="ebtn" type="button" id="dsb-rm-approved" onclick="dsOpen('rm-approved')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">calendar_today</span><span id="dsl-rm-approved">Select Date</span></button><label class="evsearch"><span class="msym" aria-hidden="true">search</span><input type="search" id="sq-rm-approved" placeholder="Search “Evaluation ID, Business name”" aria-label="Search by Evaluation ID, Business name" autocomplete="off" oninput="sqSet('rm-approved',this.value,this.selectionStart)"><button type="button" class="sq-x" aria-label="Clear search" onclick="sqClear('rm-approved')" hidden><span class="msym">close</span></button></label></div>
+          <div class="evtools"><button class="ebtn" type="button" id="lfb-rm-approved" onclick="lfOpen('rm-approved')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">filter_alt</span>Filter<span class="fbadge" id="lfn-rm-approved" hidden></span></button><button class="ebtn" type="button" id="dsb-rm-approved" onclick="dsOpen('rm-approved')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">calendar_today</span><span id="dsl-rm-approved">Select Date</span></button><label class="evsearch"><span class="msym" aria-hidden="true">search</span><input type="search" id="sq-rm-approved" placeholder="Search “Evaluation ID, Business name”" aria-label="Search by Evaluation ID, Business name" autocomplete="off" oninput="sqSet('rm-approved',this.value,this.selectionStart)"><button type="button" class="sq-x" aria-label="Clear search" onclick="sqClear('rm-approved')" hidden><span class="msym">close</span></button></label></div>
           <div class="et-wrap"><div class="et-scroll"><table class="et wide"><thead><tr><th>Evaluation ID</th><th>Fleet Version</th><th>Business Name</th><th><span class="thsort">Date <span class="msym">unfold_more</span></span></th><th>Status</th><th>Agent Name</th><th>Location</th><th>U/W Assigned</th></tr></thead><tbody id="rma-rows"></tbody></table></div></div>
-          <div class="epager"><button class="enav"><span class="msym">chevron_left</span>Back</button><button class="epg">1</button><button class="epg on">2</button><button class="epg">3</button><button class="epg">4</button><button class="epg">5</button><button class="enav">Next<span class="msym">chevron_right</span></button></div>
+          <div class="epager"><button class="enav" aria-label="Previous page"><span class="msym">chevron_left</span></button><button class="epg">1</button><button class="epg on">2</button><button class="epg">3</button><button class="epg">4</button><button class="epg">5</button><button class="enav" aria-label="Next page"><span class="msym">chevron_right</span></button></div>
         </div></div>
       </section>
       <section class="screen" id="rm-rejected">
         <div class="flowcard" style="border-radius:20px"><div class="flowbody" style="gap:0">
           <div class="evhead"><div class="dtitle">Rejected cases</div><div class="dsub">Fleet cases rejected for policy booking.</div></div>
-          <div class="evtools"><button class="ebtn" type="button" id="lfb-rm-rejected" onclick="lfOpen('rm-rejected')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">filter_alt</span>Apply Filter<span class="fbadge" id="lfn-rm-rejected" hidden></span></button><button class="ebtn" type="button" id="dsb-rm-rejected" onclick="dsOpen('rm-rejected')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">calendar_today</span><span id="dsl-rm-rejected">Select Date</span></button><label class="evsearch"><span class="msym" aria-hidden="true">search</span><input type="search" id="sq-rm-rejected" placeholder="Search “Evaluation ID, Business name”" aria-label="Search by Evaluation ID, Business name" autocomplete="off" oninput="sqSet('rm-rejected',this.value,this.selectionStart)"><button type="button" class="sq-x" aria-label="Clear search" onclick="sqClear('rm-rejected')" hidden><span class="msym">close</span></button></label></div>
+          <div class="evtools"><button class="ebtn" type="button" id="lfb-rm-rejected" onclick="lfOpen('rm-rejected')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">filter_alt</span>Filter<span class="fbadge" id="lfn-rm-rejected" hidden></span></button><button class="ebtn" type="button" id="dsb-rm-rejected" onclick="dsOpen('rm-rejected')" aria-haspopup="dialog"><span class="msym" style="font-size:18px">calendar_today</span><span id="dsl-rm-rejected">Select Date</span></button><label class="evsearch"><span class="msym" aria-hidden="true">search</span><input type="search" id="sq-rm-rejected" placeholder="Search “Evaluation ID, Business name”" aria-label="Search by Evaluation ID, Business name" autocomplete="off" oninput="sqSet('rm-rejected',this.value,this.selectionStart)"><button type="button" class="sq-x" aria-label="Clear search" onclick="sqClear('rm-rejected')" hidden><span class="msym">close</span></button></label></div>
           <div class="et-wrap"><div class="et-scroll"><table class="et wide"><thead><tr><th>Evaluation ID</th><th>Fleet Version</th><th>Business Name</th><th><span class="thsort">Date <span class="msym">unfold_more</span></span></th><th>Status</th><th>Agent Name</th><th>Location</th><th>U/W Assigned</th></tr></thead><tbody id="rmr-rows"></tbody></table></div></div>
-          <div class="epager"><button class="enav"><span class="msym">chevron_left</span>Back</button><button class="epg">1</button><button class="epg on">2</button><button class="epg">3</button><button class="epg">4</button><button class="epg">5</button><button class="enav">Next<span class="msym">chevron_right</span></button></div>
+          <div class="epager"><button class="enav" aria-label="Previous page"><span class="msym">chevron_left</span></button><button class="epg">1</button><button class="epg on">2</button><button class="epg">3</button><button class="epg">4</button><button class="epg">5</button><button class="enav" aria-label="Next page"><span class="msym">chevron_right</span></button></div>
         </div></div>
       </section>
       <section class="screen" id="rm-detail">
@@ -3953,10 +4420,10 @@ function vdRender(){
   ${VF_COLS.map(function(c){return vfField(c[0],c[1],v,i);}).join('')}
   <td><button class="del" aria-label="Remove ${v.reg}" onclick="vdDelete(${i})"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button></td></tr>`;}).join('')
    :'<tr><td colspan="9" class="qempty">No vehicles match these filters. <button class="btn link" onclick="vdClear()">Clear filters</button></td></tr>';
-  var pg=document.getElementById('vd-pager'),cur=vdState.page,html='<button class="pgnav" aria-label="Previous page" '+(cur<=1?'disabled':'')+' onclick="vdGo('+(cur-1)+')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><button class="pg" '+(cur<=1?'disabled':'')+' onclick="vdGo('+(cur-1)+')">Back</button>';
+  var pg=document.getElementById('vd-pager'),cur=vdState.page,html='<button class="pgnav" aria-label="Previous page" '+(cur<=1?'disabled':'')+' onclick="vdGo('+(cur-1)+')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>';
   var a=Math.max(1,Math.min(cur-2,pages-4)),b=Math.min(pages,a+4);
-  for(var n=a;n<=b;n++)html+='<button class="pg'+(n===cur?' on':'')+'" onclick="vdGo('+n+')">'+n+'</button>';
-  html+='<button class="pg" '+(cur>=pages?'disabled':'')+' onclick="vdGo('+(cur+1)+')">Next</button><button class="pgnav" aria-label="Next page" '+(cur>=pages?'disabled':'')+' onclick="vdGo('+(cur+1)+')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>';
+  for(var n=a;n<=b;n++)html+='<button class="pg'+(n===cur?' on':'')+'"'+(n===cur?' aria-current="page"':'')+' aria-label="Page '+n+'" onclick="vdGo('+n+')">'+n+'</button>';
+  html+='<button class="pgnav" aria-label="Next page" '+(cur>=pages?'disabled':'')+' onclick="vdGo('+(cur+1)+')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>';
   pg.innerHTML=html;
 }
 function vdGo(n){vdState.page=n;vdRender();}
@@ -3978,8 +4445,7 @@ const segs=[['Trucks',30,100],['Fire Truck',20,20],['Tow Truck',20,15],['Tractor
 document.getElementById('segments').innerHTML=segs.map((s,i)=>`<div class="scard">
   <div class="hd"><span class="sic">${SEGICON[i]}</span><div class="info"><div class="snm">${s[0]}</div><div class="ssub">${s[1]} vehicles</div></div><div class="ni"><span id="pct${i}">${s[2]}</span><span>%</span></div></div>
   <input type="range" class="sl" min="0" max="100" value="${s[2]}" style="--p:${s[2]}%" oninput="disc(${i},this.value)">
-  <div class="ft"><span class="ci">SLR Impact: <span class="cdot" id="cd${i}" style="background:${LVLS[i][1]}"></span><span class="lvl" id="cl${i}" style="color:${LVLS[i][1]}">${LVLS[i][0]}</span><span class="lvlarr" id="ca${i}" style="color:${LVLS[i][1]}">${ARR[LVLS[i][0]]}</span></span></div>
-</div>`).join('');
+</div>`).join('');   /* v35: SLR impact (Low / Moderate / High) removed from the discount cards */
 
 
 const quotes=[
@@ -3993,7 +4459,7 @@ const quotes=[
 ['MP09MN3274','IL756286','22/08/2025','₹57,600','Policy Booked','green'],
 ['WB23PQ5618','IL356183','11/02/2025','₹71,820','Pending to renew','amber'],
 ['TS09RS4127','IL621667','30/06/2025','₹54,900','Pending to renew','amber']];
-function renderQuotes(list){document.getElementById('quotes').innerHTML=list.length?list.map(q=>`<tr>
+function renderQuotes(list){var qel=document.getElementById('quotes');if(!qel)return;/* v15: legacy quote table replaced by the Quote List (see QUOTE LIST script) */qel.innerHTML=list.length?list.map(q=>`<tr>
  <td class="reg">${q[0]}</td>
  <td class="dim">${q[2]}</td>
  <td class="dim">${q[3]}</td>
@@ -4009,14 +4475,17 @@ const brk=[['Basic OD','₹ 10,233'],['Legal Liability','₹ 5,453'],['Zero Dep'
 document.getElementById('brk').innerHTML=brk.map(b=>`<div class="brkrow"><span class="bl">${b[0]}</span><span class="bv">${b[1]}</span></div>`).join('')+`<div class="brkrow brktotal"><span class="bl">Total Premium</span><span class="bv">\u20B9 12,450</span></div>`;
 
 /* icon stepper */
-const STEPS=[['Vehicle details','M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M5 11h14v5H5zM7.5 13.5h.01M16.5 13.5h.01M6 16v1.5M18 16v1.5'],['Plan Selection','M11 6h9M11 12h9M11 18h9M4 5.5l1.3 1.3L7.5 4.5M4 11.5l1.3 1.3L7.5 10.5M4 17.5l1.3 1.3L7.5 16.5'],['Book Policy','M6 2h9l3 3v15a1 1 0 0 1-1.4.9L15 20l-2 1-2-1-2 1-2-1-1.6.9A1 1 0 0 1 6 20zM9 8h6M9 12h6M9 16h3']];
-/* Inline stepper (sits on the right of the breadcrumb bar): "Step 2 of 3 · Plan Selection" + one short bar per step.
+/* v13: 4-step Agent journey. Step 3 (Commission Approval) happens outside the Agent's flow — the Regional Manager sets the
+   commission per segment on the RM portal — so it is never the Agent's current step: it shows as upcoming on Vehicle Details /
+   Plan Selection and as completed on the Quote List (step 4). Its hover label says who handles it. */
+const STEPS=[['Vehicle Details','M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M5 11h14v5H5zM7.5 13.5h.01M16.5 13.5h.01M6 16v1.5M18 16v1.5'],['Plan Selection','M11 6h9M11 12h9M11 18h9M4 5.5l1.3 1.3L7.5 4.5M4 11.5l1.3 1.3L7.5 10.5M4 17.5l1.3 1.3L7.5 16.5'],['Commission Approval','','by your Regional Manager'],['Book Policy','M6 2h9l3 3v15a1 1 0 0 1-1.4.9L15 20l-2 1-2-1-2 1-2-1-1.6.9A1 1 0 0 1 6 20zM9 8h6M9 12h6M9 16h3']];
+/* Inline stepper (sits on the right of the breadcrumb bar): "Step 2 of 4 · Plan Selection" + one short bar per step.
    current = Orange-500, completed = lighter (Orange-300), upcoming = #EEEEEE */
 function istep(active){
-  var bars=STEPS.map(function(s,i){var n=i+1,st=n<active?'done':n===active?'on':'todo';return '<i class="is-bar '+st+'" title="'+s[0]+(st==='done'?' · completed':'')+'"></i>';}).join('');
+  var bars=STEPS.map(function(s,i){var n=i+1,st=n<active?'done':n===active?'on':'todo';return '<i class="is-bar '+st+'" title="'+s[0]+(s[2]?' · '+s[2]:'')+(st==='done'?' · completed':'')+'"></i>';}).join('');
   return '<span class="is-tx"><span class="is-n">Step '+active+' of '+STEPS.length+'</span><span class="is-sep" aria-hidden="true">&middot;</span><span class="is-cur">'+STEPS[active-1][0]+'</span></span><span class="is-bars" aria-hidden="true">'+bars+'</span>';
 }
-[['istep-details',1],['istep-plan',2],['istep-quote',3]].forEach(function(p){var el=document.getElementById(p[0]);if(!el)return;el.innerHTML=istep(p[1]);el.setAttribute('role','group');el.setAttribute('aria-label','Step '+p[1]+' of '+STEPS.length+', '+STEPS[p[1]-1][0]);});
+[['istep-details',1],['istep-plan',2],['istep-quote',4]].forEach(function(p){var el=document.getElementById(p[0]);if(!el)return;el.innerHTML=istep(p[1]);el.setAttribute('role','group');el.setAttribute('aria-label','Step '+p[1]+' of '+STEPS.length+', '+STEPS[p[1]-1][0]);});
 
 /* labels become spans so the text can fold away; every item keeps an accessible name and a hover label */
 (function(){document.querySelectorAll('#nav button:not(.collapse)').forEach(function(b){var t=null;b.childNodes.forEach(function(n){if(n.nodeType===3&&n.textContent.trim())t=n;});
@@ -4047,7 +4516,7 @@ function polPrice(){
   var rate=f.gross?f.sav/f.gross:0,gross=rate>0?Math.round(POL_NET/(1-rate)):POL_NET;
   priceWrite('pol',{net:POL_NET,gross:gross,sav:gross-POL_NET});
 }
-function go(id){if(window.ctHide)ctHide();if(id==='policy')polPrice();document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));const map={dashboard:'dashboard',upload:'upload',details:'upload',plan:'upload',quote:'upload',policy:'upload',recommend:'upload','fleet-success':'upload',evaluated:'evaluated','upload-docs':'evaluated',calendar:'calendar','uw-pending':'uw-pending','uw-approved':'uw-approved','uw-rejected':'uw-rejected','uw-detail':'uw-pending','rm-pending':'rm-pending','rm-approved':'rm-approved','rm-rejected':'rm-rejected','rm-detail':'rm-pending'};document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===map[id]));if(id==='uw-detail'){setTimeout(function(){try{syncH();}catch(e){}},40);}if(id==='rm-detail'){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===rmFrom));}window.scrollTo({top:0,behavior:'smooth'});}
+function go(id){if(window.ctHide)ctHide();if(id==='policy')polPrice();document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));const map={dashboard:'dashboard',upload:'upload',details:'upload',plan:'upload',quote:'evaluated',policy:'upload',recommend:'upload','fleet-success':'upload',evaluated:'evaluated','upload-docs':'evaluated',calendar:'calendar','uw-pending':'uw-pending','uw-approved':'uw-approved','uw-rejected':'uw-rejected','uw-detail':'uw-pending','rm-pending':'rm-pending','rm-approved':'rm-approved','rm-rejected':'rm-rejected','rm-detail':'rm-pending'};document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===map[id]));if(id==='uw-detail'){setTimeout(function(){try{syncH();}catch(e){}},40);}if(id==='rm-detail'){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===rmFrom));}window.scrollTo({top:0,behavior:'smooth'});}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){go(t.dataset.go);}});
 function pick(el){el.parentNode.querySelectorAll('.choice').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
 function pick2(el){el.parentNode.querySelectorAll('.evalbtn').forEach(c=>c.classList.remove('on'));el.classList.add('on');nqGate();}
@@ -4155,10 +4624,10 @@ function renderCal(){
 const MS=n=>`<span class="msym">${n}</span>`;
 const SP='<span class="spool">Shared Pool</span>';
 const BIZ='ABC Insurance Pvt. Ltd', DT='12/04/2024';
-function evPager(){return `<div class="epager"><button class="enav">${MS('chevron_left')}Back</button><button class="epg">1</button><button class="epg on">2</button><button class="epg">3</button><button class="epg">4</button><button class="epg">5</button><button class="enav">Next${MS('chevron_right')}</button></div>`;}
+function evPager(){return `<div class="epager"><button class="enav" aria-label="Previous page">${MS('chevron_left')}</button><button class="epg">1</button><button class="epg on">2</button><button class="epg">3</button><button class="epg">4</button><button class="epg">5</button><button class="enav" aria-label="Next page">${MS('chevron_right')}</button></div>`;}
 function evTools(kind){
   const n=fmCount(evFilt[kind]);
-  const f=`<button class="ebtn${n?' on':''}" type="button" onclick="evOpenFilter('${kind}')" aria-haspopup="dialog">${MS('filter_alt')}Apply Filter${n?'<span class="fbadge">'+n+'</span>':''}</button>`;
+  const f=`<button class="ebtn${n?' on':''}" type="button" onclick="evOpenFilter('${kind}')" aria-haspopup="dialog">${MS('filter_alt')}Filter${n?'<span class="fbadge">'+n+'</span>':''}</button>`;
   const dt=dsBtn('ev-'+kind);   /* one date selector for every tab */
   const se=sqBox('ev-'+kind,'Business name, Evaluation ID');
   /* platform rule: whenever a toolbar has both, the Filter CTA comes first, then the date filter */
@@ -4782,7 +5251,7 @@ function udConfirmGo(){
     b.textContent='Submitted';
     var fid=(typeof PEND!=='undefined'&&PEND[udCur])?'FMS_'+PEND[udCur][0]:undefined;
     fsShow({tone:'success',nav:'evaluated',id:fid,
-      title:'Documents Verified and Sent for Commission Finalization',
+      title:'Documents Verified and Sent for Commission Approval',
       desc:'Congratulations! All documents have been verified. The Regional Manager will soon contact you to finalize the commission.',
       steps:[{s:'done',t:'Documents verified',d:'Completed just now'},FS_STEP_COMMISSION,FS_STEP_QUOTE]});
   },5000);
@@ -5095,7 +5564,7 @@ function uwSubmit(){
   /* full-page confirmation (same page and design language as the Agent's Fleet Evaluated page), not a pop-up */
   var steps=approved>0
     ?[{s:'done',t:'Fleet evaluated',d:'Completed just now'},
-      {s:'now',t:'Commission finalization',pill:'In progress',d:'The Regional Manager will set commission values for the approved vehicles.'},
+      {s:'now',t:'Commission approval',pill:'In progress',d:'The Regional Manager will set commission values for the approved vehicles.'},
       {s:'',t:'Quote generated',d:'The Agent receives the quote once the commission is finalized.'}]
     :[{s:'done',t:'Fleet evaluated',d:'Completed just now'},
       {s:'now',t:'Agent notified',pill:'In progress',d:'The Agent receives your remarks by email.'}];
@@ -5612,7 +6081,7 @@ function rmSubmit(){
     rows:[['Fleet ID',kv('Evaluation ID')||'FMS_1111'],['Fleet type',kv('Fleet Type')||'Exclusive Fleet'],['Vehicles approved',appr+' of '+total],
           ['Final discount',disc+'%'],['Final commission',fin+'%'],['Submitted on',uwsStamp()]],
     steps:[{s:'done',t:'Fleet evaluated',d:'Approved by the Underwriter'},
-           {s:'done',t:'Commission finalized',d:'Completed just now'},
+           {s:'done',t:'Commission approved',d:'Completed just now'},
            {s:'done',t:'Quote generated',d:'Shared with the Agent to book policies.'}],   /* the quote is generated instantly once commission is entered */
     actions:[{label:'View other cases',kind:'primary',fn:'rmsDone()'}]});
 }
@@ -5695,15 +6164,19 @@ function analyse(stages, sub, done, dur, activity){
 
 /* ===== bottom CTA bars: hide while scrolling down, show on scroll up / when scrolling stops ===== */
 (function(){
-  var lastY=window.pageYOffset||0, idle=null, body=document.body;
+  /* v28: standard hide-on-scroll-down / show-on-scroll-up for every sticky bottom bar.
+     Scrolling down hides the bar; a small scroll up (≥6px) brings it back. It also shows at the very top and at the very
+     bottom of the page, and whenever a new screen opens. No timer: the bar no longer pops back when scrolling stops. */
+  var lastY=window.pageYOffset||0, body=document.body, T=6;
   function show(){ body.classList.remove('cta-away'); }
   window.addEventListener('scroll',function(){
-    var y=window.pageYOffset||0, dy=y-lastY;
-    if(Math.abs(dy)<3) return;
-    if(dy>0 && y>24) body.classList.add('cta-away'); else show();
+    var y=window.pageYOffset||0, dy=y-lastY, atBottom=(window.innerHeight+y)>=(document.documentElement.scrollHeight-8);
+    if(y<=24||atBottom){ show(); lastY=y; return; }
+    if(Math.abs(dy)<T) return;
+    if(dy>0) body.classList.add('cta-away'); else show();
     lastY=y;
-    clearTimeout(idle); idle=setTimeout(show,220);
   },{passive:true});
+  var g0=window.go; if(typeof g0==='function'){ window.go=function(){ show(); lastY=0; return g0.apply(this,arguments); }; }
 })();
 /* ===== Plan page: Get Quote only active when ZD confirmation + declaration are both ticked ===== */
 function planGate(){
@@ -5727,13 +6200,8 @@ const BASE_SEGMENTS = [
       {label:'New Vehicle',count:10, preSelected:['Battery Protect']},
       {label:'0-3 Years',count:10, preSelected:[]},
       {label:'3-5 Years',count:10, preSelected:['Consumables','RTI']}
-    ] },
-  { id:3, name:'Tanker',  count:30, prevDisc:35, recDisc:15,
-    ageGroups:[
-      {label:'New Vehicle',count:10, preSelected:[]},
-      {label:'0-3 Years',count:10, preSelected:[]},
-      {label:'3-5 Years',count:10, preSelected:[]}
     ] }
+  /* v12: the third segment (Tanker) was removed — the recommendation page now shows 2 segments */
 ];
 const ADDONS = ['Consumables','Battery Protect','RTI'];
 
@@ -6481,11 +6949,27 @@ function fsShow(cfg) {
   if (hero) hero.classList.toggle('review', cfg.tone === 'review');
   /* tick is re-inserted each time so its animation replays */
   var tick = document.getElementById('fs-tick');
-  if (tick) tick.innerHTML = '<span class="fs-ring"></span><svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>';
+  /* v31: ring draws → fills into a disc → ripple → tick draws → sparkles twinkle → light sweep (see SUCCESS CONFIRMATION CSS) */
+  if (tick) tick.innerHTML = '<svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+    + '<defs><clipPath id="fs-clip"><circle cx="36" cy="36" r="27"/></clipPath></defs>'
+    + '<circle class="fs-glow" cx="36" cy="36" r="30"/>'
+    + '<circle class="fs-ripple" cx="36" cy="36" r="28"/>'
+    + '<circle class="fs-track" cx="36" cy="36" r="28"/>'
+    + '<circle class="fs-arc" cx="36" cy="36" r="28"/>'
+    + '<circle class="fs-disc" cx="36" cy="36" r="27"/>'
+    + '<g clip-path="url(#fs-clip)"><rect class="fs-sheen" x="-14" y="-6" width="9" height="84"/></g>'
+    + '<path class="fs-check" d="M24 37.5l8 8 16-17"/>'
+    + '<path class="fs-spark s1" d="M62 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>'
+    + '<path class="fs-spark s2" d="M7 52l1.4 3.6 3.6 1.4-3.6 1.4L7 62l-1.4-3.6L2 57l3.6-1.4z"/>'
+    + '<path class="fs-spark s3" d="M66 50l1 2.6 2.6 1-2.6 1L66 57l-1-2.4-2.6-1 2.6-1z"/>'
+    + '<path class="fs-spark s4" d="M27 18l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/>'
+    + '</svg>';
+  var heroEl = document.querySelector('#fleet-success .fs-hero');
+  if (heroEl) { heroEl.classList.remove('fs-play'); void heroEl.offsetWidth; heroEl.classList.add('fs-play'); }
   go('fleet-success');
   if (cfg.nav) document.querySelectorAll('#nav button').forEach(function (b) { b.classList.toggle('on', b.dataset.go === cfg.nav); });
   var box = document.getElementById('fs-confetti'); if (box) box.innerHTML = '';
-  if (cfg.tone !== 'review') setTimeout(fsConfetti, 60);
+  if (cfg.tone !== 'review') setTimeout(fsConfetti, 780);   /* v31: confetti bursts from the badge as the disc lands */
 }
 var FS_STEP_COMMISSION = { s: 'now', t: 'Commission finalization', pill: 'In progress', d: 'Your Regional Manager will contact you shortly.' };
 var FS_STEP_QUOTE = { s: '', t: 'Quote generated', d: 'Your quote is generated once the commission is finalized.' };
@@ -6494,7 +6978,7 @@ function approveFleet() {
   var s = fsSummary();
   var ev = document.getElementById('q-evid'); if (ev) ev.textContent = s.id;
   fsShow({ tone: 'success', nav: 'upload',
-    title: 'Fleet Evaluated and Sent for Commission Finalization',
+    title: 'Fleet Evaluated and Sent for Commission Approval',
     desc: 'Congratulations! The fleet has been evaluated. The Regional Manager will soon contact you to finalize the commission.',
     steps: [{ s: 'done', t: 'Fleet evaluated', d: 'Completed just now' }, FS_STEP_COMMISSION, FS_STEP_QUOTE] });
 }
@@ -6504,17 +6988,26 @@ function fsConfetti() {
   var box = document.getElementById('fs-confetti'); if (!box) return;
   box.innerHTML = ''; clearTimeout(fsConfT);
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var hero = box.parentNode, h = hero.offsetHeight + 24, w = hero.offsetWidth || 900;
-  var cols = ['#01A252', '#75A5FF', '#FFD6C2', '#E3530F', '#01A252', '#FFE4D6'];
-  var n = Math.min(40, Math.round(w / 24));
+  /* v31: a subtle burst from behind the badge — ~24 small pieces (dots, short strips, tiny stars) fan out 40–130px,
+     drift down a little and fade within ~1.6s. Nothing falls across the whole card. */
+  var hero = box.parentNode, hb = hero.getBoundingClientRect(), tk = document.getElementById('fs-tick');
+  var tb = tk ? tk.getBoundingClientRect() : hb, cx = tb.left - hb.left + tb.width / 2, cy = tb.top - hb.top + tb.height / 2;
+  var cols = ['#01A252', '#7FD3A6', '#E3530F', '#FFB693', '#75A5FF', '#FFD6C2'];
+  var n = 24;
   for (var i = 0; i < n; i++) {
-    var e = document.createElement('i'), sz = 5 + Math.random() * 5, round = Math.random() > .55;
-    e.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + sz + 'px;height:' + (round ? sz : sz * 1.8) + 'px;background:' + cols[i % cols.length] +
-      ';border-radius:' + (round ? '50%' : '2px') + ';--o:' + (.35 + Math.random() * .3).toFixed(2) + ';--dx:' + ((Math.random() - .5) * 60) + 'px;--h:' + h + 'px;--r:' + ((Math.random() - .5) * 720) + 'deg' +
-      ';animation-duration:' + (2.6 + Math.random() * 2) + 's;animation-delay:' + (.3 + Math.random() * 1.4) + 's';
+    var e = document.createElement('i'), kind = i % 3, ang = (i / n) * Math.PI * 2 + (Math.random() - .5) * .5;
+    var dist = 40 + Math.random() * 90, dx = Math.cos(ang) * dist * 1.25, dy = Math.sin(ang) * dist * .75 - 8;
+    var sz = kind === 0 ? 4 + Math.random() * 3 : 3 + Math.random() * 2;
+    var shape = kind === 0 ? 'width:' + sz + 'px;height:' + sz + 'px;border-radius:50%'
+      : kind === 1 ? 'width:' + sz + 'px;height:' + (sz * 2.4) + 'px;border-radius:2px'
+      : 'width:' + (sz + 3) + 'px;height:' + (sz + 3) + 'px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)';
+    e.className = 'fsb';
+    e.style.cssText = shape + ';left:' + cx + 'px;top:' + cy + 'px;background:' + cols[i % cols.length] +
+      ';--o:' + (.55 + Math.random() * .35).toFixed(2) + ';--dx:' + dx.toFixed(1) + 'px;--dy:' + dy.toFixed(1) + 'px;--r:' + ((Math.random() - .5) * 540).toFixed(0) + 'deg' +
+      ';animation:fsBurst ' + (1.3 + Math.random() * .5).toFixed(2) + 's ' + (Math.random() * .12).toFixed(2) + 's cubic-bezier(.15,.7,.3,1) forwards';
     box.appendChild(e);
   }
-  fsConfT = setTimeout(function(){ box.innerHTML = ''; }, 6500);
+  fsConfT = setTimeout(function(){ box.innerHTML = ''; }, 2400);
 }
 function approveViewQuotes() { go('quote'); }
 function approveAnother() {
@@ -6792,6 +7285,292 @@ function relPick(v){if(!relCur)return;relCur.querySelector('.val').textContent=v
   function later(){if(q)return;q=true;requestAnimationFrame(function(){q=false;clean();});}
   clean();
   new MutationObserver(later).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<script>
+/* =====================================================================================================================
+   QUOTE LIST (v15) — data + behaviour ported from quote-list-filter-table.html (policy lifecycle engine, renewal / rollover
+   classification, booking guard, downloads), shown at a fixed demo date: 01 Oct 2026 (fleet renews in 90 days).
+   Platform pieces reused: Select Filter modal (fmOpen), count badge (fmBadge), toasts (fmsToast), navigation (go).
+   ===================================================================================================================== */
+(function(){
+  var DAY=864e5,MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],RENEWAL_WINDOW_DAYS=90,PAGE_SIZE=10,MAX_POLICIES=4;
+  function U(y,m,d){return Date.UTC(y,m-1,d)}
+  var TODAY=U(2026,10,1);
+  function fmt(t){var d=new Date(t);return String(d.getUTCDate()).padStart(2,"0")+" "+MON[d.getUTCMonth()]+" "+d.getUTCFullYear()}
+  function dcell(t){if(t==null)return '<span class="dash">—</span>';var d=new Date(t);return String(d.getUTCDate()).padStart(2,"0")+"/"+String(d.getUTCMonth()+1).padStart(2,"0")+"/"+d.getUTCFullYear()}
+  function subYear(t){var d=new Date(t);return Date.UTC(d.getUTCFullYear()-1,d.getUTCMonth(),d.getUTCDate())}
+  function addYear(t){var d=new Date(t);return Date.UTC(d.getUTCFullYear()+1,d.getUTCMonth(),d.getUTCDate())}
+  function money(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function $(id){return document.getElementById(id)}
+  function renewalOpensFor(exp){return exp-RENEWAL_WINDOW_DAYS*DAY}
+  function policyEnd(start){return addYear(start)-DAY}
+  var ICICI="ICICI Lombard",OTHER_INSURERS=["HDFC ERGO","Bajaj Allianz","Tata AIG","New India Assurance","Reliance General","SBI General","Digit Insurance"];
+  function lateDates(on){return {start:on,expiry:policyEnd(on)}}
+  function nextPolicyDates(exp){var s=exp+DAY;return {start:s,expiry:policyEnd(s)}}
+  function normSource(s){return (s==="platform"||s==="external")?s:"unknown"}
+  function rng(seed){var s=seed;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
+  function T(s){var a=s.split("-");return U(+a[0],+a[1],+a[2])}
+
+  /* 50 deterministic vehicle histories (same records as the source design) */
+  var FLEET_DATA=[
+    {id:"V0101",md:[1,1],y0:2026,first:{on:"2026-01-01",eff:"2026-01-01",s:"p"},ren:[]},
+    {id:"V0102",md:[1,2],y0:2026,first:{on:"2026-01-03",s:"p"},ren:[]},
+    {id:"V0110",md:[1,10],y0:2026,ext:"Tata AIG",first:{on:"2026-01-05",s:"x"},ren:["2027-01-04"]},
+    {id:"V0330",md:[3,30],y0:2026,first:null,ren:[]},
+    {id:"V0131",md:[1,31],y0:2026,first:{on:"2026-01-20",s:"p"},ren:[],att:[{k:1,on:"2026-12-20",kind:"failed"}]},
+    {id:"V0101a",md:[1,1],y0:2026,prevSrc:"p",first:{on:"2026-01-03",s:"p"},ren:[],att:[{k:0,on:"2026-01-01",kind:"processing"}]},
+    {id:"V0217",md:[2,17],y0:2026,ext:"Reliance General",first:{on:"2026-02-24",s:"x"},ren:[]},
+    {id:"V0330a",md:[3,30],y0:2026,first:{on:"2026-02-22",s:"p"},ren:["2027-01-09"],att:[{k:0,on:"2026-02-18",kind:"cancelled"}]},
+    {id:"V0103",md:[1,3],y0:2026,prevSrc:"p",first:{on:"2026-01-23",eff:"2026-02-04",s:"x"},ren:[]},
+    {id:"V0305",md:[3,5],y0:2026,first:{on:"2025-12-10",s:"x"},ren:[]},
+    {id:"V0330b",md:[3,30],y0:2026,first:null,ren:[],att:[{k:0,on:"2026-01-07",kind:"failed"}]},
+    {id:"V0216",md:[2,16],y0:2026,prevSrc:"p",first:null,ren:[],att:[{k:0,on:"2026-04-01",kind:"cancelled"}]},
+    {id:"V0318",md:[3,18],y0:2026,prevSrc:"p",first:{on:"2026-02-16",s:"p"},ren:["2027-01-24"]},
+    {id:"V0101b",md:[1,1],y0:2026,prevSrc:"p",first:{on:"2026-01-01",s:"p"},ren:[]},
+    {id:"V0207",md:[2,7],y0:2026,prevSrc:"p",first:{on:"2026-01-19",s:"p"},ren:["2027-01-27"],att:[{k:0,on:"2026-01-18",kind:"processing"}]},
+    {id:"V0327",md:[3,27],y0:2026,prevSrc:"p",first:{on:"2026-02-04",s:"x"},ren:[]},
+    {id:"V0328",md:[3,28],y0:2026,first:null,ren:[],att:[{k:0,on:"2026-01-01",kind:"cancelled"}]},
+    {id:"V0505",md:[5,5],y0:2026,first:{on:"2026-10-12",s:"p"},ren:[]},
+    {id:"V0512",md:[5,12],y0:2026,first:{on:"2027-02-10",s:"p"},ren:[],att:[{k:0,on:"2026-12-20",kind:"failed"}]},
+    {id:"V0117",md:[1,17],y0:2026,first:null,ren:[],att:[{k:0,on:"2026-01-24",kind:"cancelled"}]},
+    {id:"V1231a",md:[12,31],y0:2025,prevSrc:"p",first:null,ren:[],att:[{k:0,on:"2026-01-21",kind:"cancelled"}]},
+    {id:"V0109",md:[1,9],y0:2026,prevSrc:"p",first:null,ren:[]},
+    {id:"V0314",md:[3,14],y0:2026,prevSrc:"p",first:{on:"2026-03-14",s:"p"},ren:["2026-12-20"],att:[{k:0,on:"2026-01-21",kind:"failed"}]},
+    {id:"V0307",md:[3,7],y0:2026,prevSrc:"p",first:{on:"2026-03-07",s:"p"},ren:[],att:[{k:0,on:"2026-01-13",kind:"cancelled"}]},
+    {id:"V0208",md:[2,8],y0:2026,prevSrc:"p",first:null,ren:[],att:[{k:0,on:"2026-01-01",kind:"failed"}]},
+    {id:"V0226",md:[2,26],y0:2026,first:{on:"2026-02-21",s:"p"},ren:[],att:[{k:0,on:"2026-01-01",kind:"failed"}]},
+    {id:"V0114",md:[1,14],y0:2026,first:null,ren:[],att:[{k:0,on:"2026-01-26",kind:"cancelled"}]},
+    {id:"V0318d",md:[3,18],y0:2026,prevSrc:"p",first:null,ren:[],att:[{k:0,on:"2026-01-01",kind:"failed"}]},
+    {id:"V0115",md:[1,15],y0:2026,first:null,ren:[]},
+    {id:"V0101c",md:[1,1],y0:2026,first:null,ren:[]},
+    {id:"V0104a",md:[1,4],y0:2026,first:{on:"2026-01-07",eff:"2026-01-17",s:"p"},ren:[],att:[{k:0,on:"2026-01-01",kind:"processing"}]},
+    {id:"V0822",md:[8,22],y0:2026,prevSrc:"p",first:{on:"2027-03-05",s:"p"},ren:[]},
+    {id:"C",md:[4,30],y0:2026,first:{on:"2026-01-30",s:"x"},ren:[]},
+    {id:"V0627",md:[6,27],y0:2026,prevSrc:"p",first:null,ren:[]},
+    {id:"V0626",md:[6,26],y0:2026,prevSrc:"p",first:null,ren:[],att:[{k:0,on:"2026-08-08",kind:"cancelled"}]},
+    {id:"V0928",md:[9,28],y0:2026,prevSrc:"p",first:null,ren:[]},
+    {id:"B",md:[9,30],y0:2026,prevSrc:"p",first:{on:"2026-09-30",s:"p"},ren:[]},
+    {id:"V1118",md:[11,18],y0:2026,prevSrc:"p",first:{on:"2026-10-12",s:"p"},ren:["2027-09-18"],att:[{k:0,on:"2026-09-12",kind:"cancelled"}]},
+    {id:"V1003",md:[10,3],y0:2026,prevSrc:"p",first:null,ren:[]},
+    {id:"V0929",md:[9,29],y0:2026,prevSrc:"p",first:null,ren:[]},
+    {id:"V0419",md:[4,19],y0:2026,first:null,ren:[]},
+    {id:"V1018",md:[10,18],y0:2026,first:{on:"2026-10-30",s:"p"},ren:["2027-08-18"],att:[{k:0,on:"2026-09-06",kind:"cancelled"}]},
+    {id:"V1006",md:[10,6],y0:2026,first:{on:"2026-10-14",s:"x"},ren:[],att:[{k:0,on:"2026-09-16",kind:"cancelled"}]},
+    {id:"V0731",md:[7,31],y0:2026,first:{on:"2026-09-23",eff:"2026-10-10",s:"p"},ren:["2027-08-21"],att:[{k:0,on:"2026-08-24",kind:"failed"}]},
+    {id:"V1115",md:[11,15],y0:2026,prevSrc:"p",first:{on:"2027-01-01",eff:"2027-01-08",s:"p"},ren:[]},
+    {id:"V1001",md:[10,1],y0:2026,first:null,ren:[]},
+    {id:"V1010",md:[10,10],y0:2026,first:{on:"2026-12-23",eff:"2027-01-11",s:"p"},ren:["2027-10-24"]},
+    {id:"V1231",md:[12,31],y0:2025,first:{on:"2026-01-01",s:"p"},ren:["2026-12-31"]},
+    {id:"V1227",md:[12,27],y0:2026,prevSrc:"p",first:{on:"2027-01-04",eff:"2027-01-09",s:"p"},ren:[],att:[{k:0,on:"2026-12-30",kind:"processing"}]},
+    {id:"A",md:[12,31],y0:2026,first:{on:"2026-11-15",s:"p"},ren:["2027-12-01"]}
+  ];
+  var FIXED={"A":{reg:"MH 10 UN 5941",ref:"QG352511387",prem:98817},"B":{reg:"MH 34 XJ 6649",ref:"CL857258544",prem:76116},"C":{reg:"MH 11 LV 1951",ref:"XG019976005",prem:97456}};
+  function buildFleet(){
+    var rand3=rng(4242),rand2=rng(777),rand=rng(20260101),usedReg={},usedRef={},LET="ABCDEFGHJKLMNPRSTUVWXYZ",P=["QG","CL","XG","HK","FM","CP","RS","VT","IF"];
+    Object.keys(FIXED).forEach(function(k){usedReg[FIXED[k].reg]=1;usedRef[FIXED[k].ref]=1});
+    function reg(){for(;;){var s="MH "+String(1+Math.floor(rand()*49)).padStart(2,"0")+" "+LET[Math.floor(rand()*LET.length)]+LET[Math.floor(rand()*LET.length)]+" "+String(1000+Math.floor(rand()*9000));if(!usedReg[s]){usedReg[s]=1;return s}}}
+    function ref(){for(;;){var s=P[Math.floor(rand()*P.length)]+String(100000000+Math.floor(rand()*900000000));if(!usedRef[s]){usedRef[s]=1;return s}}}
+    return FLEET_DATA.map(function(d){
+      var pf0=0.88+0.14*rand2();
+      var adj=[0,0,0,0].map(function(){var a=Math.round((0.94+0.12*rand3())*1000)/1000;return Math.abs(a-1)<0.012?(a<1?0.985:1.015):a}),nextFactor=Math.round((0.97+0.10*rand3())*1000)/1000;
+      var f=FIXED[d.id],e0=U(d.y0,d.md[0],d.md[1]),start=e0+DAY,exp=policyEnd(start);
+      var pf=d.first&&{on:T(d.first.on),eff:d.first.eff?T(d.first.eff):undefined,source:d.first.s==="x"?"external":"platform"};
+      var ren=(d.ren||[]).map(function(r){return typeof r==="string"?{on:T(r),source:"platform"}:{on:T(r.on),eff:r.eff?T(r.eff):undefined,source:r.s==="x"?"external":"platform"}});
+      var att=(d.att||[]).map(function(a){return {k:a.k,on:T(a.on),kind:a.kind}});
+      return {id:d.id,reg:f?f.reg:reg(),ref:f?f.ref:ref(),prem:f?f.prem:18000+Math.floor(rand()*81000),
+        prevProvider:d.prevSrc==="p"?ICICI:OTHER_INSURERS[Math.floor(rand2()*OTHER_INSURERS.length)],
+        extProvider:(function(r){return d.ext||OTHER_INSURERS[Math.floor(r*OTHER_INSURERS.length)]})(rand2()),
+        previous:{effective:subYear(start),expiry:e0,source:d.prevSrc==="p"?"platform":null},
+        first:{effective:start,expiry:exp},plan:{first:pf,renewals:ren,attempts:att},adj:adj,nextFactor:nextFactor};
+    });
+  }
+  var VEH=buildFleet(),BYID={};VEH.forEach(function(v){BYID[v.id]=v});
+  var S={events:[],seq:0,sel:{},q:"",page:1,filters:{st:[],rn:[],ro:[]},modal:null,menuFor:null};
+
+  /* Renewal vs Rollover: a Renewal replaces a policy booked with ICICI Lombard on this platform in the same or the previous fleet version */
+  var FLEET_START_YEAR=2026;
+  function fleetVersion(t){return new Date(t).getUTCFullYear()-FLEET_START_YEAR+1}
+  function classify(prev,on){
+    if(!prev) return "Rollover";
+    if(prev.bookingStatus==="booked"&&prev.source==="platform"){var pv=prev.bookedOn==null?0:fleetVersion(prev.bookedOn);if(fleetVersion(on)-pv<=1) return "Renewal";}
+    return "Rollover";
+  }
+
+  /* State of one vehicle at the demo date */
+  function project(v,today){
+    var userBook={},attempt={};
+    S.events.forEach(function(e){if(e.id!==v.id||e.on>today)return;var key=e.data.cycle,kind=e.type.replace(/^(INITIAL|RENEWAL)_BOOKING_/,"");
+      if(kind==="SUCCEEDED"){userBook[key]={on:e.on,txn:e.data.txn};attempt[key]=null}else if(kind==="FAILED")attempt[key]="failed";else if(kind==="CANCELLED")attempt[key]="cancelled";else if(kind==="STARTED")attempt[key]="processing";});
+    function rec(start,expiry,bookedOn,source,txn){return {start:start,expiry:expiry,renewalOpens:renewalOpensFor(expiry),bookedOn:bookedOn,source:source,transactionType:txn,bookingStatus:"booked"}}
+    var prev=v.previous?{start:v.previous.effective,expiry:v.previous.expiry,renewalOpens:renewalOpensFor(v.previous.expiry),bookedOn:null,source:normSource(v.previous.source),transactionType:null,bookingStatus:v.previous.source==="platform"?"booked":"existing"}:null;
+    var records=[],cur=prev;
+    for(var k=0;k<MAX_POLICIES;k++){
+      var key=cur?cur.expiry:"initial",u=userBook[key],pb=k===0?v.plan.first:(v.plan.renewals[k-1]||null),bk=null;
+      if(u)bk={on:u.on,source:"platform",txn:u.txn};
+      else if(pb&&pb.on<=today)bk={on:pb.on,source:normSource(pb.source),txn:classify(cur,pb.on),eff:pb.eff};
+      if(!bk)break;
+      var d=bk.eff!=null?lateDates(bk.eff):cur?(bk.on<=cur.expiry+DAY?nextPolicyDates(cur.expiry):lateDates(bk.on)):(bk.on<=v.first.effective?{start:v.first.effective,expiry:v.first.expiry}:lateDates(bk.on));
+      cur=rec(d.start,d.expiry,bk.on,bk.source,bk.txn);records.push(cur);
+    }
+    var chain=(prev?[prev]:[]).concat(records);
+    if(prev)prev.provider=v.prevProvider;
+    var qn=v.prem;
+    records.forEach(function(r,i){r.quote=qn;r.premium=Math.round(qn*v.adj[i%v.adj.length]);r.nextPremium=Math.round(r.premium*v.nextFactor);qn=r.nextPremium;r.provider=r.source==="external"?v.extProvider:ICICI;});
+    var idx=-1;
+    for(var ci=0;ci<chain.length;ci++){var cr=chain[ci],cp=ci>0?chain[ci-1]:null;if(cr.start<=today||(cp&&cr.start<=cp.expiry+DAY))idx=ci;else break;}
+    var current=idx>=0?chain[idx]:null,future=(idx+1<chain.length)?chain[idx+1]:null;
+    var currentRecord=(current&&current!==prev)?current:null;
+    var previousExpiry=current?current.expiry:null,cycleKey=current?current.expiry:"initial";
+    var cov;
+    if(previousExpiry!==null&&today<=previousExpiry)cov=today>=renewalOpensFor(previousExpiry)?"expiringSoon":"active";else cov="expired";
+    var processedStart=current?(today>current.expiry+DAY?today:current.expiry+DAY):(today>v.first.effective?today:v.first.effective);
+    var processedDates={start:processedStart,expiry:policyEnd(processedStart)};
+    var windowOpensOn=current?renewalOpensFor(current.expiry):null;
+    if(attempt[cycleKey]===undefined){var pa=(v.plan.attempts||[]).filter(function(a){return a.k===records.length&&a.on<=today}).pop();if(pa)attempt[cycleKey]=pa.kind}
+    var last=attempt[cycleKey]||null,cause="";
+    if(future)cause="booked";else if(last==="processing")cause="processing";else if(current&&today<windowOpensOn)cause="window";else if(records.length>=MAX_POLICIES)cause="limit";
+    var renewalTxn=current?classify(current,today):"Rollover";
+    var transactionType=future?future.transactionType:renewalTxn;
+    var provider=current?current.provider:null,bookedDate=current?subYear(current.expiry+DAY):null;
+    var dueDate=current?renewalOpensFor(current.expiry):null;
+    var reasons={booked:current?"Renewal already booked":"Policy booked. It becomes active on "+(future?fmt(future.start):""),processing:"A booking is being processed",window:current?"Booking opens on "+fmt(windowOpensOn):"",limit:"Booking limit reached"};
+    var action={state:cause?"disabled":"enabled",flow:current?"renewal":"initial",cause:cause,reason:cause?reasons[cause]:(current?"Book the next policy":"Book the first policy")};
+    if(!cause&&last)action.reason="The last booking attempt "+(last==="failed"?"failed":"was cancelled")+". You can try again.";
+    var bookedPol=future||currentRecord;
+    return {vehicle:v,today:today,chain:chain,currentPolicy:current,currentRecord:currentRecord,nextPolicy:future,cycleKey:cycleKey,previousExpiry:previousExpiry,
+      cov:cov,processedDates:processedDates,transactionType:transactionType,renewalTxn:renewalTxn,action:action,provider:provider,bookedDate:bookedDate,
+      quotePremium:bookedPol?bookedPol.quote:v.prem,policyPremium:bookedPol?bookedPol.premium:null,newPolicyPremium:bookedPol?bookedPol.nextPremium:null,
+      rolloverDue:(current&&transactionType==="Rollover")?dueDate:null,renewalDue:(current&&transactionType==="Renewal")?dueDate:null,
+      ctaKind:transactionType==="Rollover"?"rollover":"renewal"};
+  }
+  /* bookings only change through guarded events, so a duplicate booking is impossible */
+  function dispatch(type,id,on){
+    var v=BYID[id],P=project(v,on),d={};
+    if(P.action.cause==="booked")return {ok:false,reason:"This policy cycle is already booked"};
+    if(P.action.state!=="enabled")return {ok:false,reason:P.action.reason};
+    d.cycle=P.cycleKey;if(/SUCCEEDED$/.test(type))d.txn=classify(P.currentPolicy,on);
+    S.events.push({type:type,id:id,on:on,seq:S.seq++,data:d});return {ok:true};
+  }
+
+  /* display */
+  function expiresLabel(today,exp){var days=Math.min(RENEWAL_WINDOW_DAYS,Math.round((exp-today)/DAY)+1);return "Expires in "+days+(days===1?" day":" days")}
+  function coverage(P){if(P.cov==="expiringSoon")return op(expiresLabel(P.today,P.currentPolicy.expiry),"amber");if(P.cov==="active")return op("Active","green");return op("Expired","red");}
+  function fy(exp){var y=new Date(exp).getUTCFullYear();return "FY "+String(y%100).padStart(2,"0")+"–"+String((y+1)%100).padStart(2,"0")}
+  function downloadsFor(P){
+    var cur=P.currentPolicy,il=P.provider===ICICI;
+    if(!il)return [{label:"Download Quote",fy:fy(P.processedDates.expiry)}];
+    if(P.cov!=="active"&&!P.nextPolicy)return [{label:"Download Previous Policy",fy:fy(cur.expiry)},{label:"Download Proposal",fy:fy(P.processedDates.expiry)}];
+    var prev=P.currentRecord?P.chain[P.chain.indexOf(P.currentRecord)-1]:null;
+    if(prev&&prev.provider===ICICI)return [{label:"Download Previous Policy",fy:fy(prev.expiry)},{label:"Download New Policy",fy:fy(cur.expiry)}];
+    return [{label:"Download Policy",fy:fy(cur.expiry)}];
+  }
+  /* Renewal Due / Rollover Due: Yes once the booking window has opened, No before it, N/A when the other transaction type applies */
+  function dueFlag(P,kind){var want=kind==="renewal"?"Renewal":"Rollover";if(!P.currentPolicy||P.transactionType!==want)return "na";var d=kind==="renewal"?P.renewalDue:P.rolloverDue;return (d!=null&&P.today>=d)?"yes":"no";}
+  function statusKeys(P){var k=[];if(P.nextPolicy||P.action.cause==="booked")k.push("booked");if(P.cov==="active")k.push("active");if(P.cov==="expiringSoon")k.push("soon");if(P.cov==="expired")k.push("expired");return k;}
+  var FILTERS=[
+    {id:"st",label:"Current Policy Status",opts:[["booked","Booked"],["active","Active"],["soon","Expiry in < 90 days"],["expired","Expired"]]},
+    {id:"rn",label:"Renewal Due",opts:[["yes","Yes"],["no","No"],["na","Not Applicable (N/A)"]]},
+    {id:"ro",label:"Rollover Due",opts:[["yes","Yes"],["no","No"],["na","Not Applicable (N/A)"]]}];
+  function keysOf(P,id){return id==="st"?statusKeys(P):[dueFlag(P,id==="rn"?"renewal":"rollover")];}
+  function passFilters(P){var f=S.filters;return FILTERS.every(function(g){return !f[g.id].length||keysOf(P,g.id).some(function(k){return f[g.id].indexOf(k)>-1})});}
+  function allRows(){return VEH.map(function(v){return {v:v,P:project(v,TODAY)}})}
+  function rowsNow(){
+    var rows=allRows().filter(function(x){return passFilters(x.P)});
+    if(S.q){var q=S.q.toLowerCase().replace(/\s+/g,"");rows=rows.filter(function(x){return x.v.reg.toLowerCase().replace(/\s+/g,"").indexOf(q)>-1||x.v.ref.toLowerCase().indexOf(q)>-1})}
+    return rows.sort(function(a,b){var va=a.P.previousExpiry==null?Infinity:a.P.previousExpiry,vb=b.P.previousExpiry==null?Infinity:b.P.previousExpiry;return va===vb?0:(va<vb?-1:1)});   /* Policy expiry, earliest first */
+  }
+  function labelOf(id,key){var g=FILTERS.filter(function(x){return x.id===id})[0];return g.opts.filter(function(o){return o[0]===key})[0][1];}
+  function keyOf(id,label){var g=FILTERS.filter(function(x){return x.id===id})[0];return g.opts.filter(function(o){return o[1]===label})[0][0];}
+
+  /* render */
+  var CHEV_L='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>',CHEV_R='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>';
+  /* v21: same filter behaviour as Vehicle Details, Calendar, Underwriter and RM lists: applied filters show only as the
+     count badge on the Filter button (no chips / Clear all on the page); changes are made in the Select Filter pop-up */
+  function renderChips(){if(window.fmBadge)fmBadge("ql-fbtn","ql-fbadge",S.filters);}
+  function render(){
+    var tb=$("ql-rows");if(!tb)return;
+    var rows=rowsNow(),pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));if(S.page>pages)S.page=pages;
+    renderChips();
+    var pageRows=rows.slice((S.page-1)*PAGE_SIZE,S.page*PAGE_SIZE);
+    tb.innerHTML=pageRows.length?pageRows.map(function(x){
+      var v=x.v,P=x.P,a=P.action,dash='<span class="dash">—</span>',pe=P.previousExpiry,flag=function(f){return f==="yes"?"Yes":f==="no"?"No":"N/A"};
+      var label=P.ctaKind==="rollover"?"Book Rollover":"Book Renewal";
+      return '<tr><td><button class="evid evlink" type="button" data-qpol="'+v.id+'" aria-label="Open policy details for '+esc(v.reg)+'">'+esc(v.reg)+'</button></td>'
+        +'<td>'+P.transactionType+'</td><td>'+dcell(P.bookedDate)+'</td><td>'+dcell(pe)+'</td>'
+        +'<td>'+(P.provider==null?dash:(P.provider===ICICI?'IL':'Non-IL'))+'</td>'
+        +'<td>'+(P.policyPremium==null?dash:money(P.policyPremium))+'</td><td>'+coverage(P)+'</td>'
+        +'<td>'+flag(dueFlag(P,"renewal"))+'</td><td>'+flag(dueFlag(P,"rollover"))+'</td><td>'+dcell(pe)+'</td>'
+        +'<td>'+money(P.quotePremium)+'</td><td>'+(P.newPolicyPremium==null?dash:money(P.newPolicyPremium))+'</td>'
+        +'<td><div class="ql-act"><button class="viewbtn" type="button" data-qb="'+v.id+'" title="'+esc(a.reason)+'"'+(a.state==="enabled"?"":" disabled")+'>'+label+'</button>'
+        +'<button class="ql-kb" type="button" data-qm="'+v.id+'" aria-label="More actions for '+esc(v.reg)+'" aria-haspopup="menu" aria-expanded="false"><span class="msym">more_vert</span></button></div></td></tr>';
+    }).join(""):'<tr><td colspan="13" class="qempty">'+(S.q?'No results for “'+esc(S.q)+'”':(S.filters.st.length+S.filters.rn.length+S.filters.ro.length?'No vehicles match the selected filters':'No vehicles to show'))+'</td></tr>';
+    var a=Math.max(1,Math.min(S.page-2,pages-4)),b=Math.min(pages,a+4),h='<button class="qarrow" type="button" data-qpg="'+(S.page-1)+'" aria-label="Previous page"'+(S.page<=1?" disabled":"")+'>'+CHEV_L+'</button>';
+    for(var n=a;n<=b;n++)h+='<button class="qpg'+(n===S.page?' on':'')+'" type="button" data-qpg="'+n+'" aria-label="Page '+n+'"'+(n===S.page?' aria-current="page"':'')+'>'+n+'</button>';
+    $("ql-pager").innerHTML=h+'<button class="qarrow" type="button" data-qpg="'+(S.page+1)+'" aria-label="Next page"'+(S.page>=pages?" disabled":"")+'>'+CHEV_R+'</button>';
+  }
+
+  /* kebab menu: only the download(s) that apply to this vehicle */
+  function closeMenu(){var m=$("ql-menu");if(!m||m.hidden)return;m.hidden=true;var b=document.querySelector('.ql-kb[aria-expanded="true"]');if(b)b.setAttribute("aria-expanded","false");S.menuFor=null;}
+  function openMenu(btn){
+    var id=btn.dataset.qm,v=BYID[id],P=project(v,TODAY),m=$("ql-menu");closeMenu();
+    m.innerHTML=downloadsFor(P).map(function(d){return '<button type="button" role="menuitem" data-qdl="'+esc(d.label)+'" data-fy="'+d.fy+'" data-id="'+id+'"><span class="msym">download</span>'+d.label+'<span class="fy">'+d.fy+'</span></button>'}).join("");
+    m.hidden=false;S.menuFor=id;btn.setAttribute("aria-expanded","true");
+    var r=btn.getBoundingClientRect(),w=m.offsetWidth,hh=m.offsetHeight,left=Math.max(8,Math.min(innerWidth-w-8,r.right-w)),top=r.bottom+4;
+    if(top+hh>innerHeight-8)top=Math.max(8,r.top-hh-4);m.style.left=left+"px";m.style.top=top+"px";
+    var f=m.querySelector("button");if(f)f.focus();
+  }
+
+  /* booking confirmation */
+  var bookTrig=null;
+  function openBook(id,btn){
+    var v=BYID[id],P=project(v,TODAY);if(P.action.state!=="enabled")return;
+    S.modal=id;bookTrig=btn;
+    var row=function(l,r){return '<div class="appr-row"><span class="l">'+l+'</span><span class="r">'+r+'</span></div>'},h,ttl;
+    if(P.action.flow==="initial"){ttl="Book Policy";$("ql-bp").textContent="This is the first policy booked for this vehicle.";
+      h=row("Registration number",esc(v.reg))+row("Transaction type",P.transactionType)+row("Policy effective date",fmt(P.processedDates.start))+row("Policy expiry",fmt(P.processedDates.expiry));}
+    else{ttl=P.ctaKind==="rollover"?"Book Rollover Policy":"Book Renewal Policy";
+      $("ql-bp").textContent=P.ctaKind==="rollover"?"The current policy is with "+P.provider+", so this policy is booked as a rollover.":"The current policy is with ICICI Lombard, so this policy is booked as a renewal.";
+      h=row("Registration number",esc(v.reg))+row("Transaction type",P.renewalTxn)+row("Current policy expiry",fmt(P.currentPolicy.expiry))+row("New policy effective date",fmt(P.processedDates.start))+row("New policy expiry",fmt(P.processedDates.expiry))+row("Quotation premium",money(P.quotePremium));}
+    $("ql-bt").textContent=ttl;$("ql-bok").textContent=ttl;$("ql-bd").innerHTML=h;
+    $("ql-book").classList.add("on");document.body.style.overflow="hidden";setTimeout(function(){$("ql-bok").focus()},30);
+  }
+  window.qlBookClose=function(){var m=$("ql-book");if(!m.classList.contains("on"))return;m.classList.remove("on");document.body.style.overflow="";S.modal=null;if(bookTrig&&document.body.contains(bookTrig))bookTrig.focus();bookTrig=null;};
+  window.qlBookConfirm=function(){
+    var id=S.modal;if(!id)return;var P=project(BYID[id],TODAY),initial=P.action.flow==="initial";
+    window.qlBookClose();
+    var r=dispatch((initial?"INITIAL_BOOKING_":"RENEWAL_BOOKING_")+"SUCCEEDED",id,TODAY);
+    if(!r.ok){fmsToast(r.reason,"warn");render();return}
+    fmsToast(initial?"Policy booked successfully.":P.ctaKind==="rollover"?"Rollover booked successfully.":"Renewal booked successfully.","success");render();
+  };
+
+  /* toolbar */
+  window.qlOpenFilter=function(){
+    var rows=allRows();
+    fmOpen({cats:FILTERS.map(function(g){return {key:g.id,label:g.label,options:g.opts.map(function(o){return [o[1],rows.filter(function(x){return keysOf(x.P,g.id).indexOf(o[0])>-1}).length]}).sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:0})}}),   /* alphabetical, like every other list */
+      selected:(function(){var s={};FILTERS.forEach(function(g){s[g.id]=S.filters[g.id].map(function(k){return labelOf(g.id,k)})});return s})(),
+      onApply:function(sel){FILTERS.forEach(function(g){S.filters[g.id]=(sel[g.id]||[]).map(function(l){return keyOf(g.id,l)})});S.page=1;render();var b=$("ql-fbtn");if(b)b.focus();}});
+  };
+  window.qlSearch=function(v,focus){S.q=(v||"").trim();S.page=1;var i=$("ql-q");if(i.value!==v)i.value=v;$("ql-qx").hidden=!v;render();if(focus)i.focus();};
+  window.qlAdd=function(){fmsToast("Upload a vehicle file to add vehicles to this fleet.","info");if(window.nqReset)nqReset();go("upload");};
+  /* v16: no row selection — the summary covers every vehicle in the list as currently searched / filtered */
+  window.qlDownload=function(){var n=rowsNow().length;fmsToast(n?"Downloading the quote summary for "+n+" vehicle"+(n>1?"s":"")+" (demo).":"No vehicles to include in the quote summary.",n?"success":"info");};
+  window.qlBack=function(){go("evaluated");var t=document.querySelectorAll("#evtabs .qtab")[2];if(t)evTab(t,"active");};
+
+  document.addEventListener("click",function(e){
+    var t=e.target.closest&&e.target.closest("#quote button,#ql-menu button");
+    if(!t||!t.closest("#quote,#ql-menu")){if(!(e.target.closest&&e.target.closest("#ql-menu")))closeMenu();return;}
+    if(t.dataset.qm){var open=S.menuFor===t.dataset.qm;closeMenu();if(!open)openMenu(t);e.stopPropagation();return;}
+    closeMenu();
+    if(t.dataset.qdl){fmsToast("Downloading "+t.dataset.qdl.replace("Download ","").toLowerCase()+" · "+t.dataset.fy+" · "+BYID[t.dataset.id].reg+" (demo).","info");return;}
+    if(t.dataset.qb){openBook(t.dataset.qb,t);return;}
+    if(t.dataset.qpol){go("policy");window.scrollTo(0,0);return;}
+    if(t.dataset.qpg){S.page=+t.dataset.qpg;render();return;}
+  });
+  document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if($("ql-book").classList.contains("on")){qlBookClose();return}if(!$("ql-menu").hidden){var b=document.querySelector('.ql-kb[aria-expanded="true"]');closeMenu();if(b)b.focus();}});
+  window.addEventListener("scroll",closeMenu,true);window.addEventListener("resize",closeMenu);
+  render();
 })();
 </script>
 </body>
