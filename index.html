@@ -2809,6 +2809,39 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
    ===================================================================================================================== */
 #app#app thead th{background:#DCE6F5!important;color:#14233C!important;border-bottom-color:#DCE6F5!important}
 
+/* =====================================================================================================================
+   LANDING · ROLE CARDS (v43) — from FMS_Landing_Workspace_v3: copy top-left, chip top-right, CTA pinned bottom-left,
+   large monotone outline icon (Orange-500 at 50%, 72% on hover) inset bottom-right. Everything else stays on the platform
+   system: page background, eyebrow / H1 / lead type, card shadow + hover lift, and the "Enter workspace" CTAs use the
+   platform button size (32px, 13/500, pill; Agent = primary, others = tertiary with a chevron).
+   ===================================================================================================================== */
+#landing .role{overflow:hidden;isolation:isolate;min-height:192px;padding:28px;transition:transform .18s,box-shadow .18s}
+#landing .role.agent{min-height:200px}
+#landing .role .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+#landing .role .copy{max-width:420px}
+#landing .role h3{display:block;font-size:20px;font-weight:700;margin:0 0 8px;color:var(--ink)}
+#landing .role.agent h3{font-size:24px}
+#landing .role p{color:var(--muted);font-size:13.5px;margin:0;line-height:1.55}
+#landing .role.agent p{font-size:14.5px}
+#landing .chip{flex:0 0 auto;font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px;line-height:1.4;letter-spacing:.2px;font-size-adjust:none;
+  background:#fff;color:var(--muted2);border:1px solid #E3E6EA}
+#landing .role.agent .chip{background:var(--soft);color:var(--brand);border-color:#f7cdaf}
+#landing .role .bigicon{position:absolute;z-index:-1;right:10px;bottom:10px;width:62px;height:auto;opacity:.5;pointer-events:none;overflow:visible;transition:opacity .3s ease}
+#landing .role .bigicon .line{fill:none;stroke:var(--brand);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+#landing .role .bigicon .dot{fill:var(--brand)}
+#landing .role.agent .bigicon{width:106px}
+#landing .role.uw .bigicon{width:auto;height:66px}
+#landing .role.uw .bigicon .line{stroke-width:1.19}
+#landing .role.rm .bigicon{width:auto;height:60px}
+#landing .role.rm .bigicon .line{stroke-width:1.28}
+#landing .role:hover .bigicon{opacity:.72}
+#landing .role .cta{margin-top:auto;padding-top:24px}
+#landing .role .go{gap:6px}
+#landing .role .go svg{flex:none}
+#landing .role.agent .go svg{display:none}
+@media(max-width:720px){#landing .role.agent .bigicon{width:85px}}
+@media(prefers-reduced-motion:reduce){#landing .role,#landing .role:hover,#landing .role .bigicon,#landing .role:hover .bigicon{transition:none;transform:none}}
+
 /* v40: UNDERWRITER + RM LIST PAGES — same treatment as Calendar: title + description 70%, 5% gap, Filter + Select Date +
    Search 25% at the top right; the white list card is removed so the table and pagination sit on the page background. */
 #app :is(#uw-pending,#uw-approved,#uw-rejected,#rm-pending,#rm-approved,#rm-rejected).screen.on{display:grid!important;grid-template-columns:minmax(0,70fr) minmax(16px,5fr) minmax(420px,25fr);align-items:start}
@@ -2942,28 +2975,53 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
   <div class="land-body">
     <div class="ey">FLEET MANAGEMENT SYSTEM</div>
     <h1>Choose your workspace</h1>
-    <p class="lead">Select a workspace to continue. Each role has a dedicated workflow. Start with Agent Flow to generate fleet quotes and book policies.</p>
-    <div class="land-hint"><span class="msym">laptop_mac</span><span>For the best experience, use a laptop. This workflow is designed for larger screens.</span></div>
+    <p class="lead">Select a workspace to continue. Each role has a dedicated workflow.</p>
+
+    <!-- v43: role cards from FMS_Landing_Workspace_v3 (copy top-left, chip top-right, CTA bottom-left, large outline icon bottom-right) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="chev" viewBox="0 0 24 24"><path d="M9.5 6.5 15 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </svg>
     <div class="roles">
-      <button class="role agent" onclick="enterAgent()">
-        <span class="ptag">Primary</span>
-        <div class="ricon"><span class="msym">group</span></div>
-        <h3>Agent Flow</h3><p>Generate bulk fleet quotes, validate vehicle details, configure plans, and book policies.</p>
-        <div class="cta"><span class="go">Enter workspace <span class="msym">chevron_right</span></span></div>
+      <button class="role agent" type="button" onclick="enterAgent()">
+        <div class="head">
+          <div class="copy">
+            <h3>Agent Flow</h3>
+            <p>Upload fleet data, get recommended pricing and plans, and book policies in bulk.</p>
+          </div>
+          <span class="chip">Best on larger screens</span>
+        </div>
+        <div class="cta"><span class="go">Enter workspace <svg width="16" height="16" aria-hidden="true"><use href="#chev"/></svg></span></div>
+        <svg class="bigicon" viewBox="1.95 3.95 20.2 16.2" aria-hidden="true">
+          <g class="line"><circle cx="17.2" cy="9" r="2.7"/><path d="M16.8 13.9c2.8.2 4.7 2.3 4.7 5.2"/><circle cx="9" cy="8" r="3.4"/><path d="M2.6 19.5c0-3.5 2.9-5.9 6.4-5.9s6.4 2.4 6.4 5.9z"/></g>
+        </svg>
       </button>
-      <button class="role uw" onclick="enterUnderwriter()">
-        <div class="ricon"><span class="msym">verified_user</span></div>
-        <h3>Underwrite Flow</h3><p>Assess risks, review referrals, and approve quotes for submitted fleet evaluations.</p>
-        <div class="cta"><span class="go">Enter workspace <span class="msym">chevron_right</span></span></div>
+      <button class="role uw" type="button" onclick="enterUnderwriter()">
+        <div class="head">
+          <div class="copy">
+            <h3>Underwrite Flow</h3>
+            <p>Review submitted fleets, see where the risk lies, then approve or reject.</p>
+          </div>
+        </div>
+        <div class="cta"><span class="go">Enter workspace <svg width="16" height="16" aria-hidden="true"><use href="#chev"/></svg></span></div>
+        <svg class="bigicon" viewBox="3.95 2.15 16.1 19.6" aria-hidden="true">
+          <path class="line" d="M12 2.8 4.6 5.6v5.6c0 4.7 3.1 8.5 7.4 9.9 4.3-1.4 7.4-5.2 7.4-9.9V5.6z"/><path class="line" d="m8.6 12.1 2.4 2.4 4.5-4.7"/>
+        </svg>
       </button>
-      <button class="role rm" onclick="enterRM()">
-        <div class="ricon"><span class="msym">handshake</span></div>
-        <h3>Regional Manager Flow</h3><p>Set commission values for pending fleet cases and submit them for approval.</p>
-        <div class="cta"><span class="go">Enter workspace <span class="msym">chevron_right</span></span></div>
+      <button class="role rm" type="button" onclick="enterRM()">
+        <div class="head">
+          <div class="copy">
+            <h3>Regional Manager Flow</h3>
+            <p>Set commission for each fleet segment and send it for approval.</p>
+          </div>
+        </div>
+        <div class="cta"><span class="go">Enter workspace <svg width="16" height="16" aria-hidden="true"><use href="#chev"/></svg></span></div>
+        <svg class="bigicon" viewBox="2.4 2.4 19.2 19.2" aria-hidden="true">
+          <circle class="line" cx="12" cy="12" r="9"/><path class="line" d="m8.6 15.4 6.8-6.8"/>
+          <circle class="dot" cx="9.2" cy="9.2" r="1.5"/><circle class="dot" cx="14.8" cy="14.8" r="1.5"/>
+        </svg>
       </button>
     </div>
   </div>
-  <div class="land-foot">ICICI Lombard Fleet Management System | Interactive Prototype</div>
 </div>
 
 <!-- ===== APP ===== -->
