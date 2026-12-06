@@ -2948,6 +2948,162 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
   .fs-tick :is(.fs-track,.fs-arc,.fs-disc,.fs-ripple,.fs-check,.fs-spark,.fs-sheen,.fs-glow),.fs-hero.fs-play .fs-hero-tx{animation:none!important}
   .fs-tick .fs-disc{transform:none;opacity:1}.fs-tick .fs-check{stroke-dashoffset:0}
   .fs-tick :is(.fs-track,.fs-arc,.fs-ripple,.fs-sheen,.fs-glow,.fs-spark){opacity:0}}
+
+/* ===== AGENT ADD-ON COVERS SPACING (5 Dec) =====
+   Plan > Add-on Covers re-spaced on the 4px grid per platform rules:
+   panel title → description 2px, header → content 16px, 16px between age groups,
+   16px side insets, 8px checkbox → label and 8px label → count chip (was ~3px). */
+#app #ag-addon .ao-panel-title{margin-bottom:2px}
+#app #ag-addon .ao-panel-sub{margin-bottom:16px}
+#app #ag-addon .ao-grps{gap:16px}
+#app #ag-addon .ao-gh{gap:12px;padding:14px 16px}
+#app #ag-addon .ao-sub{gap:16px 32px;padding:16px 16px 16px 44px}
+#app #ag-addon .ao-ck{gap:8px}
+#app #ag-addon .ao-cnt{margin-left:0}
+#app #ag-addon .ao-slider-box{padding:16px 20px;margin-bottom:16px}
+#app #ag-addon .ao-slider-stats{margin-top:16px;padding-top:16px}
+
+/* ===== AGENT ADD-ON TYPE GRID (5 Dec) =====
+   Vehicle types sit in a fixed column grid, starting directly under the group checkbox,
+   so Bus / Truck / Trailer / Tanker / Taxi line up in the same columns in every age group (no zig-zag). */
+#app #ag-addon .ao-gh input[type=checkbox],#app #ag-addon .ao-ck input[type=checkbox]{margin:0}
+#app #ag-addon .ao-sub{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px;padding:16px}
+#app #ag-addon .ao-grp.cls .ao-sub{display:none}
+#app #ag-addon .ao-ck{min-width:0}
+
+/* ===== FILTERS · CROSS-PLATFORM ALIGNMENT (5 Dec) =====
+   macOS (CoreText) and Windows (DirectWrite) place Inter and the Material Symbols icon font at different heights inside a
+   box whose line-height is 1 / inherited, and macOS draws native checkboxes in its own size and shape. That is why the
+   Filter controls looked right on Windows but off on a Mac. Every element is now centred in a fixed-size box, and the
+   pop-up checkboxes use the platform .cbk look (16px) instead of the 18px OS checkbox.
+   Covers: Filter (and Date) toolbar buttons on every list, the count badge, and the Select Filter pop-up. */
+/* toolbar button: icon in a fixed 16px box, text on a 16px line, both centred */
+#app#app .ebtn{display:inline-flex;align-items:center;line-height:16px!important}
+#app#app .ebtn .msym{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex:0 0 16px;font-size:16px!important;line-height:1!important;overflow:hidden}
+/* count badge: digits centred on a 16px line */
+#app#app .fbadge{display:inline-flex;align-items:center;justify-content:center;line-height:16px!important;font-variant-numeric:tabular-nums}
+/* pop-up close (x): 28px, centred on the title line */
+#flt-modal .rc-x{top:24px!important;width:28px;height:28px}
+#flt-modal .rc-x .msym{display:block;width:18px;height:18px;line-height:1!important;font-size:18px!important;overflow:hidden}
+/* category tabs and their count chip */
+#flt-modal .flt-tab{line-height:20px}
+#flt-modal .flt-tab .n{display:inline-flex;align-items:center;justify-content:center;flex:none;height:auto;min-width:16px;padding:2px 8px;line-height:12px!important;font-variant-numeric:tabular-nums}
+/* option rows: label and count on one 20px line */
+#flt-modal .flt-opt{line-height:20px}
+/* checkboxes: platform .cbk look (16px, 2px radius, orange when checked; dash for a partial "All") */
+#flt-modal .flt-opt input[type=checkbox]{-webkit-appearance:none;appearance:none;width:16px;height:16px;flex:0 0 16px;margin:0;border:1.5px solid #757575;border-radius:2px;background:#fff;display:inline-grid;place-content:center;cursor:pointer;transition:background .12s,border-color .12s}
+#flt-modal .flt-opt input[type=checkbox]:hover{border-color:var(--brand)}
+#flt-modal .flt-opt input[type=checkbox]:checked,#flt-modal .flt-opt input[type=checkbox]:indeterminate{background:var(--brand);border-color:var(--brand)}
+#flt-modal .flt-opt input[type=checkbox]:checked::after{content:'';width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+#flt-modal .flt-opt input[type=checkbox]:indeterminate::after{content:'';width:8px;height:2px;background:#fff;border-radius:1px}
+#flt-modal .flt-opt input[type=checkbox]:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* ===== COUNT CHIPS · ONE STYLE (5 Dec) =====
+   Every count chip: no stroke, visible fill, 10px / 500, 2px × 8px padding, 16px line, full pill, 8px from its label.
+   Fixed here: tab chips on Evaluated Cases + Dashboard Strategic Customer List (had a 1px #EEEEEE stroke, 0 × 6px padding,
+   weight 400, #FFF0E8 fill) · Select Filter category chips (weight 600) · Review Recommendations segment / age-group chips
+   (#EDF3FF → standard blue #DCE8FF) · Underwriter add-on vehicle-type chips (3px from label → 8px). */
+#app#app .qtab .qn{border:0!important;padding:2px 8px!important;line-height:16px!important;font-weight:500!important;border-radius:100px!important;font-variant-numeric:tabular-nums}
+#app#app .qtab .qn.pk{background:var(--soft)!important;color:var(--brand)!important}
+#app#app .qtab{gap:8px!important}
+#flt-modal .flt-tab .n{font-weight:500!important;line-height:16px!important}
+#app#app #recommend :is(.seg-count,.age-count){background:#DCE8FF!important;color:#2168F6!important;border:0!important}
+#app#app #uwdetail .ao-ck{gap:8px}
+#app#app #uwdetail .ao-cnt{margin-left:0}
+
+/* ===== PLAN · ZD DECLARATION CARD (5 Dec) =====
+   The ZD slider box was a grey #F5F5F5 panel with a 1.5px #E0E0E0 border. It now uses the platform nested-card treatment,
+   the same as the Fleet Discount segment cards above it: white, no border, --shadow-nested, 16px radius. */
+#app#app #ag-addon .ao-slider-box{background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:var(--shadow-nested)!important}
+
+/* ===== UNDERWRITER ADD-ONS = AGENT ADD-ONS (5 Dec) =====
+   The Underwriter case page (CP1 / CP2 › Update Add-ons) gets every Add-on / ZD change made on the Agent Plan page today,
+   so both read the same: spacing on the 4px grid, vehicle types in a fixed column grid under the group checkbox,
+   8px label → count chip, white nested ZD card. (Info icon and ZD confirmation line removed in the markup.) */
+#app #uwdetail .ao-panel-title{margin-bottom:2px}
+#app #uwdetail .ao-panel-sub{margin-bottom:16px}
+#app #uwdetail .ao-grps{gap:16px}
+#app #uwdetail .ao-gh{gap:12px;padding:14px 16px}
+#app #uwdetail .ao-gh input[type=checkbox],#app #uwdetail .ao-ck input[type=checkbox]{margin:0}
+#app #uwdetail .ao-sub{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px;padding:16px}
+#app #uwdetail .ao-grp.cls .ao-sub{display:none}
+#app #uwdetail .ao-ck{gap:8px;min-width:0}
+#app #uwdetail .ao-cnt{margin-left:0}
+#app#app #uwdetail .ao-slider-box{background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:var(--shadow-nested)!important;padding:16px 20px;margin-bottom:16px}
+#app #uwdetail .ao-slider-stats{margin-top:16px;padding-top:16px}
+
+/* ===== REVIEW RECOMMENDATIONS · CARD STATUS STROKE (5 Dec) =====
+   Every recommendation card (Zero Depreciation, each discount / add-on segment) carries its status in its outline:
+   Not Qualified (recommendation not yet accepted) = 1px Orange-500 #E3530F · Qualified / accepted = 1px green #01A252.
+   Driven by the status pill the card already shows, so it follows every state change with no script change. */
+#app#app #recommend :is(.zd-card,.segment):has(.status-pill.not-qualified){border:1px solid #E3530F!important}
+#app#app #recommend :is(.zd-card,.segment):has(.status-pill.verified){border:1px solid #01A252!important}
+
+/* ===== AGENT PAGE HEADERS · TWO PATTERNS (6 Dec) =====
+   1) Entry / list pages (New Quotes, Dashboard, Calendar, Evaluated Cases): page title + subtle description sitting on the
+      page surface (New Quotes moved to this pattern in the markup; it had a white title bar).
+   2) Flow pages (Vehicle Details, Plan Selection, Quote List, Create Policy): the breadcrumb (left) and the stepper (right)
+      now rest directly on the page surface — no white card behind them; the content cards below are unchanged. */
+#app#app .screen .flowcard > .subhead{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;margin-bottom:16px!important;min-height:28px}
+
+/* ===== UNDERWRITER CASE PAGE · CALM + COMPACT (6 Dec) =====
+   1) Insured Details (CP1 / CP2): the tall label/value list is now the compact summary grid used on Quote List
+      (label above value, 4 columns, tinted panel); Discount / SLR / OD LC Final are plain fields instead of blue chips;
+      Vehicle Data Files sit on their own row below.
+   2) Compare tables (Insured Details + Fleet Segments): the per-column blue / grey tints and zebra shades are removed.
+      Platform table look: steel-blue header, white rows, #EEEEEE dividers. Values are ink, not CP-blue / navy.
+      One meaning only for colour: rows where CP1 and CP2 differ get the amber tint on both value cells.
+   3) Fewer colours elsewhere: Common Vehicles figure is ink; CP scope bars are neutral grey; decision blocks are white
+      nested cards (no blue gradient); the amber status badge uses the platform amber tokens. */
+:is(#uwdetail,#rmdetail) .uw-sum{padding:20px!important;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:20px 24px}
+:is(#uwdetail,#rmdetail) .uw-sum .qf .v{margin-top:6px!important;font-size:14px;line-height:1.4;font-weight:500!important;color:#212121!important}
+:is(#uwdetail,#rmdetail) .uw-sum .qf .k{font-weight:500!important;color:#757575!important}
+:is(#uwdetail,#rmdetail) .uw-sum .qf .k{font-size:12px;line-height:1.4}
+#uwdetail .uw-sum .basiconly{display:none}
+#uwdetail.basic .uw-sum .basiconly{display:block}
+#uwdetail .uw-files{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px!important}
+#uwdetail .uw-files-l{font-size:12px;font-weight:500;color:var(--muted)}
+/* compare tables */
+#app#app #uwdetail :is(.ctbl,.seg-cmp) th{background:#DCE6F5!important;color:#14233C!important;font-size:12px;font-weight:600}
+#app#app #uwdetail :is(.ctbl,.seg-cmp) td{background:#fff!important;color:#424242;border-bottom:1px solid #EEEEEE}
+#app#app #uwdetail :is(.ctbl,.seg-cmp) td:is(.fl,.cc-seg){color:#212121;font-weight:600}
+#app#app #uwdetail .seg-cmp td.cc-met{color:#616161;font-weight:500}
+#app#app #uwdetail :is(.ctbl,.seg-cmp) tr.is-diff td:is(.cc-cp1,.cc-cp2){background:#FFF3E3!important;color:#212121}
+#app#app #uwdetail .seg-cmp .trow td{background:#FAFAFA!important;font-weight:600}
+#app#app #uwdetail :is(.ctbl,.seg-cmp) strong{color:inherit;font-weight:600}
+/* fewer colours */
+#app#app #uwdetail .scope:is(.s1,.s2,.sc){background:#F5F5F5!important;color:#616161!important;border:0!important}
+#app#app #uwdetail .disc-blk:is(.d1,.d2){background:#fff!important}
+#app#app #uwdetail .bg-amb{background:#FFF3E3!important;color:#835900!important;border:0!important}
+/* exclusive fleets only (6 Dec): the CP name bar above Add-ons / segments repeats Insured Details, so it is hidden */
+#app #uwdetail.basic .scope{display:none!important}
+/* 6 Dec: the fleet header card (business name, Fleet ID, status badge) repeated Insured Details and the breadcrumb — removed */
+#app #uwdetail .fleet-hdr{display:none!important}
+/* 6 Dec: collapsed section cards point the chevron up (was rotated to point right); open cards still point down */
+#app #uwdetail .card:not(.open) .chev{transform:rotate(180deg)!important}
+/* 6 Dec: decision summary strip ("Decision · Pending decision · 1 decision required · 0 completed") removed */
+#app #uwdetail #dec-sum{display:none!important}
+/* 6 Dec: decision block flattened — the inner card and its CP name / vehicles line are gone; the Approve / Hold / Reject
+   options and the remark box sit directly in the Underwriter Discretion card */
+#app#app #uwdetail .disc-blk{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 16px!important}
+#app #uwdetail .disc-blk .dbhdr{display:none!important}
+/* both columns get a label on the same line ("Decision" | "Remark"), so the first option and the remark box start level;
+   the email note now sits under the remark box, left-aligned with it */
+#app#app #uwdetail :is(.rg-l,.msgbox label){display:block;font-size:12px!important;font-weight:600!important;line-height:16px!important;color:#616161!important;letter-spacing:0!important;text-transform:none!important;margin:0!important}
+#app#app #uwdetail .msgbox label{margin-bottom:10px!important}
+#app#app #uwdetail .msgbox .fn-note{margin:8px 0 0!important;font-size:12px!important;color:#757575}
+/* view-only (Approved / Rejected cases): no editing or submission */
+#app #uwdetail.uw-view :is(#seg-edit-upd,#ao-btn-edit,#ao-btn-cancel,#ao-btn-update,#subbtn){display:none!important}
+#app #uwdetail.uw-view :is(#seg-card-body input,.ao-wrap input,.rg .ro,.flgbtn){pointer-events:none!important}
+#app #uwdetail.uw-view .rg .ro:not(.sel-ap):not(.sel-re){opacity:.5}
+#app #uwdetail.uw-view .msgbox textarea{background:#FAFAFA;cursor:default}
+#app #uwdetail.uw-view .msgbox .fn-note{display:none}
+/* 6 Dec: Approved / Rejected (view-only) cases do not show the Underwriter Discretion & Remarks card at all */
+#app #uwdetail.uw-view #card-disc{display:none!important}
+/* RM Approved cases: commission % reads as a value, not a disabled field */
+#app#app #rmdetail.rm-past .rm-comm:disabled:not([data-rej]){background:transparent!important;border-color:transparent!important;color:#212121!important;-webkit-text-fill-color:#212121;font-weight:500;padding-left:0!important;opacity:1}
+#app#app #rmdetail.rm-past .rm-comm[data-rej]{background:transparent!important;border-color:transparent!important;padding-left:0!important}
+
 </style>
 </head>
 <body>
@@ -3328,7 +3484,7 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
       <!-- UPLOAD (flow card) -->
       <section class="screen on" id="upload">
         <div class="flowcard" style="border-radius:20px">
-          <div class="subhead"><span class="ttl" style="margin-left:8px">New Quotes</span></div>
+          <div class="evhead"><div class="dtitle">New Quotes</div><div class="dsub">Get a quote for your fleet in 3 simple steps.</div></div>
           <div class="flowbody" style="gap:12px">
             <!-- Upload vehicle file -->
             <div class="newqcard">
@@ -3374,7 +3530,6 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
               <tbody id="veh"></tbody></table>
             </div>
             <div class="pager" id="vd-pager"></div>
-            <div class="notebar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span><b>Note:</b> If vehicle data is missing or incorrect, and you make changes, you may be required to upload supporting documents after the fleet is approved.</span></div>
             </div>
           </div>
           <div class="flowfoot"><button class="btn ghost" onclick="go('upload')">Save and exit</button><button class="btn primary" data-go="plan">Proceed to Plan selection</button></div>
@@ -3389,11 +3544,11 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
 
             <!-- Choose Insurance Type -->
             <div class="card pad" style="display:flex;flex-direction:column;gap:16px">
-              <div class="steprow"><div class="stepic"><span class="msym">shield</span></div><div><div class="aotitle">Choose Insurance Type</div><div class="sub" style="margin-top:4px">Select the type of cover you want to quote for your fleet</div></div></div>
+              <div class="steprow"><div class="stepic"><span class="msym">verified_user</span></div><div><div class="aotitle">Choose Insurance Type</div><div class="sub" style="margin-top:4px">Select the type of cover you want to quote for your fleet</div></div></div>
               <div class="itype">
-                <button class="itbtn on" onclick="itype(this)"><span class="l"><span class="msym">verified_user</span><span class="nm">Comprehensive</span></span><span class="rr"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M8 12l2.5 2.5L16 9" stroke="#fff" stroke-width="2" fill="none"/></svg></span></button>
-                <button class="itbtn" onclick="itype(this)"><span class="l"><span class="msym">group</span><span class="nm">Third Party</span></span><span class="rr"></span></button>
-                <button class="itbtn" onclick="itype(this)"><span class="l"><span class="msym">join_inner</span><span class="nm">Mixed Coverage</span></span><span class="rr"></span></button>
+                <button class="itbtn on" onclick="itype(this)"><span class="l"><span class="nm">Comprehensive</span></span><span class="rr"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M8 12l2.5 2.5L16 9" stroke="#fff" stroke-width="2" fill="none"/></svg></span></button>
+                <button class="itbtn" onclick="itype(this)"><span class="l"><span class="nm">Third Party</span></span><span class="rr"></span></button>
+                <button class="itbtn" onclick="itype(this)"><span class="l"><span class="nm">Mixed Coverage</span></span><span class="rr"></span></button>
               </div>
             </div>
 
@@ -3409,14 +3564,14 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
             <!-- Add-on Covers (ported from UW design) -->
             <div class="card pad">
               <div class="steprow"><div class="stepic"><span class="msym">extension</span></div><div><div class="aotitle">Add-on Covers</div><div class="sub" style="margin:4px 0 16px">Select add-on covers and declare coverage for your fleet segments</div></div></div>
-              <div id="ag-addon"><div class="ao-wrap"><div class="ao-lay"><div class="ao-nav" id="agaon"><div class="ao-it act" onclick="agAoSel('zd',this)"><span class="ao-it-name">Zero Depreciation</span><span class="ao-frac" id="agao-zd-frac">67/90</span></div><div class="ao-it" onclick="agAoSel('ep',this)"><span class="ao-it-name">Engine Protect</span><span class="ao-frac">60/100</span></div><div class="ao-it" onclick="agAoSel('ra',this)"><span class="ao-it-name">Roadside Assist</span><span class="ao-frac">40/100</span></div><div class="ao-it" onclick="agAoSel('co',this)"><span class="ao-it-name">Consumables</span><span class="ao-frac">20/100</span></div><div class="ao-it" onclick="agAoSel('ac',this)"><span class="ao-it-name">Accessories</span><span class="ao-frac">15/100</span></div></div><div class="ao-divider"></div><div class="ao-panel"><div id="agao-panel-zd"><div class="ao-panel-title">Declare Zero Depreciation Cover <span class="msym" style="font-size:16px;color:var(--t3)">info</span></div><div class="ao-panel-sub">Declare the percentage of ZD-eligible vehicles on which you will opt for ZD cover at policy booking.</div><div class="ao-slider-box"><div class="ao-slider-lbl">ZD Declaration (%)</div><div class="ao-slider-row"><span class="ao-slider-min">0</span><input type="range" class="ao-slider" id="agao-zd-slider" min="0" max="100" value="75" style="background:linear-gradient(to right,#2168F6 75%,#EEEEEE 75%)" oninput="agZDSlide(this.value)"><span class="ao-slider-min">75</span><input type="text" class="ao-slider-val" id="agao-zd-input" value="75" oninput="agZDInput(this.value)"></div><div class="ao-slider-stats">Total Vehicles: <b>100</b> <span class="stat-sep">·</span> ZD Eligible: <b>90</b> <span class="stat-sep">·</span> ZD Required: <span class="stat-val" id="agao-zd-req">67</span></div></div><div class="ao-confirm-row"><input type="checkbox" class="cbk" id="agao-zd-confirm" onchange="planGate()"><label for="agao-zd-confirm">I confirm that I will adhere to this ZD declaration at policy booking.</label></div></div><div id="agao-panel-ep" class="hidden"><div class="ao-panel-title">Engine Protect</div><div class="ao-panel-sub">Select vehicle age groups and types eligible for Engine Protection cover.</div><div class="ao-grps"><div class="ao-grp"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">New Vehicle</span><span class="ao-ab">30 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 0–3 yrs</span><span class="ao-ab">40 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 3–5 yrs</span><span class="ao-ab">20 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 5+ years</span><span class="ao-ab">10 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div></div></div><div id="agao-panel-ra" class="hidden"><div class="ao-panel-title">Roadside Assistance</div><div class="ao-panel-sub">Select vehicle age groups and types eligible for Roadside Assistance cover.</div><div class="ao-grps"><div class="ao-grp"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">New Vehicle</span><span class="ao-ab">30 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 0–3 yrs</span><span class="ao-ab">40 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 3–5 yrs</span><span class="ao-ab">20 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 5+ years</span><span class="ao-ab">10 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div></div></div><div id="agao-panel-co" class="hidden"><div class="ao-panel-title">Consumables Cover</div><div class="ao-panel-sub">Select vehicle age groups eligible for Consumables cover.</div><div class="ao-grps"><div class="ao-grp"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">New Vehicle</span><span class="ao-ab">30 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 0–3 yrs</span><span class="ao-ab">40 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 3–5 yrs</span><span class="ao-ab">20 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 5+ years</span><span class="ao-ab">10 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div></div></div><div id="agao-panel-ac" class="hidden"><div class="ao-panel-title">Accessories Cover</div><div class="ao-panel-sub">Select vehicle age groups and types eligible for Accessories cover.</div><div class="ao-grps"><div class="ao-grp"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">New Vehicle</span><span class="ao-ab">30 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 0–3 yrs</span><span class="ao-ab">40 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 3–5 yrs</span><span class="ao-ab">20 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 5+ years</span><span class="ao-ab">10 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div></div></div></div></div></div></div>
+              <div id="ag-addon"><div class="ao-wrap"><div class="ao-lay"><div class="ao-nav" id="agaon"><div class="ao-it act" onclick="agAoSel('zd',this)"><span class="ao-it-name">Zero Depreciation</span><span class="ao-frac" id="agao-zd-frac">67/90</span></div><div class="ao-it" onclick="agAoSel('ep',this)"><span class="ao-it-name">Engine Protect</span><span class="ao-frac">60/100</span></div><div class="ao-it" onclick="agAoSel('ra',this)"><span class="ao-it-name">Roadside Assist</span><span class="ao-frac">40/100</span></div><div class="ao-it" onclick="agAoSel('co',this)"><span class="ao-it-name">Consumables</span><span class="ao-frac">20/100</span></div><div class="ao-it" onclick="agAoSel('ac',this)"><span class="ao-it-name">Accessories</span><span class="ao-frac">15/100</span></div></div><div class="ao-divider"></div><div class="ao-panel"><div id="agao-panel-zd"><div class="ao-panel-title">Declare Zero Depreciation Cover</div><div class="ao-panel-sub">Declare the percentage of ZD-eligible vehicles on which you will opt for ZD cover at policy booking.</div><div class="ao-slider-box"><div class="ao-slider-lbl">ZD Declaration (%)</div><div class="ao-slider-row"><span class="ao-slider-min">0</span><input type="range" class="ao-slider" id="agao-zd-slider" min="0" max="100" value="75" style="background:linear-gradient(to right,#2168F6 75%,#EEEEEE 75%)" oninput="agZDSlide(this.value)"><span class="ao-slider-min">75</span><input type="text" class="ao-slider-val" id="agao-zd-input" value="75" oninput="agZDInput(this.value)"></div><div class="ao-slider-stats">Total Vehicles: <b>100</b> <span class="stat-sep">·</span> ZD Eligible: <b>90</b> <span class="stat-sep">·</span> ZD Required: <span class="stat-val" id="agao-zd-req">67</span></div></div></div><div id="agao-panel-ep" class="hidden"><div class="ao-panel-title">Engine Protect</div><div class="ao-panel-sub">Select vehicle age groups and types eligible for Engine Protection cover.</div><div class="ao-grps"><div class="ao-grp"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">New Vehicle</span><span class="ao-ab">30 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 0–3 yrs</span><span class="ao-ab">40 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 3–5 yrs</span><span class="ao-ab">20 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 5+ years</span><span class="ao-ab">10 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div></div></div><div id="agao-panel-ra" class="hidden"><div class="ao-panel-title">Roadside Assistance</div><div class="ao-panel-sub">Select vehicle age groups and types eligible for Roadside Assistance cover.</div><div class="ao-grps"><div class="ao-grp"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">New Vehicle</span><span class="ao-ab">30 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 0–3 yrs</span><span class="ao-ab">40 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 3–5 yrs</span><span class="ao-ab">20 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 5+ years</span><span class="ao-ab">10 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div></div></div><div id="agao-panel-co" class="hidden"><div class="ao-panel-title">Consumables Cover</div><div class="ao-panel-sub">Select vehicle age groups eligible for Consumables cover.</div><div class="ao-grps"><div class="ao-grp"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">New Vehicle</span><span class="ao-ab">30 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 0–3 yrs</span><span class="ao-ab">40 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 3–5 yrs</span><span class="ao-ab">20 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 5+ years</span><span class="ao-ab">10 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div></div></div><div id="agao-panel-ac" class="hidden"><div class="ao-panel-title">Accessories Cover</div><div class="ao-panel-sub">Select vehicle age groups and types eligible for Accessories cover.</div><div class="ao-grps"><div class="ao-grp"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">New Vehicle</span><span class="ao-ab">30 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 0–3 yrs</span><span class="ao-ab">40 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 3–5 yrs</span><span class="ao-ab">20 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div><div class="ao-grp cls"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" checked onclick="event.stopPropagation()"><span class="ao-gl">Vehicle Age: 5+ years</span><span class="ao-ab">10 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub"><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Bus</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Truck</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Trailer</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Tanker</span><span class="ao-cnt">10</span></label><label class="ao-ck"><input type="checkbox" checked><span class="ao-ck-name">Taxi</span><span class="ao-cnt">10</span></label></div></div></div></div></div></div></div></div>
             </div>
 
             <!-- Ownership Information -->
             <div class="card pad">
               <div class="steprow"><div class="stepic"><span class="msym">person</span></div><div><div class="aotitle">Ownership Information</div><div class="sub" style="margin:4px 0 16px">Verify and update owner details fetched from VAHAN</div></div></div>
               <div class="ownacc open">
-                <button class="own-hd" onclick="tacc(this)"><span class="oav">BE</span><span class="aname" style="font-weight:600;font-size:14px">Bhavani Enterprises Pvt. Ltd.</span><span class="verified"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l2.5 2.5L16 9"/></svg>Verified</span><span class="msym ch" style="font-size:20px" aria-hidden="true">keyboard_arrow_down</span></button>
+                <button class="own-hd" onclick="tacc(this)"><span class="aname" style="font-weight:600;font-size:14px">Bhavani Enterprises Pvt. Ltd.</span><span class="verified"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l2.5 2.5L16 9"/></svg>Verified</span><span class="msym ch" style="font-size:20px" aria-hidden="true">keyboard_arrow_down</span></button>
                 <div class="own-body">
                   <div class="ownrow">
                     <div class="field2"><label>Owner Name <span>(required)</span></label><div class="inp2 ro">Reema priyadarshini</div></div>
@@ -3432,8 +3587,6 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
               </div>
             </div>
 
-            <!-- Declaration -->
-            <div class="card pad"><label class="decl"><input type="checkbox" class="cbk" id="plan-decl" onchange="planGate()"><span>I hereby declare that the information provided is true and accurate. I understand that any false information may result in claim rejection.</span></label></div>
           </div>
           <div class="premfoot">
             <div class="stats">
@@ -3482,7 +3635,6 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
               <div class="qpager" id="ql-pager"></div>
             </div>
 
-            <div class="notebar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span><b>Note:</b> Please ensure that the NCB and IDV values are accurately adjusted before generating or sending the quote.</span></div>
           </div>
           <div class="flowfoot" id="ql-foot">
             <button class="btn ghost" type="button" onclick="qlAdd()">Add Vehicles</button>
@@ -3703,7 +3855,7 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
       <div class="fhs"><span class="fhs-l">Total Fleet Vehicles</span><div class="fhs-v">250</div></div>
       <div class="fhs"><span class="fhs-l">CP1 Vehicles</span><div class="fhs-v">100</div></div>
       <div class="fhs"><span class="fhs-l">CP2 Vehicles</span><div class="fhs-v">150</div></div>
-      <div class="fhs" style="border-right:none;"><span class="fhs-l">Common Vehicles</span><div class="fhs-v" style="color:var(--blue);">75</div></div>
+      <div class="fhs" style="border-right:none;"><span class="fhs-l">Common Vehicles</span><div class="fhs-v">75</div></div>
     </div>
   </div>
 
@@ -3726,40 +3878,34 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
     </div>
     <div class="card-body">
       <div class="cpv on" id="ins-1">
-        <div class="kv">
-          <div class="kv-l">Business Name</div><div class="kv-v">ABC Insurance Pvt. Ltd</div>
-          <div class="kv-l">Owner Name(s)</div><div class="kv-v">Mr. Ravikant Tiwari, Ms. Priya Nambiar</div>
-          <div class="kv-l">Channel Partner</div><div class="kv-v">Mr. Gurpreet Randhwa</div>
-          <div class="kv-l">Date of Submission</div><div class="kv-v">20 May 2025</div>
-          <div class="kv-l">Sales SPOC</div><div class="kv-v">Ms. Divya Menon</div>
-          <div class="kv-l basiconly">Total Fleet Vehicles</div><div class="kv-v basiconly">250</div>
-          <div class="kv-l cponly">Vehicles (CP1)</div><div class="kv-v cponly">100</div>
-          <div class="kv-l cponly">Common Vehicles</div><div class="kv-v cponly">75</div>
-          <div class="kv-l">Last Evaluation</div><div class="kv-v">90 of 100 approved</div>
-          <div class="kv-l">Fleet Metrics</div><div class="kv-v"><div class="mets"><div class="met m1"><span class="met-l">Discount</span><span class="met-v">20%</span></div><div class="met m1"><span class="met-l">SLR</span><span class="met-v">86%</span></div><div class="met m1"><span class="met-l">OD LC Final</span><span class="met-v">&#8377;10,92,000</span></div></div></div>
-          <div class="kv-l">Vehicle Data Files</div>
-          <div class="kv-v"><div class="fchips">
-            <div class="fchip"><div class="fic"><span class="ms">description</span></div><div><div class="fn">VAHAN Data.XLS</div><div class="fs">20/05/2025</div></div><span class="ms" style="color:var(--t2);font-size:16px;">download</span></div>
-            <div class="fchip"><div class="fic"><span class="ms">description</span></div><div><div class="fn">IIB Data.XLS</div><div class="fs">20/05/2025</div></div><span class="ms" style="color:var(--t2);font-size:16px;">download</span></div>
-          </div></div>
+        <div class="qsum uw-sum">
+          <div class="qf"><div class="k">Business Name</div><div class="v">ABC Insurance Pvt. Ltd</div></div>
+          <div class="qf"><div class="k">Owner Name(s)</div><div class="v">Mr. Ravikant Tiwari, Ms. Priya Nambiar</div></div>
+          <div class="qf"><div class="k">Channel Partner</div><div class="v">Mr. Gurpreet Randhwa</div></div>
+          <div class="qf"><div class="k">Date of Submission</div><div class="v">20 May 2025</div></div>
+          <div class="qf"><div class="k">Sales SPOC</div><div class="v">Ms. Divya Menon</div></div>
+          <div class="qf basiconly"><div class="k">Total Fleet Vehicles</div><div class="v">250</div></div>
+          <div class="qf cponly"><div class="k">Vehicles (CP1)</div><div class="v">100</div></div>
+          <div class="qf cponly"><div class="k">Common Vehicles</div><div class="v">75</div></div>
+          <div class="qf"><div class="k">Last Evaluation</div><div class="v">90 of 100 approved</div></div>
+          <div class="qf"><div class="k">Discount</div><div class="v uw-disc">20%</div></div>
+          <div class="qf"><div class="k">SLR</div><div class="v">86%</div></div>
+          <div class="qf"><div class="k">OD LC Final</div><div class="v">&#8377;10,92,000</div></div>
         </div>
       </div>
       <div class="cpv" id="ins-2">
-        <div class="kv">
-          <div class="kv-l">Business Name</div><div class="kv-v">ABC Transport Solutions</div>
-          <div class="kv-l">Owner Name(s)</div><div class="kv-v">Kumar Varun, Mr. Tejpratap Singh, Mr. Ravikant Tiwari</div>
-          <div class="kv-l">Channel Partner</div><div class="kv-v">Mr. Tejpratap Singh</div>
-          <div class="kv-l">Date of Submission</div><div class="kv-v">15 April 2026</div>
-          <div class="kv-l">Sales SPOC</div><div class="kv-v">Mr. Ramesh Powar</div>
-          <div class="kv-l">Vehicles (CP2)</div><div class="kv-v">150</div>
-          <div class="kv-l">Common Vehicles</div><div class="kv-v">75</div>
-          <div class="kv-l">Last Evaluation</div><div class="kv-v">—</div>
-          <div class="kv-l">Fleet Metrics</div><div class="kv-v"><div class="mets"><div class="met m2"><span class="met-l">Discount</span><span class="met-v">18%</span></div><div class="met m2"><span class="met-l">SLR</span><span class="met-v">91%</span></div><div class="met m2"><span class="met-l">OD LC Final</span><span class="met-v">&#8377;19,33,000</span></div></div></div>
-          <div class="kv-l">Vehicle Data Files</div>
-          <div class="kv-v"><div class="fchips">
-            <div class="fchip"><div class="fic"><span class="ms">description</span></div><div><div class="fn">VAHAN Data.XLS</div><div class="fs">15/04/2026</div></div><span class="ms" style="color:var(--t2);font-size:16px;">download</span></div>
-            <div class="fchip"><div class="fic"><span class="ms">description</span></div><div><div class="fn">IIB Data.XLS</div><div class="fs">15/04/2026</div></div><span class="ms" style="color:var(--t2);font-size:16px;">download</span></div>
-          </div></div>
+        <div class="qsum uw-sum">
+          <div class="qf"><div class="k">Business Name</div><div class="v">ABC Transport Solutions</div></div>
+          <div class="qf"><div class="k">Owner Name(s)</div><div class="v">Kumar Varun, Mr. Tejpratap Singh, Mr. Ravikant Tiwari</div></div>
+          <div class="qf"><div class="k">Channel Partner</div><div class="v">Mr. Tejpratap Singh</div></div>
+          <div class="qf"><div class="k">Date of Submission</div><div class="v">15 April 2026</div></div>
+          <div class="qf"><div class="k">Sales SPOC</div><div class="v">Mr. Ramesh Powar</div></div>
+          <div class="qf"><div class="k">Vehicles (CP2)</div><div class="v">150</div></div>
+          <div class="qf"><div class="k">Common Vehicles</div><div class="v">75</div></div>
+          <div class="qf"><div class="k">Last Evaluation</div><div class="v">—</div></div>
+          <div class="qf"><div class="k">Discount</div><div class="v uw-disc">18%</div></div>
+          <div class="qf"><div class="k">SLR</div><div class="v">91%</div></div>
+          <div class="qf"><div class="k">OD LC Final</div><div class="v">&#8377;19,33,000</div></div>
         </div>
       </div>
       <div class="cpv" id="ins-c">
@@ -3771,12 +3917,12 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
             <tr><td class="fl cc-seg">Channel Partner</td><td class="c1 diff-cell cc-cp2">Mr. Tejpratap Singh</td><td class="c2 cc-cp1">Mr. Gurpreet Randhwa</td></tr>
             <tr><td class="fl cc-seg">Date of Submission</td><td class="c1 diff-cell cc-cp2">15 April 2026</td><td class="c2 cc-cp1">20 May 2025</td></tr>
             <tr><td class="fl cc-seg">Sales SPOC</td><td class="c1 diff-cell cc-cp2">Mr. Ramesh Powar</td><td class="c2 cc-cp1">Ms. Divya Menon</td></tr>
-            <tr><td class="fl cc-seg">Vehicles</td><td class="c1 cc-cp2"><strong style="color:var(--cp2);">150</strong></td><td class="c2 cc-cp1"><strong style="color:var(--cp1);">100</strong></td></tr>
-            <tr><td class="fl cc-seg">Common Vehicles</td><td colspan="2" class="cc-cp2" style="font-weight:600;text-align:center;color:var(--cp2);">75</td></tr>
+            <tr><td class="fl cc-seg">Vehicles</td><td class="c1 cc-cp2"><strong>150</strong></td><td class="c2 cc-cp1"><strong>100</strong></td></tr>
+            <tr><td class="fl cc-seg">Common Vehicles</td><td colspan="2" class="cc-cp2" style="font-weight:600;text-align:center;">75</td></tr>
             <tr><td class="fl cc-seg">Unique Vehicles</td><td class="c1 cc-cp2">75</td><td class="c2 cc-cp1">25</td></tr>
             <tr><td class="fl cc-seg">Last Evaluation</td><td class="c1 cc-cp2">—</td><td class="c2 cc-cp1">90 of 100 approved</td></tr>
-            <tr><td class="fl cc-seg">Discount</td><td class="c1 diff-cell cc-cp2"><strong style="color:var(--cp2);">18%</strong></td><td class="c2 cc-cp1"><strong style="color:var(--cp1);">20%</strong></td></tr>
-            <tr><td class="fl cc-seg">SLR</td><td class="c1 diff-cell cc-cp2"><strong style="color:var(--cp2);">91%</strong></td><td class="c2 cc-cp1"><strong style="color:var(--cp1);">86%</strong></td></tr>
+            <tr><td class="fl cc-seg">Discount</td><td class="c1 diff-cell cc-cp2"><strong>18%</strong></td><td class="c2 cc-cp1"><strong>20%</strong></td></tr>
+            <tr><td class="fl cc-seg">SLR</td><td class="c1 diff-cell cc-cp2"><strong>91%</strong></td><td class="c2 cc-cp1"><strong>86%</strong></td></tr>
             <tr><td class="fl cc-seg">OD LC Final</td><td class="c1 diff-cell cc-cp2">&#8377;19,33,000</td><td class="c2 cc-cp1">&#8377;10,92,000</td></tr>
           </tbody>
         </table>
@@ -3965,7 +4111,7 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
             <div class="ao-panel">
               <!-- ZD panel -->
               <div id="ao1-panel-zd">
-                <div class="ao-panel-title">Declare Zero Depreciation Cover <span class="ms" style="font-size:16px;color:var(--t3);">info</span></div>
+                <div class="ao-panel-title">Declare Zero Depreciation Cover</div>
                 <div class="ao-panel-sub">Declare the percentage of ZD-eligible vehicles on which you will opt for ZD cover at policy booking.</div>
                 <div class="ao-slider-box">
                   <div class="ao-slider-lbl">ZD Declaration (%)</div>
@@ -3980,10 +4126,6 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
                     ZD Eligible: <b>90</b> <span class="stat-sep">·</span>
                     ZD Required: <span class="stat-val" id="ao1-zd-req">67</span>
                   </div>
-                </div>
-                <div class="ao-confirm-row">
-                  <input type="checkbox" id="ao1-zd-confirm">
-                  <label for="ao1-zd-confirm">I confirm that I will adhere to this ZD declaration at policy booking.</label>
                 </div>
               </div>
               <!-- EP panel -->
@@ -4028,7 +4170,7 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
             <div class="ao-divider"></div>
             <div class="ao-panel">
               <div id="ao2-panel-zd">
-                <div class="ao-panel-title">Declare Zero Depreciation Cover <span class="ms" style="font-size:16px;color:var(--t3);">info</span></div>
+                <div class="ao-panel-title">Declare Zero Depreciation Cover</div>
                 <div class="ao-panel-sub">Declare the percentage of ZD-eligible vehicles on which you will opt for ZD cover at policy booking.</div>
                 <div class="ao-slider-box">
                   <div class="ao-slider-lbl">ZD Declaration (%)</div>
@@ -4043,10 +4185,6 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
                     ZD Eligible: <b>120</b> <span class="stat-sep">·</span>
                     ZD Required: <span class="stat-val" id="ao2-zd-req">80</span>
                   </div>
-                </div>
-                <div class="ao-confirm-row">
-                  <input type="checkbox" id="ao2-zd-confirm">
-                  <label for="ao2-zd-confirm">I confirm that I will adhere to this ZD declaration at policy booking.</label>
                 </div>
               </div>
               <div id="ao2-panel-ep" class="hidden">
@@ -4250,7 +4388,7 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
               <label class="ro" onclick="uwdPick(1,'ho',this)"><input type="radio" name="d1">Put on Hold</label>
               <label class="ro" onclick="uwdPick(1,'re',this)"><input type="radio" name="d1">Reject Request</label>
             </div>
-            <div class="msgbox"><label>REMARK FOR CP1</label><textarea placeholder="Type your remark for CP1&hellip;"></textarea></div>
+            <div class="msgbox"><textarea aria-label="Remark" placeholder="Type your remark&hellip;"></textarea><p class="fn-note">Remarks will be communicated to respective Agents and Relationship Managers via email.</p></div>
           </div>
         </div>
       </div>
@@ -4265,7 +4403,7 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
               <label class="ro" onclick="uwdPick(2,'ho',this)"><input type="radio" name="d2">Put on Hold</label>
               <label class="ro" onclick="uwdPick(2,'re',this)"><input type="radio" name="d2">Reject Request</label>
             </div>
-            <div class="msgbox"><label>REMARK FOR CP2</label><textarea placeholder="Type your remark for CP2&hellip;"></textarea></div>
+            <div class="msgbox"><textarea aria-label="Remark" placeholder="Type your remark&hellip;"></textarea><p class="fn-note">Remarks will be communicated to respective Agents and Relationship Managers via email.</p></div>
           </div>
         </div>
       </div>
@@ -4285,7 +4423,6 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
         </table>
         <p style="font-size:12px;color:var(--t2);margin-top:14px;"><span class="ms" style="font-size:14px;vertical-align:-2px;">info</span> Switch to CP2 Fleet or CP1 Fleet tab to take action.</p>
       </div>
-      <p class="fn-note">Remarks will be communicated to respective Agents and Relationship Managers via email.</p>
     </div>
   </div>
 
@@ -4323,23 +4460,22 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
         <div class="rmd-back"><a onclick="go(rmBackTarget())"><span class="msym">chevron_left</span>Fleet details</a></div>
         <div id="rmdetail">
           <div class="rmcard"><div class="rmcard-hd"><div class="ch-l" style="display:flex;align-items:center;gap:14px"><span class="sec-ic"><span class="msym">badge</span></span><div class="ch-tx"><h2 style="margin:0;font-size:18px">Insured Details</h2></div></div><span class="opill orange" id="rm-status">Commission Awaited</span></div><div class="rmcard-bd">
-          <div class="rmkv">
-            <div class="l">Business Name</div><div class="v">ABC Insurance Pvt. Ltd</div>
-            <div class="l">Owner Names (4)</div><div class="v"><div class="rm-owners"><span>1. Mr Ravikant Tiwari</span><span>2. Mr. Guru Randhwa</span><span>3. Abhijeet Banerjee</span><span>4. Mr. Tejpratap Singh</span></div></div>
-            <div class="l">Evaluation ID</div><div class="v">FMS_1111</div>
-            <div class="l">Channel Partner Name</div><div class="v">Mr. Ravichandra Ashwin</div>
-            <div class="l">Date of Submission</div><div class="v">20th March, 2024</div>
-            <div class="l">Fleet Type</div><div class="v">Exclusive Fleet</div>
-            <div class="l">Evaluation Result</div><div class="v">-/200</div>
-            <div class="l">Total Fleet Size</div><div class="v">200</div>
-            <div class="l">Key Metrics</div><div class="v"><div class="rm-metric-row"><div class="rm-metric"><div class="ml">Discount</div><div class="mv">20%</div></div><div class="rm-metric"><div class="ml">SLR</div><div class="mv">80%</div></div></div></div>
-            <div class="l">Sales SPOC Name (for CP2)</div><div class="v">Mr. Guru Randhwa</div>
-            <div class="l">Status Remarks</div><div class="v" style="font-weight:400;color:#616161">Reason for Pending case here&hellip;</div>
-            <div class="l">Vehicle information</div><div class="v"><div class="rm-files">
-              <div class="rm-file"><div class="fmeta"><span class="fic"><span class="msym" style="font-size:18px">description</span></span><div><div class="fn">VAHAN Vehicle Data.XLS</div><div class="fd">12/12/2024</div></div></div><span class="dl"><span class="msym">download</span></span></div>
-              <div class="rm-file"><div class="fmeta"><span class="fic"><span class="msym" style="font-size:18px">description</span></span><div><div class="fn">IIB Data.XLS</div><div class="fd">12/12/2024</div></div></div><span class="dl"><span class="msym">download</span></span></div>
-            </div></div>
-          </div></div></div>
+          <!-- 6 Dec: same compact summary as the Underwriter Insured Details (label above value, 4 columns, tinted panel) -->
+          <div class="qsum uw-sum">
+            <div class="qf"><div class="k">Business Name</div><div class="v">ABC Insurance Pvt. Ltd</div></div>
+            <div class="qf"><div class="k">Owner Names (3)</div><div class="v">Mr Ravikant Tiwari, Mr. Guru Randhwa, Abhijeet Banerjee</div></div>
+            <div class="qf"><div class="k">Evaluation ID</div><div class="v">FMS_1111</div></div>
+            <div class="qf"><div class="k">Channel Partner Name</div><div class="v">Mr. Ravichandra Ashwin</div></div>
+            <div class="qf"><div class="k">Date of Submission</div><div class="v">20th March, 2024</div></div>
+            <div class="qf"><div class="k">Fleet Type</div><div class="v">Exclusive Fleet</div></div>
+            <div class="qf"><div class="k">Evaluation Result</div><div class="v">-/200</div></div>
+            <div class="qf"><div class="k">Total Fleet Size</div><div class="v">200</div></div>
+            <div class="qf"><div class="k">Discount</div><div class="v">20%</div></div>
+            <div class="qf"><div class="k">SLR</div><div class="v">80%</div></div>
+            <div class="qf"><div class="k">Sales SPOC</div><div class="v">Mr. Guru Randhwa</div></div>
+            <div class="qf"><div class="k">Status Remarks</div><div class="v">Reason for Pending case here&hellip;</div></div>
+          </div>
+          </div></div>
           <div class="rmcard coll open" id="rm-hist"><div class="rmcard-hd" onclick="this.parentNode.classList.toggle('open')"><div class="ch-l" style="display:flex;align-items:center;gap:14px"><span class="sec-ic"><span class="msym">history</span></span><div class="ch-tx"><h2 style="margin:0;font-size:18px">Evaluation History</h2><p style="margin:4px 0 0;font-size:12px;color:#616161">Track all past evaluations and changes made to the fleet.</p></div></div><span class="msym chev">expand_more</span></div><div class="rmcard-bd">
           <div class="rmhist">
             <div class="hline"><span class="msym" style="font-size:15px;vertical-align:-2px;color:#9E9E9E">history</span> 15 April 2025, IM1234 added <b>200 vehicles</b> to FMS_1111 expanding the fleet count to <b>200 vehicles</b></div>
@@ -4355,12 +4491,12 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
               <div><div class="l">Fleet Type</div><div class="v">Exclusive</div></div>
               <div><div class="l">Status</div><div class="v">Approved</div></div>
               <div><div class="l">Validity</div><div class="v">15 April 2026</div></div>
-              <div><div class="l">CP1</div><div class="v">IM-1434 (Booked 0/180)</div></div>
-              <div><div class="l">RM for CP1</div><div class="v">Mrityunjay Sarkar</div></div>
+              <div><div class="l">Master Policy</div><div class="v">IM-1434 (Booked 0/180)</div></div>
+              <div><div class="l">Relationship Manager</div><div class="v">Mrityunjay Sarkar</div></div>
             </div>
             <div class="hrem"><div class="l">Underwriter Name &amp; Remark</div>1. Mrs. Anjum Chopra : Fleet is approved</div>
           </div></div></div>
-          <div class="rmcard"><div class="rmcard-bd"><div class="rm-head" style="margin-bottom:4px"><div class="ch-l" style="display:flex;align-items:center;gap:14px"><span class="sec-ic"><span class="msym">payments</span></span><div class="ch-tx"><h2 style="margin:0;font-size:18px">Enter Commission Values for Vehicle Segments</h2><p style="margin:4px 0 0;font-size:12px;color:#616161">Please enter commission values for each vehicle segment, with pre-filled discounts already provided in the table.</p></div></div></div><div class="rm-err" id="rm-err" hidden><span><span class="msym" style="font-size:18px;vertical-align:-3px">warning</span> Discount exceeds limit. Reduce commission to proceed.</span><span class="x" onclick="document.getElementById('rm-err').hidden=true"><span class="msym">close</span></span></div><div class="et-wrap"><table class="et rmct"><colgroup><col style="width:6%"><col style="width:26%"><col style="width:12%"><col style="width:13%"><col style="width:11%"><col style="width:16%"><col style="width:16%"></colgroup><thead><tr><th>S.No.</th><th>Segment</th><th>Number of vehicle</th><th>Status</th><th>Discount (%)</th><th>Commission (%)</th><th>Commission (&#8377;)</th></tr></thead><tbody><tr><td>1</td><td>SCV&lt;=2.5T- private</td><td>50</td><td><span class="opill green">Approved</span></td><td>15</td><td><input class="rm-comm" type="number" data-disc="15" oninput="rmValidate()" placeholder="Enter Commission"></td><td class="rm-amt empty">&mdash;</td></tr><tr><td>2</td><td>GCV&gt;20&lt;=40T truck-Private</td><td>60</td><td><span class="opill green">Approved</span></td><td>15</td><td><input class="rm-comm" type="number" data-disc="15" oninput="rmValidate()" placeholder="Enter Commission"></td><td class="rm-amt empty">&mdash;</td></tr><tr><td>3</td><td>PCV CC&gt;18 &amp; &lt;36_School Bus- Private</td><td>40</td><td><span class="opill green">Approved</span></td><td>15</td><td><input class="rm-comm" type="number" data-disc="15" oninput="rmValidate()" placeholder="Enter Commission"></td><td class="rm-amt empty">&mdash;</td></tr><tr><td>4</td><td>SCV&lt;=2.5T- private</td><td>30</td><td><span class="opill green">Approved</span></td><td>15</td><td><input class="rm-comm" type="number" data-disc="15" oninput="rmValidate()" placeholder="Enter Commission"></td><td class="rm-amt empty">&mdash;</td></tr><tr><td>5</td><td>GCV&gt;20&lt;=40T truck-Private</td><td>20</td><td><span class="opill red">Rejected</span></td><td>15</td><td><input class="rm-comm" data-rej="1" disabled placeholder="Enter Commission"></td><td class="rm-amt empty">&mdash;</td></tr></tbody><tfoot id="rm-tfoot"><tr class="rm-tot"><td></td><td>Total <span class="mut">&middot; approved vehicles</span></td><td id="rm-t-veh">0</td><td></td><td class="mut" id="rm-t-disc">avg. 0%</td><td class="live empty" id="rm-t-pct">&mdash;</td><td class="live empty" id="rm-t-amt">&mdash;</td></tr></tfoot></table></div></div></div>
+          <div class="rmcard"><div class="rmcard-bd"><div class="rm-head" style="margin-bottom:4px"><div class="ch-l" style="display:flex;align-items:center;gap:14px"><span class="sec-ic"><span class="msym">payments</span></span><div class="ch-tx"><h2 id="rm-comm-h" style="margin:0;font-size:18px">Enter Commission Values for Vehicle Segments</h2><p id="rm-comm-p" style="margin:4px 0 0;font-size:12px;color:#616161">Please enter commission values for each vehicle segment, with pre-filled discounts already provided in the table.</p></div></div></div><div class="rm-err" id="rm-err" hidden><span><span class="msym" style="font-size:18px;vertical-align:-3px">warning</span> Discount exceeds limit. Reduce commission to proceed.</span><span class="x" onclick="document.getElementById('rm-err').hidden=true"><span class="msym">close</span></span></div><div class="et-wrap"><table class="et rmct"><colgroup><col style="width:6%"><col style="width:26%"><col style="width:12%"><col style="width:13%"><col style="width:11%"><col style="width:16%"><col style="width:16%"></colgroup><thead><tr><th>S.No.</th><th>Segment</th><th>Number of vehicle</th><th>Status</th><th>Discount (%)</th><th>Commission (%)</th><th>Commission (&#8377;)</th></tr></thead><tbody><tr><td>1</td><td>SCV&lt;=2.5T- private</td><td>50</td><td><span class="opill green">Approved</span></td><td>15</td><td><input class="rm-comm" type="number" data-disc="15" oninput="rmValidate()" placeholder="Enter %" aria-label="Commission (%)"></td><td class="rm-amt empty">&mdash;</td></tr><tr><td>2</td><td>GCV&gt;20&lt;=40T truck-Private</td><td>60</td><td><span class="opill green">Approved</span></td><td>15</td><td><input class="rm-comm" type="number" data-disc="15" oninput="rmValidate()" placeholder="Enter %" aria-label="Commission (%)"></td><td class="rm-amt empty">&mdash;</td></tr><tr><td>3</td><td>PCV CC&gt;18 &amp; &lt;36_School Bus- Private</td><td>40</td><td><span class="opill green">Approved</span></td><td>15</td><td><input class="rm-comm" type="number" data-disc="15" oninput="rmValidate()" placeholder="Enter %" aria-label="Commission (%)"></td><td class="rm-amt empty">&mdash;</td></tr><tr><td>4</td><td>SCV&lt;=2.5T- private</td><td>30</td><td><span class="opill green">Approved</span></td><td>15</td><td><input class="rm-comm" type="number" data-disc="15" oninput="rmValidate()" placeholder="Enter %" aria-label="Commission (%)"></td><td class="rm-amt empty">&mdash;</td></tr><tr><td>5</td><td>GCV&gt;20&lt;=40T truck-Private</td><td>20</td><td><span class="opill red">Rejected</span></td><td>15</td><td><input class="rm-comm" data-rej="1" disabled placeholder="&mdash;" aria-label="Commission not applicable (rejected segment)"></td><td class="rm-amt empty">&mdash;</td></tr></tbody><tfoot id="rm-tfoot"><tr class="rm-tot"><td></td><td>Total <span class="mut">&middot; approved vehicles</span></td><td id="rm-t-veh">0</td><td></td><td class="mut" id="rm-t-disc">avg. 0%</td><td class="live empty" id="rm-t-pct">&mdash;</td><td class="live empty" id="rm-t-amt">&mdash;</td></tr></tfoot></table></div></div></div>
         </div>
         <div class="rmfoot"><div class="stats"><div class="stat"><div class="k">Final Annual Premium<span class="info-tip"><button type="button" class="info-tip-btn" aria-label="How this is calculated" aria-expanded="false" aria-describedby="tip-rm-prem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button><span class="info-tip-bubble" role="tooltip" id="tip-rm-prem">Premium for the approved vehicles after the fleet discount. Rejected segments are not included.</span></span></div><div class="v pricev"><span class="mono" id="rm-prem">&#8377;0</span><s class="was mono" id="rm-gross" title="Premium before discount">&#8377;0</s><span class="save-chip" id="rm-save-chip"><span class="msym">sell</span>Saved <span class="mono" id="rm-sav">&#8377;0</span></span></div></div></div><div class="rm-btns"><button class="rm-close" onclick="go(rmBackTarget())">Close</button><button class="rm-submit" id="rm-foot-submit" disabled onclick="rmSubmit()">Submit</button></div></div>
       </section>
@@ -4501,7 +4637,7 @@ const LVLS=[['Low','#01A252'],['Moderate','#E49F04'],['Moderate','#E49F04'],['Hi
 const ARR={Low:'\u2193',Moderate:'\u2193',High:'\u2191'};
 const segs=[['Trucks',30,100],['Fire Truck',20,20],['Tow Truck',20,15],['Tractor',30,30]];
 document.getElementById('segments').innerHTML=segs.map((s,i)=>`<div class="scard">
-  <div class="hd"><span class="sic">${SEGICON[i]}</span><div class="info"><div class="snm">${s[0]}</div><div class="ssub">${s[1]} vehicles</div></div><div class="ni"><span id="pct${i}">${s[2]}</span><span>%</span></div></div>
+  <div class="hd"><div class="info"><div class="snm">${s[0]}</div><div class="ssub">${s[1]} vehicles</div></div><div class="ni"><span id="pct${i}">${s[2]}</span><span>%</span></div></div>
   <input type="range" class="sl" min="0" max="100" value="${s[2]}" style="--p:${s[2]}%" oninput="disc(${i},this.value)">
 </div>`).join('');   /* v35: SLR impact (Low / Moderate / High) removed from the discount cards */
 
@@ -4574,7 +4710,7 @@ function polPrice(){
   var rate=f.gross?f.sav/f.gross:0,gross=rate>0?Math.round(POL_NET/(1-rate)):POL_NET;
   priceWrite('pol',{net:POL_NET,gross:gross,sav:gross-POL_NET});
 }
-function go(id){if(window.ctHide)ctHide();if(id==='policy')polPrice();document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));const map={dashboard:'dashboard',upload:'upload',details:'upload',plan:'upload',quote:'evaluated',policy:'upload',recommend:'upload','fleet-success':'upload',evaluated:'evaluated','upload-docs':'evaluated',calendar:'calendar','uw-pending':'uw-pending','uw-approved':'uw-approved','uw-rejected':'uw-rejected','uw-detail':'uw-pending','rm-pending':'rm-pending','rm-approved':'rm-approved','rm-rejected':'rm-rejected','rm-detail':'rm-pending'};document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===map[id]));if(id==='uw-detail'){setTimeout(function(){try{syncH();}catch(e){}},40);}if(id==='rm-detail'){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===rmFrom));}window.scrollTo({top:0,behavior:'smooth'});}
+function go(id){if(window.ctHide)ctHide();if(id==='policy')polPrice();document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));const map={dashboard:'dashboard',upload:'upload',details:'upload',plan:'upload',quote:'evaluated',policy:'upload',recommend:'upload','fleet-success':'upload',evaluated:'evaluated','upload-docs':'evaluated',calendar:'calendar','uw-pending':'uw-pending','uw-approved':'uw-approved','uw-rejected':'uw-rejected','uw-detail':'uw-pending','rm-pending':'rm-pending','rm-approved':'rm-approved','rm-rejected':'rm-rejected','rm-detail':'rm-pending'};document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===map[id]));if(id==='uw-detail'){var uf=(typeof uwFrom!=='undefined'&&uwFrom)||'uw-pending';document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===uf));setTimeout(function(){try{syncH();}catch(e){}},40);}if(id==='rm-detail'){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===rmFrom));}window.scrollTo({top:0,behavior:'smooth'});}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){go(t.dataset.go);}});
 function pick(el){el.parentNode.querySelectorAll('.choice').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
 function pick2(el){el.parentNode.querySelectorAll('.evalbtn').forEach(c=>c.classList.remove('on'));el.classList.add('on');nqGate();}
@@ -4764,7 +4900,7 @@ function fmRender(){
   var all=c.options.length&&c.options.every(function(o){return sel.indexOf(o[0])>-1;}),some=sel.length>0&&!all;
   var html='<label class="flt-opt'+(all?' on':'')+'"><input type="checkbox" id="flt-all" '+(all?'checked':'')+' onchange="fmAll()"><span class="t">All</span></label>';
   html+=opts.map(function(o){var on=sel.indexOf(o[0])>-1;
-    return '<label class="flt-opt'+(on?' on':'')+'"><input type="checkbox" '+(on?'checked':'')+' data-v="'+fmEsc(o[0])+'" onchange="fmToggle(this)"><span class="t">'+fmEsc(o[0])+'</span>'+(o[1]!=null?'<span class="c">('+o[1]+')</span>':'')+'</label>';}).join('');
+    return '<label class="flt-opt'+(on?' on':'')+'"><input type="checkbox" '+(on?'checked':'')+' data-v="'+fmEsc(o[0])+'" onchange="fmToggle(this)"><span class="t">'+fmEsc(o[0])+'</span></label>';}).join('');
   var box=document.getElementById('flt-opts');box.innerHTML=html;box.setAttribute('aria-label',c.label+' options');
   var a=document.getElementById('flt-all');if(a)a.indeterminate=some;
 }
@@ -5323,21 +5459,65 @@ const UWB='ABC Insurance Pvt. Ltd', UWD='12/04/2024', UWLOC='Bhuj, Gujrat';
 const UWP=[[1111,'001','Evaluation Pending',0,'Arvind Taneja','Ravi Reddy',1],[1112,'001','System Rejected',2,'Priya Menon','Amarjeet Kapoor',1],[1113,'001','OR Limit exceeded',2,'Rahul Nair','Bhashkar Shetty',1],[1114,'001','Evaluation Pending',0,'Sunita Rao','Neha Gupta',0],[1115,'001','Evaluation Pending',4,'Vikram Singh','Ravi Reddy',0],[1116,'001','Evaluation Pending',0,'Kavya Iyer','Sanjay Verma',0],[1117,'001','Evaluation Pending',0,'Rohit Sharma','Amarjeet Kapoor',0],[1118,'001','Evaluation Pending',0,'Deepak Joshi','Pooja Desai',0],[1119,'001','Evaluation Pending',0,'Meera Pillai','Bhashkar Shetty',0],[1120,'001','Evaluation Pending',0,'Anil Kumar','Ravi Reddy',0]];
 const UWA=[[1111,'002','Commission Awaited','orange','Arvind Taneja','Ravi Reddy',1],[1112,'001','Commission Awaited','orange','Priya Menon','Amarjeet Kapoor',1],[1113,'002','Approved by UW','green','Rahul Nair','Bhashkar Shetty',1],[1114,'001','Approved by System','green','Sunita Rao','Neha Gupta',0],[1115,'001','Approved by UW','green','Vikram Singh','Ravi Reddy',0],[1116,'001','Approved by UW','green','Kavya Iyer','Sanjay Verma',0],[1117,'001','Approved by UW','green','Rohit Sharma','Amarjeet Kapoor',0],[1118,'001','Approved by System','green','Deepak Joshi','Pooja Desai',0],[1119,'001','Approved by System','green','Meera Pillai','Sneha Reddy',0],[1120,'001','Approved by System','green','Anil Kumar','Bhashkar Shetty',0]];
 const UWR=[[1111,'002','Arvind Taneja','Ravi Reddy',1],[1112,'001','Priya Menon','Amarjeet Kapoor',1],[1113,'002','Rahul Nair','Bhashkar Shetty',1],[1114,'001','Sunita Rao','Neha Gupta',0],[1115,'001','Vikram Singh','Ravi Reddy',0],[1116,'001','Kavya Iyer','Sanjay Verma',0],[1117,'001','Rohit Sharma','Amarjeet Kapoor',0],[1118,'001','Deepak Joshi','Pooja Desai',0],[1119,'001','Meera Pillai','Sneha Reddy',0],[1120,'001','Anil Kumar','Bhashkar Shetty',0]];
-const UWSHARED={1111:1,1113:1,1116:1,1119:1};
+/* 6 Dec: Underwriter journey is exclusive fleets only (one Channel Partner) — no shared / multi-CP cases */
+const UWSHARED={};
 function uwFleetTag(id){return UWSHARED[id]?'<span class="spool">Shared Fleet</span>':'';}
 
-var uwMode='shared';
+var uwMode='basic';
 function setUWMode(m){uwMode=m;var d=document.getElementById('uwdetail');if(!d)return;d.classList.toggle('basic',m==='basic');
   var sub=d.querySelector('.fleet-sub');if(sub)sub.innerHTML='Fleet ID: FMS_1111';
   var bdg=d.querySelector('#fh-shared');if(bdg)bdg.style.display=(m==='basic')?'none':'';
   var l2=d.querySelector('.fh-stats .fhs:nth-child(2) .fhs-l');if(l2)l2.textContent=(m==='basic')?'Fleet Vehicles':'CP1 Vehicles';
-  var dp=d.querySelector('.ch-l p');if(dp)dp.textContent=(m==='basic')?'Take the underwriting decision for this fleet.':'Take an independent decision for each fleet. Both decisions required before submitting.';
+  /* 6 Dec: was d.querySelector('.ch-l p'), which wrote the decision text into the Insured Details card */
+  var dp=d.querySelector('#card-disc .ch-l p');if(dp)dp.textContent=(m==='basic')?'Take the underwriting decision for this fleet.':'Take an independent decision for each fleet. Both decisions required before submitting.';
+  var ip=d.querySelector('#card-ins .ch-l p');if(ip)ip.textContent=(m==='basic')?'Submission details for this fleet':'CP-specific submission info alongside shared fleet attributes';
   var hint=document.getElementById('sfhint');if(hint)hint.innerHTML='<span class="ms">info</span>'+(m==='basic'?'Decision pending for this fleet':'Decision pending for CP1 and CP2');
-  if(m==='basic'){try{dec[2]=null;}catch(e){} try{switchCP(1);}catch(e){}}
+  if(m==='basic'){try{dec[2]=null;}catch(e){} try{switchCP(1);}catch(e){}
+    /* single Channel Partner: no CP numbering in the section sub-titles */
+    var t=function(id,s){var e=document.getElementById(id);if(e)e.textContent=s;};
+    t('seg-sub','100 vehicles — verify discount values, select segments to approve');
+    t('ao-sub','Review the add-on cover declared for this fleet');
+    t('docs-sub','Flagged items for manual review');
+    var dl=d.querySelector('#ds1 + span');if(dl)dl.textContent='Decision';}
   else{try{switchCP(2);}catch(e){}}
   try{updateDec();}catch(e){}
 }
-function openUWCase(id){setUWMode(UWSHARED[id]?'shared':'basic');go('uw-detail');}
+function openUWCase(id,from){setUWMode(UWSHARED[id]?'shared':'basic');uwSetView(id,from||'uw-pending');go('uw-detail');}
+/* ===== UNDERWRITER CASE · VIEW-ONLY FOR APPROVED / REJECTED (6 Dec) =====
+   Approved and Rejected cases open the same Fleet Details page as Pending, read-only: no Edit, no Submit, segment and
+   add-on selections locked, flagging off, and the decision already taken shown (Approve / Reject) with the remark box locked.
+   Breadcrumb, back arrow and Close return to the list the case was opened from. */
+var uwView=false, uwFrom='uw-pending';
+function uwSetView(id,from){
+  var d=document.getElementById('uwdetail'); if(!d) return;
+  uwFrom=from; uwView=(from==='uw-approved'||from==='uw-rejected');
+  d.classList.toggle('uw-view',uwView);
+  var names={'uw-pending':'Pending Cases','uw-approved':'Approved Cases','uw-rejected':'Rejected Cases'};
+  var sub=d.querySelector('.uwd-sub');
+  if(sub){
+    var lk=sub.querySelector('.bc-lk'); if(lk){lk.textContent=names[from]; lk.setAttribute('onclick',"go('"+from+"')");}
+    var bk=sub.querySelector('.back'); if(bk) bk.setAttribute('onclick',"go('"+from+"')");
+    var cur=sub.querySelector('.cur'); if(cur) cur.textContent='FMS_'+id+' – Fleet Details';
+  }
+  var cl=d.querySelector('.sfoot .btn-close'); if(cl) cl.setAttribute('onclick',"go('"+from+"')");
+  var dp=d.querySelector('#card-disc .ch-l p');
+  if(dp && uwView) dp.textContent=(from==='uw-approved')?'This fleet was approved. View only.':'This fleet was rejected. View only.';
+  /* decision block: reset, then show the decision already taken on approved / rejected cases */
+  var rg=document.getElementById('rg1');
+  if(rg){
+    rg.querySelectorAll('.ro').forEach(function(l){l.classList.remove('sel-ap','sel-ho','sel-re');var i=l.querySelector('input');if(i){i.checked=false;i.disabled=uwView;}});
+    try{dec[1]=null;}catch(e){}
+    if(uwView){
+      var lab=rg.querySelectorAll('.ro')[from==='uw-approved'?0:2];
+      if(lab){var act=(from==='uw-approved')?'ap':'re';var inp=lab.querySelector('input');if(inp)inp.checked=true;lab.classList.add('sel-'+act);try{dec[1]=act;}catch(e){}}
+    }
+  }
+  var ta=d.querySelector('#disc-1 .msgbox textarea');
+  if(ta){ta.readOnly=uwView;if(uwView){ta.value='';ta.setAttribute('placeholder','No remark added');}else{ta.setAttribute('placeholder','Type your remark…');}}
+  try{updateDec();}catch(e){}
+}
+/* single-CP view from the first paint, whichever way the case page is reached */
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setUWMode('basic');}); else setUWMode('basic');
 
 /* ===== List search (Agent Evaluated Cases / Underwriter / RM / Calendar) =====
    One search per list. Matches the Evaluation ID, Fleet Version and Business Name (Reg No. + Business Name on the Calendar),
@@ -5380,12 +5560,13 @@ const LOCS=['Bhuj, Gujarat','Mumbai, Maharashtra','Pune, Maharashtra','Bhuj, Guj
 var LF={};
 const RMROWS=[1111,1112,1113,1114,1115,1116,1117,1118,1119,1120].map(function(id){return [id];});
 const LF_CFG={
-  'uw-pending':{src:function(){return UWP;},cats:[['reason','Reason'],['loc','Location'],['type','Fleet Type'],['agent','Agent Name'],['uw','U/W Assigned']]},
-  'uw-approved':{src:function(){return UWA;},cats:[['status','Status'],['loc','Location'],['type','Fleet Type'],['agent','Agent Name'],['uw','U/W Assigned']]},
-  'uw-rejected':{src:function(){return UWR;},cats:[['loc','Location'],['type','Fleet Type'],['agent','Agent Name'],['uw','U/W Assigned']]},
-  'rm-pending':{src:function(){return RMROWS;},cats:[['loc','Location'],['type','Fleet Type'],['agent','Agent Name'],['uw','U/W Assigned']]},
-  'rm-approved':{src:function(){return RMROWS;},cats:[['loc','Location'],['type','Fleet Type'],['agent','Agent Name'],['uw','U/W Assigned']]},
-  'rm-rejected':{src:function(){return RMROWS;},cats:[['loc','Location'],['type','Fleet Type'],['agent','Agent Name'],['uw','U/W Assigned']]},
+  /* 6 Dec: Underwriter + RM handle exclusive fleets only (one Channel Partner), so the Fleet Type filter is gone */
+  'uw-pending':{src:function(){return UWP;},cats:[['reason','Reason'],['loc','Location'],['agent','Agent Name'],['uw','U/W Assigned']]},
+  'uw-approved':{src:function(){return UWA;},cats:[['status','Status'],['loc','Location'],['agent','Agent Name'],['uw','U/W Assigned']]},
+  'uw-rejected':{src:function(){return UWR;},cats:[['loc','Location'],['agent','Agent Name'],['uw','U/W Assigned']]},
+  'rm-pending':{src:function(){return RMROWS;},cats:[['loc','Location'],['agent','Agent Name'],['uw','U/W Assigned']]},
+  'rm-approved':{src:function(){return RMROWS;},cats:[['loc','Location'],['agent','Agent Name'],['uw','U/W Assigned']]},
+  'rm-rejected':{src:function(){return RMROWS;},cats:[['loc','Location'],['agent','Agent Name'],['uw','U/W Assigned']]},
   'calendar':{src:function(){return calRows;},cats:[['status','Policy Status'],['biz','Business Name']]}
 };
 function lfVal(key,r,i,c){
@@ -5418,9 +5599,9 @@ function renderUW(){
   var p=document.getElementById('uwp-rows');
   if(p){var q=lfRows('uw-pending');p.innerHTML=q.length?q.map(([r,i])=>`<tr><td><span class="evid" style="cursor:pointer" onclick="openUWCase(${r[0]})">FMS_${r[0]}</span>${uwFleetTag(r[0])}</td><td>FMS_${r[0]}_${r[1]}</td><td>${UWB}</td><td>${dsFmt('uw-pending',i)}</td><td>85</td><td>${opill(r[2],'orange',r[3])}</td><td>${r[4]}</td><td>${LOCS[i]}</td><td>${uwCell(r[5],r[6])}</td></tr>`).join(''):lfEmpty(9,'uw-pending');}
   var a=document.getElementById('uwa-rows');
-  if(a){var q2=lfRows('uw-approved');a.innerHTML=q2.length?q2.map(([r,i])=>`<tr><td><span class="evid">FMS_${r[0]}</span>${uwFleetTag(r[0])}</td><td>FMS_${r[0]}_${r[1]}</td><td>${UWB}</td><td>${dsFmt('uw-approved',i)}</td><td>85</td><td>${opill(r[2],r[3])}</td><td>${r[4]}</td><td>${LOCS[i]}</td><td>${uwCell(r[5],r[6])}</td></tr>`).join(''):lfEmpty(9,'uw-approved');}
+  if(a){var q2=lfRows('uw-approved');a.innerHTML=q2.length?q2.map(([r,i])=>`<tr><td><span class="evid" style="cursor:pointer" onclick="openUWCase(${r[0]},'uw-approved')">FMS_${r[0]}</span>${uwFleetTag(r[0])}</td><td>FMS_${r[0]}_${r[1]}</td><td>${UWB}</td><td>${dsFmt('uw-approved',i)}</td><td>85</td><td>${opill(r[2],r[3])}</td><td>${r[4]}</td><td>${LOCS[i]}</td><td>${uwCell(r[5],r[6])}</td></tr>`).join(''):lfEmpty(9,'uw-approved');}
   var j=document.getElementById('uwr-rows');
-  if(j){var q3=lfRows('uw-rejected');j.innerHTML=q3.length?q3.map(([r,i])=>`<tr><td><span class="evid">FMS_${r[0]}</span>${uwFleetTag(r[0])}</td><td>FMS_${r[0]}_${r[1]}</td><td>${UWB}</td><td>${dsFmt('uw-rejected',i)}</td><td>85</td><td>${r[2]}</td><td>${LOCS[i]}</td><td>${uwCell(r[3],r[4])}</td></tr>`).join(''):lfEmpty(8,'uw-rejected');}
+  if(j){var q3=lfRows('uw-rejected');j.innerHTML=q3.length?q3.map(([r,i])=>`<tr><td><span class="evid" style="cursor:pointer" onclick="openUWCase(${r[0]},'uw-rejected')">FMS_${r[0]}</span>${uwFleetTag(r[0])}</td><td>FMS_${r[0]}_${r[1]}</td><td>${UWB}</td><td>${dsFmt('uw-rejected',i)}</td><td>85</td><td>${r[2]}</td><td>${LOCS[i]}</td><td>${uwCell(r[3],r[4])}</td></tr>`).join(''):lfEmpty(8,'uw-rejected');}
   lfBadges(['uw-pending','uw-approved','uw-rejected']);dsSync(['uw-pending','uw-approved','uw-rejected']);
 }
 
@@ -5572,10 +5753,10 @@ function cascadeMetrics(){
   var disc2 = Math.round(segs2.reduce(function(a,s){return a+(s.odDisc*s.gwp);},0)/gwp2);
 
   // Update metric boxes in Insured Details CP1 / CP2 views
-  var m1disc = document.querySelector('#ins-1 .met.m1 .met-v');
-  if(m1disc){ m1disc.textContent = disc1+'%'; m1disc.closest('.met').classList.add('metric-updated'); }
-  var m2disc = document.querySelector('#ins-2 .met.m2 .met-v');
-  if(m2disc){ m2disc.textContent = disc2+'%'; m2disc.closest('.met').classList.add('metric-updated'); }
+  var m1disc = document.querySelector('#ins-1 .uw-disc');
+  if(m1disc){ m1disc.textContent = disc1+'%'; m1disc.closest('.qf').classList.add('metric-updated'); }
+  var m2disc = document.querySelector('#ins-2 .uw-disc');
+  if(m2disc){ m2disc.textContent = disc2+'%'; m2disc.closest('.qf').classList.add('metric-updated'); }
 
   // Update compare table discount row
   var cmpRows = document.querySelectorAll('#ins-c .ctbl tbody tr');
@@ -5583,8 +5764,9 @@ function cascadeMetrics(){
     var fl = row.querySelector('.fl');
     if(fl && fl.textContent.trim() === 'Discount'){
       var cells = row.querySelectorAll('td');
-      if(cells[1]) cells[1].innerHTML = '<strong style="color:var(--cp1);">'+disc1+'%</strong>';
-      if(cells[2]) cells[2].innerHTML = '<strong style="color:var(--cp2);">'+disc2+'%</strong>';
+      /* column order is CP2, then CP1 */
+      if(cells[1]) cells[1].innerHTML = '<strong>'+disc2+'%</strong>';
+      if(cells[2]) cells[2].innerHTML = '<strong>'+disc1+'%</strong>';
     }
   });
 
@@ -5760,7 +5942,8 @@ function aoSetEnabled(on){
 }
 function aoEnterEdit(){
   aoEditMode = true;
-  /* snapshot current state for cancel */
+  /* snapshot current state for cancel (live checkbox / field state written to attributes first, so the snapshot is what is on screen) */
+  if(typeof uwAoMirror==='function') uwAoMirror();
   [1,2].forEach(function(n){
     var wrap = document.getElementById('ao-wrap-'+n);
     if(wrap) aoSavedState[n] = wrap.innerHTML;
@@ -5781,6 +5964,7 @@ function aoCancel(){
     var wrap = document.getElementById('ao-wrap-'+n);
     if(wrap && aoSavedState[n]) wrap.innerHTML = aoSavedState[n];
   });
+  if(typeof uwAoSyncAll==='function') uwAoSyncAll(); /* restore partial (dash) states, Applied counts and rail figures */
   aoExitEdit();
 }
 
@@ -6055,7 +6239,8 @@ document.addEventListener('webkitfullscreenchange',_fsIcon);
 /* ===== Relationship Manager ===== */
 var rmMode='edit', rmFrom='rm-pending';
 const RMB='ABC Insurance Pvt. Ltd', RMD='12/04/2024', RMLOC='Bhuj, Gujrat';
-const RMSHARED={1111:1,1113:1,1116:1,1119:1};
+/* 6 Dec: RM journey is exclusive fleets only (one Channel Partner) — no Shared Pool cases */
+const RMSHARED={};
 function rmTag(id){return RMSHARED[id]?'<span class="spool">Shared Pool</span>':'';}
 const RMAG=['Arvind Taneja','Priya Menon','Rahul Nair','Sunita Rao','Vikram Singh','Kavya Iyer','Rohit Sharma','Deepak Joshi','Meera Pillai','Anil Kumar'];
 const RMUW=[['Ravi Reddy',1],['Amarjeet Kapoor',1],['Bhashkar Shetty',1],['Neha Gupta',0],['Ravi Reddy',0],['Sanjay Verma',0],['Amarjeet Kapoor',0],['Pooja Desai',0],['Sneha Reddy',0],['Bhashkar Shetty',0]];
@@ -6075,7 +6260,14 @@ function setRMMode(mode){
   var view=(mode==='view');
   var st=document.getElementById('rm-status');
   if(st){ if(rmFrom==='rm-approved'){st.className='opill green';st.textContent='Approved';} else if(rmFrom==='rm-rejected'){st.className='opill red';st.textContent='Rejected';} else {st.className='opill orange';st.textContent='Commission Awaited';} }
-  document.querySelectorAll('#rmdetail .rm-comm').forEach(function(i){ if(!i.dataset.rej) i.disabled=view; if(view) i.value=''; });
+  /* 6 Dec: Approved cases show the commission the RM already gave (read-only), with the rupee amounts and totals;
+     Rejected cases stay empty. Pending cases are editable as before. */
+  var past=(view&&rmFrom==='rm-approved');
+  document.querySelectorAll('#rmdetail .rm-comm').forEach(function(i,ix){ if(!i.dataset.rej) i.disabled=view; if(view) i.value=(past&&!i.dataset.rej&&RM_PAST[ix]!=null)?String(RM_PAST[ix]):''; });
+  var rd=document.getElementById('rmdetail'); if(rd) rd.classList.toggle('rm-past',past);
+  var ch=document.getElementById('rm-comm-h'), cp=document.getElementById('rm-comm-p');
+  if(ch) ch.textContent=past?'Commission Given for Vehicle Segments':'Enter Commission Values for Vehicle Segments';
+  if(cp) cp.textContent=past?'Commission approved for each vehicle segment of this fleet. View only.':'Please enter commission values for each vehicle segment, with pre-filled discounts already provided in the table.';
   document.getElementById('rm-foot-submit').style.display=view?'none':'';
   document.getElementById('rm-err').hidden=true;
   document.querySelectorAll('#rmdetail .rm-comm').forEach(function(i){i.classList.remove('err');});
@@ -6089,6 +6281,8 @@ function setRMMode(mode){
    premium = gross - saving; commission = premium x the commission % typed for that segment.
    Rejected segments are left out. Premium and saving are rounded to the nearest Rs 25, as on the Plan page. */
 var RM_SEG={scv:{od:12000,tp:4500},gcv:{od:24000,tp:8000},pcv:{od:28000,tp:9000}};
+/* commission % already given on Approved cases, per table row (rejected rows have none; each value ≤ its discount) */
+var RM_PAST=[10,12,8,10,null];
 function rmFigures(){
   var gross=0,sav=0,comm=0,veh=0,wv=0,wd=0,typed=0,rows=[];
   [].forEach.call(document.querySelectorAll('#rmdetail tbody tr'),function(tr){
@@ -6117,13 +6311,13 @@ function rmCalc(){
   var any=f.typed>0;
   set('rm-t-veh',f.veh);set('rm-t-disc','avg. '+f.disc+'%');
   set('rm-t-pct',any?f.pct+'%':'\u2014',!any);set('rm-t-amt',any?inr(f.comm):'\u2014',!any);
-  var tf=document.getElementById('rm-tfoot');if(tf)tf.hidden=(typeof rmMode!=='undefined'&&rmMode==='view');   /* no commission is entered on closed cases */
+  var tf=document.getElementById('rm-tfoot');if(tf)tf.hidden=(typeof rmMode!=='undefined'&&rmMode==='view'&&rmFrom!=='rm-approved');   /* no commission is entered on closed cases */
 }
 
 /* ===== RM: Submit -> "Evaluation Successful" popup with the fleet's key figures ===== */
 function rmSubmit(){
   var sub=document.getElementById('rm-foot-submit');if(!sub||sub.disabled)return;
-  var kv=function(label){var l=[].filter.call(document.querySelectorAll('#rmdetail .rmkv .l'),function(e){return e.textContent.trim()===label;})[0];return l&&l.nextElementSibling?l.nextElementSibling.textContent.trim():'';};
+  var kv=function(label){var l=[].filter.call(document.querySelectorAll('#rmdetail .qf .k'),function(e){return e.textContent.trim()===label;})[0];return l&&l.nextElementSibling?l.nextElementSibling.textContent.trim():'';};
   var total=0,appr=0,wsum=0,dsum=0;
   [].forEach.call(document.querySelectorAll('#rmdetail tbody tr'),function(tr){
     var c=tr.querySelector('.rm-comm'),n=parseInt(tr.children[2].textContent,10)||0;total+=n;
@@ -6186,6 +6380,146 @@ function agZDSlide(val){
   var f=document.getElementById('agao-zd-frac'); if(f) f.textContent=Math.round(eligible*val/100)+'/'+eligible;
 }
 function agZDInput(val){val=parseInt(val);if(isNaN(val)||val<0)val=0;if(val>100)val=100;var s=document.getElementById('agao-zd-slider');if(s){s.value=val;agZDSlide(val);}}
+
+/* ===== AGENT ADD-ON SELECTION LOGIC (5 Dec) =====
+   One fleet of 100 vehicles split into 4 age groups (30 / 40 / 20 / 10); each group split by vehicle type.
+   • Group checkbox selects / clears every type in that group.
+   • Type checkboxes drive the group checkbox: all = checked, some = indeterminate (dash), none = unchecked.
+   • "N Applied" = vehicles in the checked types of that group.
+   • Left-rail fraction = vehicles applied across all groups / 100.
+   Defaults reproduce the previous rail figures: EP 60, RA 40, CO 20, AC 15. */
+var AG_AO_TYPES=['Bus','Truck','Trailer','Tanker','Taxi'];
+var AG_AO_GROUPS=[
+  {name:'New Vehicle',           counts:[8,7,5,4,6]},   /* 30 */
+  {name:'Vehicle Age: 0–3 yrs',  counts:[10,9,7,6,8]},  /* 40 */
+  {name:'Vehicle Age: 3–5 yrs',  counts:[5,5,3,3,4]},   /* 20 */
+  {name:'Vehicle Age: 5+ years', counts:[3,2,2,1,2]}    /* 10 */
+];
+var AG_AO_TOTAL=100;
+var AG_AO_DEFAULT={
+  ep:[[1,1,1,1,1],[0,0,0,0,0],[1,1,1,1,1],[1,1,1,1,1]],
+  ra:[[0,0,0,0,0],[1,1,1,1,1],[0,0,0,0,0],[0,0,0,0,0]],
+  co:[[0,0,0,0,0],[0,0,0,0,0],[1,1,1,1,1],[0,0,0,0,0]],
+  ac:[[0,0,0,0,0],[0,0,0,0,0],[1,0,0,0,0],[1,1,1,1,1]]
+};
+var AG_AO_KEYS=['ep','ra','co','ac'];
+function agAoBuild(){
+  var nav=document.getElementById('agaon');
+  if(nav){ var its=nav.querySelectorAll('.ao-it'); ['zd','ep','ra','co','ac'].forEach(function(k,i){ var f=its[i]&&its[i].querySelector('.ao-frac'); if(f&&k!=='zd') f.id='agao-'+k+'-frac'; }); }
+  AG_AO_KEYS.forEach(function(k){
+    var box=document.querySelector('#agao-panel-'+k+' .ao-grps'); if(!box) return;
+    var sel=AG_AO_DEFAULT[k];
+    box.innerHTML=AG_AO_GROUPS.map(function(g,gi){
+      var kids=AG_AO_TYPES.map(function(t,ti){
+        return '<label class="ao-ck"><input type="checkbox" data-c="'+g.counts[ti]+'"'+(sel[gi][ti]?' checked':'')+' onchange="agAoItem(this)"><span class="ao-ck-name">'+t+'</span><span class="ao-cnt">'+g.counts[ti]+'</span></label>';
+      }).join('');
+      return '<div class="ao-grp'+(gi?' cls':'')+'"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" aria-label="Select all: '+g.name+'" onclick="event.stopPropagation()" onchange="agAoGrp(this)"><span class="ao-gl">'+g.name+'</span><span class="ao-ab">0 Applied</span><span class="msym ao-chv">expand_more</span></div><div class="ao-sub">'+kids+'</div></div>';
+    }).join('');
+    agAoSync(k);
+  });
+}
+function agAoKeyOf(el){ var p=el.closest('[id^="agao-panel-"]'); return p?p.id.replace('agao-panel-',''):null; }
+function agAoGrp(cb){
+  var grp=cb.closest('.ao-grp');
+  grp.querySelectorAll('.ao-sub input[type=checkbox]').forEach(function(c){ c.checked=cb.checked; });
+  agAoSync(agAoKeyOf(cb));
+}
+function agAoItem(cb){ agAoSync(agAoKeyOf(cb)); }
+function agAoSync(k){
+  var panel=document.getElementById('agao-panel-'+k); if(!panel) return;
+  var total=0;
+  panel.querySelectorAll('.ao-grp').forEach(function(grp){
+    var kids=grp.querySelectorAll('.ao-sub input[type=checkbox]'), on=0, applied=0;
+    kids.forEach(function(c){ if(c.checked){ on++; applied+=parseInt(c.getAttribute('data-c'),10)||0; } });
+    var h=grp.querySelector('.ao-gh input[type=checkbox]');
+    if(h){ h.checked=(on===kids.length&&on>0); h.indeterminate=(on>0&&on<kids.length); }
+    var ab=grp.querySelector('.ao-ab'); if(ab) ab.textContent=applied+' Applied';
+    total+=applied;
+  });
+  var f=document.getElementById('agao-'+k+'-frac'); if(f) f.textContent=total+'/'+AG_AO_TOTAL;
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',agAoBuild); else agAoBuild();
+
+/* ===== UNDERWRITER ADD-ON SELECTION LOGIC (5 Dec) =====
+   Same rules as the Agent Plan page, per Channel Partner:
+   CP1 = 100 vehicles (30 / 40 / 20 / 10), CP2 = 150 vehicles (40 / 60 / 30 / 20).
+   Defaults reproduce the previous rail figures: CP1 EP 60 · RA 40 · CO 20 · AC 15; CP2 EP 0 · RA 60 · CO 30 · AC 20.
+   Read-only until Edit (existing behaviour); Cancel restores the state captured when Edit was pressed. */
+var UW_AO_GROUPS={
+  1:AG_AO_GROUPS,
+  2:[
+    {name:'New Vehicle',           counts:[10,9,8,6,7]},   /* 40 */
+    {name:'Vehicle Age: 0–3 yrs',  counts:[14,13,11,10,12]},/* 60 */
+    {name:'Vehicle Age: 3–5 yrs',  counts:[7,7,5,5,6]},    /* 30 */
+    {name:'Vehicle Age: 5+ years', counts:[5,4,4,3,4]}     /* 20 */
+  ]
+};
+var UW_AO_TOTAL={1:100,2:150};
+var UW_AO_DEFAULT={
+  1:AG_AO_DEFAULT,
+  2:{
+    ep:[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]],
+    ra:[[0,0,0,0,0],[1,1,1,1,1],[0,0,0,0,0],[0,0,0,0,0]],
+    co:[[0,0,0,0,0],[0,0,0,0,0],[1,1,1,1,1],[0,0,0,0,0]],
+    ac:[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[1,1,1,1,1]]
+  }
+};
+function uwAoBuild(){
+  [1,2].forEach(function(cp){
+    AG_AO_KEYS.forEach(function(k){
+      var box=document.querySelector('#ao'+cp+'-panel-'+k+' .ao-grps'); if(!box) return;
+      var sel=UW_AO_DEFAULT[cp][k];
+      box.innerHTML=UW_AO_GROUPS[cp].map(function(g,gi){
+        var kids=AG_AO_TYPES.map(function(t,ti){
+          return '<label class="ao-ck"><input type="checkbox" data-c="'+g.counts[ti]+'"'+(sel[gi][ti]?' checked':'')+' onchange="uwAoItem(this)"><span class="ao-ck-name">'+t+'</span><span class="ao-cnt">'+g.counts[ti]+'</span></label>';
+        }).join('');
+        return '<div class="ao-grp'+(gi?' cls':'')+'"><div class="ao-gh" onclick="togAG(this)"><input type="checkbox" aria-label="Select all: '+g.name+'" onclick="event.stopPropagation()" onchange="uwAoGrp(this)"><span class="ao-gl">'+g.name+'</span><span class="ao-ab">0 Applied</span><span class="ms ao-chv">expand_more</span></div><div class="ao-sub">'+kids+'</div></div>';
+      }).join('');
+      uwAoSync(cp,k);
+    });
+  });
+  if(typeof aoSetEnabled==='function') aoSetEnabled(!!(typeof aoEditMode!=='undefined'&&aoEditMode));
+}
+function uwAoWhere(el){ var p=el.closest('[id^="ao"][id*="-panel-"]'); if(!p) return null; var m=p.id.match(/^ao(\d)-panel-(\w+)$/); return m?{cp:+m[1],k:m[2]}:null; }
+function uwAoGrp(cb){
+  cb.closest('.ao-grp').querySelectorAll('.ao-sub input[type=checkbox]').forEach(function(c){ c.checked=cb.checked; });
+  var w=uwAoWhere(cb); if(w) uwAoSync(w.cp,w.k);
+}
+function uwAoItem(cb){ var w=uwAoWhere(cb); if(w) uwAoSync(w.cp,w.k); }
+function uwAoSync(cp,k){
+  var panel=document.getElementById('ao'+cp+'-panel-'+k); if(!panel) return;
+  var total=0;
+  panel.querySelectorAll('.ao-grp').forEach(function(grp){
+    var kids=grp.querySelectorAll('.ao-sub input[type=checkbox]'), on=0, applied=0;
+    kids.forEach(function(c){ if(c.checked){ on++; applied+=parseInt(c.getAttribute('data-c'),10)||0; } });
+    var h=grp.querySelector('.ao-gh input[type=checkbox]');
+    if(h){ h.checked=(on===kids.length&&on>0); h.indeterminate=(on>0&&on<kids.length); }
+    var ab=grp.querySelector('.ao-ab'); if(ab) ab.textContent=applied+' Applied';
+    total+=applied;
+  });
+  var f=document.getElementById('ao'+cp+'-'+k+'-frac'); if(f) f.textContent=total+'/'+UW_AO_TOTAL[cp];
+}
+function uwAoSyncAll(){ [1,2].forEach(function(cp){ AG_AO_KEYS.forEach(function(k){ uwAoSync(cp,k); }); }); }
+/* write live checkbox / field state into attributes so the Edit snapshot captures what is on screen */
+function uwAoMirror(){
+  document.querySelectorAll('#uwdetail .ao-wrap input').forEach(function(i){
+    if(i.type==='checkbox'){ if(i.checked) i.setAttribute('checked',''); else i.removeAttribute('checked'); }
+    else i.setAttribute('value',i.value);
+  });
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',uwAoBuild); else uwAoBuild();
+
+/* ===== UNDERWRITER COMPARE TABLES · DIFFERENCE MARKING (6 Dec) =====
+   A row is marked as different when its CP2 and CP1 values differ (read from the cells, so it is always accurate);
+   rows with a single shared value (e.g. Common Vehicles) are skipped. Re-runs when the Compare view is opened. */
+function uwMarkDiffs(){
+  document.querySelectorAll('#uwdetail .ctbl tbody tr, #uwdetail .seg-cmp tbody tr').forEach(function(tr){
+    var a=tr.querySelector('td.cc-cp2'), b=tr.querySelector('td.cc-cp1');
+    tr.classList.toggle('is-diff', !!(a&&b&&a.textContent.trim()!==b.textContent.trim()));
+  });
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',uwMarkDiffs); else uwMarkDiffs();
+(function(){ var s0=window.switchCP; if(typeof s0==='function'){ window.switchCP=function(){ var r=s0.apply(this,arguments); try{uwMarkDiffs();}catch(e){} return r; }; } })();
 
 
 /* ===== Analysing overlay driver ===== */
