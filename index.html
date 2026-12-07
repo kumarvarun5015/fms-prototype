@@ -2432,15 +2432,18 @@ b,strong{font-weight:600}
    "Step 2 of 3" muted 12/500 · separator #BDBDBD · current step 12/600 ink · bars 40×4px, 6px apart:
    current = Orange-500 (--brand) · completed = Orange-300 #FFD6C2 (shown lighter) · upcoming = #EEEEEE. */
 #app .screen .flowcard > .subhead{flex-wrap:wrap;row-gap:10px}
-#app .screen .subhead .istep{margin-left:auto;width:auto;display:flex;align-items:center;gap:16px;flex-wrap:nowrap;background:none;box-shadow:none;border-radius:0;padding:0}
-.istep .is-tx{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:16px;white-space:nowrap;font-size-adjust:none}
-.istep .is-n{color:var(--muted);font-weight:500}
+/* 7 Dec: stacked stepper (reference: title-row + segmented bar) — row 1: "Step 2 of 4" left (dark) / "Next Step : …" right (muted); row 2: one equal segment per step */
+#app .screen .subhead .istep{margin-left:auto;width:340px;max-width:100%;display:flex;flex-direction:column;align-items:stretch;gap:6px;flex-wrap:nowrap;background:none;box-shadow:none;border-radius:0;padding:0}
+.istep .is-tx{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;line-height:16px;white-space:nowrap;font-size-adjust:none}
+.istep .is-nx{display:inline-flex;align-items:center;gap:4px}
+.istep .is-n{color:#424242;font-weight:600}   /* 7 Dec: same size + weight as the step name, one shade darker than its #616161 */
+.istep .is-nl{color:#9E9E9E;font-weight:400}
 .istep .is-sep{color:#BDBDBD}
-.istep .is-cur{color:var(--ink2);font-weight:600}
-.istep .is-bars{display:inline-flex;align-items:center;gap:6px}
-.istep .is-bar{display:block;width:40px;height:4px;border-radius:100px;background:#EEEEEE}
-.istep .is-bar.done{background:#FFD6C2}
-.istep .is-bar.on{background:var(--brand)}
+.istep .is-cur{color:#616161;font-weight:600}
+.istep .is-bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.istep .is-bar{display:block;width:auto;height:4px;border-radius:100px;background:#fff;box-shadow:inset 0 0 0 1px rgba(224,224,224,.7)}   /* 7 Dec: not-yet-reached steps are white (hairline keeps them visible on the grey page) */
+.istep .is-bar.done{background:#FFD6C2;box-shadow:none}
+.istep .is-bar.on{background:var(--brand);box-shadow:none}
 
 /* Review Recommendations cards (ZD + every segment, every state): header -> description = 4px (platform type rule).
    The Modify / Reset link sits in the title row; its button padding no longer adds height to the row, so the description
@@ -2601,7 +2604,7 @@ b,strong{font-weight:600}
 .ao-slider-val{height:var(--ctl-h-sm);border-radius:var(--r-ctl-sm)!important}
 .ds-fi{height:40px!important}
 .ds-ft{top:44px!important}
-#app .itbtn{height:44px!important}
+#app .itbtn{height:48.8px!important;padding-top:14.4px!important;padding-bottom:14.4px!important}   /* 7 Dec: top/bottom padding +20% (12px -> 14.4px); height 44 -> 48.8px */
 
 /* ---- row icon buttons (28 × 28, borderless, 6px) ---- */
 .eact .hbtn{width:var(--ctl-h-sm);height:var(--ctl-h-sm);padding:0!important;margin:0!important;display:inline-grid!important;place-items:center;border-radius:var(--r-ctl-sm)!important}
@@ -2673,7 +2676,10 @@ b,strong{font-weight:600}
    the Book Renewal / Book Rollover button has one fixed width so every kebab (⋮) lines up in a straight column;
    the column is pinned to the right edge of the table so actions stay visible while the wide table scrolls sideways.
    ===================================================================================================================== */
-#quote .ql-tbl th:last-child,#quote .ql-tbl td:last-child{position:sticky;right:0;padding-left:16px!important;padding-right:16px!important;text-align:left;box-shadow:-10px 0 12px -10px rgba(16,20,28,.18)}
+#quote .ql-tbl th:last-child,#quote .ql-tbl td:last-child{position:sticky;right:0;padding-left:16px!important;padding-right:16px!important;text-align:left;overflow:visible}
+/* 7 Dec: soft-blue edge shadow on the pinned Actions column. Drawn as a gradient strip (box-shadow on a table cell is not painted
+   under border-collapse), so the scrolling columns visibly slide underneath it. */
+#quote .ql-tbl th:last-child::before,#quote .ql-tbl td:last-child::before{content:"";position:absolute;top:0;bottom:0;left:-16px;width:16px;pointer-events:none;background:linear-gradient(to right,rgba(70,130,255,0),rgba(70,130,255,.08))}
 #quote .ql-tbl th:last-child{z-index:3;background:var(--bhead)}
 #quote .ql-tbl td:last-child{z-index:2;background:#fff}
 #quote .ql-act{justify-content:flex-start!important;gap:8px!important}
@@ -3484,7 +3490,7 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
       <!-- UPLOAD (flow card) -->
       <section class="screen on" id="upload">
         <div class="flowcard" style="border-radius:20px">
-          <div class="evhead"><div class="dtitle">New Quotes</div><div class="dsub">Get a quote for your fleet in 3 simple steps.</div></div>
+          <div class="evhead"><div class="dtitle">New Quotes</div><div class="dsub">Get a quote for your fleet in 4 simple steps.</div></div>
           <div class="flowbody" style="gap:12px">
             <!-- Upload vehicle file -->
             <div class="newqcard">
@@ -3615,12 +3621,10 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
                 <div class="qf"><div class="k">Fleet ID</div><div class="v" id="q-evid">FMS_1111</div></div>
                 <div class="qf"><div class="k">Fleet Type</div><div class="v">Exclusive</div></div>
                 <div class="qf"><div class="k">Vehicles (Approved / Total)</div><div class="v">180 / 200</div></div>
-                <div class="qf"><div class="k">Total Premium</div><div class="v">₹50,00,000</div></div>
                 <div class="qf"><div class="k">ZD Declaration</div><div class="v">60% <span class="mut">(72 / 120 eligible)</span></div></div>
                 <div class="qf"><div class="k">Current ZD Penetration</div><div class="v">17% <span class="mut">(12 / 72)</span></div></div>
                 <div class="qf"><div class="k">Overall Penetration</div><div class="v">55% <span class="mut">(99 / 180)</span></div></div>
                 <div class="qf"><div class="k">Overall Retention</div><div class="v">78% <span class="mut">(78 / 100)</span></div></div>
-                <div class="qf"><div class="k">Phone Number</div><div class="v">9112345678</div></div>
               </div>
             </div>
 
@@ -4677,7 +4681,8 @@ const STEPS=[['Vehicle Details','M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9
    current = Orange-500, completed = lighter (Orange-300), upcoming = #EEEEEE */
 function istep(active){
   var bars=STEPS.map(function(s,i){var n=i+1,st=n<active?'done':n===active?'on':'todo';return '<i class="is-bar '+st+'" title="'+s[0]+(s[2]?' · '+s[2]:'')+(st==='done'?' · completed':'')+'"></i>';}).join('');
-  return '<span class="is-tx"><span class="is-n">Step '+active+' of '+STEPS.length+'</span><span class="is-sep" aria-hidden="true">&middot;</span><span class="is-cur">'+STEPS[active-1][0]+'</span></span><span class="is-bars" aria-hidden="true">'+bars+'</span>';
+  var last=active>=STEPS.length;  /* 7 Dec: text shows what comes next ("Next Step : Commission Approval"); on the last step it reads "Final Step : Book Policy" */
+  return '<span class="is-tx"><span class="is-n">Step '+active+' of '+STEPS.length+'</span><span class="is-nx"><span class="is-nl">'+(last?'Final Step :':'Next Step :')+'</span><span class="is-cur">'+STEPS[last?active-1:active][0]+'</span></span></span><span class="is-bars" aria-hidden="true">'+bars+'</span>';
 }
 [['istep-details',1],['istep-plan',2],['istep-quote',4]].forEach(function(p){var el=document.getElementById(p[0]);if(!el)return;el.innerHTML=istep(p[1]);el.setAttribute('role','group');el.setAttribute('aria-label','Step '+p[1]+' of '+STEPS.length+', '+STEPS[p[1]-1][0]);});
 
