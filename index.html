@@ -2450,7 +2450,7 @@ b,strong{font-weight:600}
 .istep .is-cur{color:#616161;font-weight:600}
 .istep .is-bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .istep .is-bar{display:block;width:auto;height:4px;border-radius:100px;background:#fff;box-shadow:inset 0 0 0 1px rgba(224,224,224,.7)}   /* 7 Dec: not-yet-reached steps are white (hairline keeps them visible on the grey page) */
-.istep .is-bar.done{background:#FFD6C2;box-shadow:none}
+.istep .is-bar.done{background:var(--green);box-shadow:none}   /* completed step = green */
 .istep .is-bar.on{background:var(--brand);box-shadow:none}
 
 /* Review Recommendations cards (ZD + every segment, every state): header -> description = 4px (platform type rule).
