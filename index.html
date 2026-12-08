@@ -300,8 +300,8 @@ table{width:100%;border-collapse:collapse}
 .qpg.on{background:var(--soft);opacity:1;color:var(--brand-ink);font-family:Inter,Inter,sans-serif;font-weight:500}
 /* dedicated quote table (exact spec, no .dt inheritance) */
 .qtbl{width:100%;border-collapse:collapse;table-layout:fixed}
-.qtbl th{background:var(--bhead);text-align:left;font-size:12px;font-weight:600;color:var(--ink2);padding:20px 16px;height:56px;white-space:nowrap}
-.qtbl td{padding:0 16px;height:48px;font-size:12px;color:#424242;background:#fff;border-bottom:1px solid var(--line);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;vertical-align:middle}
+.qtbl th{background:var(--bhead);text-align:left;font-size:12px;font-weight:600;color:var(--ink2);padding:0 16px;height:64px;white-space:nowrap}
+.qtbl td{padding:0 16px;height:64px;font-size:12px;color:#424242;background:#fff;border-bottom:1px solid var(--line);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;vertical-align:middle}
 .qtbl tbody tr:last-child td{border-bottom:0}
 .qtbl td.dim{opacity:.8}
 .qtbl td.reg{color:#161414;opacity:.8}
@@ -381,8 +381,9 @@ table{width:100%;border-collapse:collapse}
 .fglines i{display:block;height:0;border-top:1px solid #F0F0F0}
 .fgroup{display:flex;flex-direction:column;align-items:center;gap:0;flex:1;z-index:1;position:relative}
 .fpair{display:flex;align-items:flex-end;gap:20px;height:calc(325px - 27px)}
-.fbar{width:60px;border-radius:8px 8px 0 0}
-.fbar.a{background:#2168F6}.fbar.b{background:#C7DBFF}
+.fbar{width:45px;border-radius:8px 8px 0 0}
+/* Figma bars: blue gradient (selected period) + orange gradient (same period last year); gradient runs top to bottom, end stop sits at 105.3% of the bar */
+.fbar.a{background:linear-gradient(180deg,#2168F6 0%,#75A5FF 105.3%)}.fbar.b{background:linear-gradient(180deg,#E3530F 0%,#FF9D76 105.3%)}
 .fbar:focus-visible,.ccrow:focus-visible,.odrow:focus-visible{outline:2px solid rgba(33,104,246,.45);outline-offset:3px}
 .odrow,.ccrow{border-radius:8px}
 .fx{font-size:14px;color:#212121;text-align:center;height:27px;display:flex;align-items:center;justify-content:center}
@@ -414,8 +415,13 @@ table{width:100%;border-collapse:collapse}
 .lbrow.me .rk,.lbrow.me .nm{color:#2168F6}
 .lbrow.me .gwp{background:#2168F6;color:#fff}
 /* claims donut */
-.cdonut{width:180px;height:180px;border-radius:50%;background:conic-gradient(#2168F6 0 80%,#C7DBFF 80% 100%);display:grid;place-items:center;margin:0 auto 16px}
-.cdonut .hole{width:120px;height:120px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.cdonut{width:180px;height:180px;border-radius:50%;position:relative;display:grid;place-items:center;margin:0 auto 16px}
+/* Figma "Donut plot": ring thickness = 26% of the radius (inner radius .74), two arcs with a 2.06deg gap at each join (1.03deg either side of the 12 o'clock start),
+   each arc filled with a top-to-bottom linear gradient measured over the full 180px box (blue #2168F6 -> #4A87FF, orange #E3530F -> #FF7C43). Arcs follow the data: OD 80% / TP 20%. */
+.cdonut::before,.cdonut::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.cdonut::before{background:linear-gradient(180deg,#2168F6 0%,#4A87FF 100%);-webkit-mask:conic-gradient(transparent 0 1.03deg,#000 1.03deg 286.97deg,transparent 286.97deg);mask:conic-gradient(transparent 0 1.03deg,#000 1.03deg 286.97deg,transparent 286.97deg)}
+.cdonut::after{background:linear-gradient(180deg,#E3530F 0%,#FF7C43 100%);-webkit-mask:conic-gradient(transparent 0 289.03deg,#000 289.03deg 358.97deg,transparent 358.97deg);mask:conic-gradient(transparent 0 289.03deg,#000 289.03deg 358.97deg,transparent 358.97deg)}
+.cdonut .hole{position:relative;z-index:1;width:133.2px;height:133.2px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .cdonut .hole small{font-size:14px;color:#575757}.cdonut .hole b{font-size:16px;font-weight:700;color:#212121}
 .ccbox{background:#FAFAFA;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:16px}
 .ccrow{display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -529,8 +535,8 @@ table{width:100%;border-collapse:collapse}
 .et-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .et-scroll{overflow-x:auto}
 .et{width:100%;border-collapse:collapse;min-width:820px;background:#fff}
-.et th{background:var(--bhead);text-align:left;font-size:12px;font-weight:600;color:var(--ink2);padding:0 20px;height:56px;white-space:nowrap}
-.et td{padding:0 20px;height:56px;font-size:12px;color:#424242;background:#fff;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+.et th{background:var(--bhead);text-align:left;font-size:12px;font-weight:600;color:var(--ink2);padding:0 20px;height:64px;white-space:nowrap}
+.et td{padding:0 20px;height:64px;font-size:12px;color:#424242;background:#fff;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
 .et tbody tr:last-child td{border-bottom:0}
 .et th:first-child,.et td:first-child{padding-left:24px}
 .et th:last-child,.et td:last-child{padding-right:24px}
@@ -2144,7 +2150,7 @@ div[style*="border:1px solid"],section[style*="border:1px solid"]{border:0!impor
 .main{padding:20px 24px 20px}
 /* when the active screen has a sticky action bar, the page ends exactly at the bar (no padding underneath) so the bar and the rail share the bottom edge */
 .main:has(.screen.on :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot)){padding-bottom:0}
-.sidebar{width:174px;position:sticky;top:62px;height:calc(100vh - 62px);height:calc(100dvh - 62px);align-self:flex-start;display:flex;background:#fff;box-shadow:2px 0 12px rgba(84,104,138,.08)}
+.sidebar{width:174px;position:sticky;top:62px;height:calc(100vh - 62px);height:calc(100dvh - 62px);align-self:flex-start;display:flex;background:#fff;box-shadow:none;border-right:1px solid var(--line)} /* stroke on the right edge, same as the header's bottom stroke - no shadow */
 #app .sidebar .navcard{flex:1;width:100%;background:transparent;border-radius:0;box-shadow:none!important;padding:16px 8px;gap:4px}
 #app.nav-min .sidebar .navcard{padding:16px 12px}   /* collapsed rail keeps its 68px icon column */
 #app .navcard button{width:100%;height:44px;padding:0 10px;border-radius:10px;gap:0;font-size:12px;font-weight:500;color:var(--muted2);background:transparent;box-shadow:none}
@@ -2164,7 +2170,7 @@ div[style*="border:1px solid"],section[style*="border:1px solid"]{border:0!impor
 @media(max-width:1000px){
   .body{flex-direction:column}
   .main{padding:16px}
-  .sidebar{width:100%;height:auto;position:static;top:auto;box-shadow:0 2px 12px rgba(84,104,138,.08)}
+  .sidebar{width:100%;height:auto;position:static;top:auto;box-shadow:none;border-right:0;border-bottom:1px solid var(--line)}
   #app .sidebar .navcard{flex-direction:row;flex-wrap:wrap;padding:8px 12px}
   #app .navcard button{width:auto;padding:0 16px}
   .nav-ind{display:none}
@@ -2236,9 +2242,10 @@ div[style*="border:1px solid"],section[style*="border:1px solid"]{border:0!impor
    ===================================================================================================================== */
 .flowcard{overflow:visible}
 #upload .flowcard{border-radius:20px 20px 0 0!important}
-.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot{margin-left:0!important;margin-right:-24px!important;padding-left:24px!important;padding-right:48px!important}
+/* sticky bottom bars run edge to edge: left side touches the navigation bar (margin cancels the 24px page padding, padding keeps the content where it was) */
+.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot{margin-left:-24px!important;margin-right:-24px!important;padding-left:48px!important;padding-right:48px!important}
 @media(max-width:1000px){
-  .flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot{margin-left:0!important;margin-right:-16px!important;padding-left:24px!important;padding-right:32px!important}
+  .flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot{margin-left:-16px!important;margin-right:-16px!important;padding-left:40px!important;padding-right:32px!important}
 }
 /* bars are PURELY bottom-sticky: they never slide away or lift while scrolling, and the underwriter bar is always visible */
 body.cta-away .flowfoot,body.cta-away .premfoot,body.cta-away .rec-foot,body.cta-away .pol-foot,
@@ -2400,14 +2407,15 @@ b,strong{font-weight:600}
 @media(max-width:1000px){.fs-cols{grid-template-columns:1fr}.fs-hero{flex-wrap:wrap}}
 
 /* =====================================================================================================================
-   CTA RULE — primary and secondary CTAs are TEXT ONLY, platform-wide (all roles + the landing Agent CTA).
+   CTA RULE — primary and secondary CTAs are LABEL + ICON (one trailing Material Symbols icon, added by the CTA-icon script at the end of <body>).
    Any icon element inside them is hidden; typed arrow characters are stripped by the small script at the end of <body>.
    Tertiary links, icon-only buttons, tabs, chips, filters and close (x) buttons are not affected.
    ===================================================================================================================== */
 #app :is(.btn.primary,.uploadbtn,.btn-sub,.rm-submit,.btn-accept-rec,.bookbtn,.btn-update,
-         .btn.ghost,.btn.ud-ol,.rm-close,.btn-close,.btn-reject-rec,.btn-ol,.ao-cta-edit,.ao-cta-cancel,.ao-cta-update,.viewbtn,.ud-guide) :is(svg,.msym,.ms),
-#landing .role.agent .go .msym,
-#rc-modal :is(.btn.primary,.btn.ghost) :is(svg,.msym,.ms){display:none!important}
+         .btn.ghost,.btn.ud-ol,.rm-close,.btn-close,.btn-reject-rec,.btn-ol,.ao-cta-edit,.ao-cta-cancel,.ao-cta-update,.viewbtn,.ud-guide) :is(svg,.msym,.ms):not(.cta-ic),
+#landing .role .go :is(svg,.msym):not(.cta-ic),
+.samplebtn :is(svg,.msym,.ms):not(.cta-ic),
+#rc-modal :is(.btn.primary,.btn.ghost) :is(svg,.msym,.ms):not(.cta-ic){display:none!important}
 
 /* =====================================================================================================================
    CARDS ON THE BASE SURFACE — platform-wide (Agent, Underwriter, Regional Manager), same approach as the Dashboard and the
@@ -2563,11 +2571,11 @@ b,strong{font-weight:600}
 .ql-act .viewbtn{min-width:0!important}
 /* pop-up footers: content-width buttons, not 240px */
 .flt-foot{justify-content:flex-end!important;gap:8px!important;padding:16px 32px 24px!important}
-.flt-foot .btn{flex:0 0 auto!important;min-width:112px!important}
+.flt-foot .btn{flex:0 0 auto!important;min-width:0!important}
 .rc-modal-actions{gap:8px!important}
-.rc-modal-actions .btn,.rc-modal-actions.two .btn{min-width:112px!important}
+.rc-modal-actions .btn,.rc-modal-actions.two .btn{min-width:0!important}
 .rc-modal-actions.two{display:flex!important;justify-content:center}
-.stat-done{min-width:112px!important}
+.stat-done{min-width:0!important}
 /* landing CTAs */
 #landing .role .go{display:inline-flex;align-items:center;height:var(--ctl-h-md);font-size:var(--ctl-fs)!important;font-weight:var(--ctl-fw)!important;line-height:1;font-size-adjust:none!important}
 #landing .role.agent .go{padding:0 var(--ctl-px-md)!important}
@@ -2683,7 +2691,7 @@ b,strong{font-weight:600}
 #quote .ql-tbl th:last-child{z-index:3;background:var(--bhead)}
 #quote .ql-tbl td:last-child{z-index:2;background:#fff}
 #quote .ql-act{justify-content:flex-start!important;gap:8px!important}
-#app#app #quote .ql-act .viewbtn{width:112px!important;min-width:112px!important;justify-content:center!important;flex:none}
+#app#app #quote .ql-act .viewbtn{width:auto!important;min-width:0!important;justify-content:center!important;flex:none}
 #quote .ql-act .ql-kb{flex:none}
 
 /* =====================================================================================================================
@@ -3110,6 +3118,87 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
 #app#app #rmdetail.rm-past .rm-comm:disabled:not([data-rej]){background:transparent!important;border-color:transparent!important;color:#212121!important;-webkit-text-fill-color:#212121;font-weight:500;padding-left:0!important;opacity:1}
 #app#app #rmdetail.rm-past .rm-comm[data-rej]{background:transparent!important;border-color:transparent!important;padding-left:0!important}
 
+
+/* ===== ICON TILE TREATMENT (8 Dec): same surface + glyph gradient on every icon tile (Figma "Key Icons [1.0]") =====
+   surface = 40% white + #CAE3F9 gradient (19% -> 80% alpha, 133deg); glyph = vertical gradient #6AA2DF -> #004B9E.
+   Shadows, sizes and radii are NOT touched here. Status tiles (warn / success / error) keep their semantic colours. */
+:root{--ic-surface:linear-gradient(133deg,rgba(202,227,249,.19) 0%,rgba(202,227,249,.80) 100%),linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4));--ic-glyph:linear-gradient(180deg,#6AA2DF 0%,#004B9E 100%)}
+.role .ricon,
+.sec-ic,
+#uwdetail .sec-ic,
+.drop .ic,
+.stepic,
+.kpi .ic,
+.kic,
+.sic,
+.scard .sic,
+.nq-chip .fic,
+.rm-file .fic,
+#uwdetail .fic,
+.stat-fic,
+#uwdetail .fh-icon,
+.acc .hd .ic,
+.soon-card .ic,
+.rc-ic:not(.warn):not(.success):not(.error){background:var(--ic-surface)!important;color:#2168F6!important}
+.role .ricon .msym,
+.role .ricon .ms,
+.sec-ic .msym,
+.sec-ic .ms,
+#uwdetail .sec-ic .msym,
+#uwdetail .sec-ic .ms,
+.drop .ic .msym,
+.drop .ic .ms,
+.stepic .msym,
+.stepic .ms,
+.kpi .ic .msym,
+.kpi .ic .ms,
+.kic .msym,
+.kic .ms,
+.sic .msym,
+.sic .ms,
+.scard .sic .msym,
+.scard .sic .ms,
+.nq-chip .fic .msym,
+.nq-chip .fic .ms,
+.rm-file .fic .msym,
+.rm-file .fic .ms,
+#uwdetail .fic .msym,
+#uwdetail .fic .ms,
+.stat-fic .msym,
+.stat-fic .ms,
+#uwdetail .fh-icon .msym,
+#uwdetail .fh-icon .ms,
+.acc .hd .ic .msym,
+.acc .hd .ic .ms,
+.soon-card .ic .msym,
+.soon-card .ic .ms,
+.rc-ic:not(.warn):not(.success):not(.error) .msym,
+.rc-ic:not(.warn):not(.success):not(.error) .ms{background:var(--ic-glyph)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+
+/* ===== landing role illustrations: same icon colour treatment (glyph gradient #6AA2DF -> #004B9E, top to bottom) ===== */
+#landing .role .bigicon .line{stroke:url(#bigic-g1)}
+#landing .role .bigicon .dot{fill:url(#bigic-g1)}
+#landing .role.agent .bigicon .line{stroke:url(#bigic-g1)}
+#landing .role.uw .bigicon .line{stroke:url(#bigic-g2)}
+#landing .role.rm .bigicon .line{stroke:url(#bigic-g3)}
+#landing .role.rm .bigicon .dot{fill:url(#bigic-g3)}
+
+/* Vehicle details: header + description column 10% narrower so it never runs under the toolbar (Filter / Clear filters / Search) */
+#details .vd-card > .steprow > div:last-child{max-width:calc((100% - 44px)*.9)}
+
+/* ===== info icons: Material Symbols "info" (outlined) everywhere ===== */
+.dsechd .info.msym,.info-tip-btn .msym,.zd-info-wrap .msym{font-size:16px;line-height:1;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 20!important}
+
+/* ===== CTA icon: every primary / secondary CTA = label + one trailing Material Symbols icon (outlined, 16px, weight follows the label) ===== */
+.cta-ic{display:inline-block!important;flex:none;width:16px!important;height:16px!important;font-size:16px!important;line-height:1!important;font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none;white-space:nowrap;
+  font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 20!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;background:none!important;overflow:hidden;pointer-events:none;user-select:none}
+#app :is(td,.ql-act) .cta-ic{width:14px!important;height:14px!important;font-size:14px!important}
+#app :is(.btn.primary,.uploadbtn,.btn-sub,.rm-submit,.btn-accept-rec,.bookbtn,.btn-update,.btn.ghost,.btn.ud-ol,.rm-close,.btn-close,.btn-reject-rec,.btn-ol,.ao-cta-edit,.ao-cta-cancel,.ao-cta-update,.viewbtn,.ud-guide,.samplebtn),
+#rc-modal :is(.btn.primary,.btn.ghost){display:inline-flex;align-items:center;justify-content:center}
+#landing .role .go{display:inline-flex;align-items:center}
+
+/* Quote List: no sticky bottom bar - Add Vehicles / Download Quote Summary sit at the right of the page header */
+#quote .ql-cta{display:flex;align-items:center;gap:12px;flex:none}
 </style>
 </head>
 <body>
@@ -3153,7 +3242,7 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
           <span class="chip">Best on larger screens</span>
         </div>
         <div class="cta"><span class="go">Enter workspace <svg width="16" height="16" aria-hidden="true"><use href="#chev"/></svg></span></div>
-        <svg class="bigicon" viewBox="1.95 3.95 20.2 16.2" aria-hidden="true">
+        <svg class="bigicon" viewBox="1.95 3.95 20.2 16.2" aria-hidden="true"><defs><linearGradient id="bigic-g1" gradientUnits="userSpaceOnUse" x1="0" y1="3.95" x2="0" y2="20.15"><stop offset="0" stop-color="#6AA2DF"/><stop offset="1" stop-color="#004B9E"/></linearGradient></defs>
           <g class="line"><circle cx="17.2" cy="9" r="2.7"/><path d="M16.8 13.9c2.8.2 4.7 2.3 4.7 5.2"/><circle cx="9" cy="8" r="3.4"/><path d="M2.6 19.5c0-3.5 2.9-5.9 6.4-5.9s6.4 2.4 6.4 5.9z"/></g>
         </svg>
       </button>
@@ -3165,7 +3254,7 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
           </div>
         </div>
         <div class="cta"><span class="go">Enter workspace <svg width="16" height="16" aria-hidden="true"><use href="#chev"/></svg></span></div>
-        <svg class="bigicon" viewBox="3.95 2.15 16.1 19.6" aria-hidden="true">
+        <svg class="bigicon" viewBox="3.95 2.15 16.1 19.6" aria-hidden="true"><defs><linearGradient id="bigic-g2" gradientUnits="userSpaceOnUse" x1="0" y1="2.15" x2="0" y2="21.75"><stop offset="0" stop-color="#6AA2DF"/><stop offset="1" stop-color="#004B9E"/></linearGradient></defs>
           <path class="line" d="M12 2.8 4.6 5.6v5.6c0 4.7 3.1 8.5 7.4 9.9 4.3-1.4 7.4-5.2 7.4-9.9V5.6z"/><path class="line" d="m8.6 12.1 2.4 2.4 4.5-4.7"/>
         </svg>
       </button>
@@ -3177,7 +3266,7 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
           </div>
         </div>
         <div class="cta"><span class="go">Enter workspace <svg width="16" height="16" aria-hidden="true"><use href="#chev"/></svg></span></div>
-        <svg class="bigicon" viewBox="2.4 2.4 19.2 19.2" aria-hidden="true">
+        <svg class="bigicon" viewBox="2.4 2.4 19.2 19.2" aria-hidden="true"><defs><linearGradient id="bigic-g3" gradientUnits="userSpaceOnUse" x1="0" y1="2.4" x2="0" y2="21.6"><stop offset="0" stop-color="#6AA2DF"/><stop offset="1" stop-color="#004B9E"/></linearGradient></defs>
           <circle class="line" cx="12" cy="12" r="9"/><path class="line" d="m8.6 15.4 6.8-6.8"/>
           <circle class="dot" cx="9.2" cy="9.2" r="1.5"/><circle class="dot" cx="14.8" cy="14.8" r="1.5"/>
         </svg>
@@ -3237,7 +3326,7 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
           <div class="kcard"><div class="kh"><span class="kic"><span class="msym">crown</span></span><span class="klab">Club Rank</span></div><div class="kv"><span class="knum">78</span><span class="kpill up"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>2</span></div></div>
         </div>
         <div class="dsec">
-  <div class="dsechd"><span class="sic"><span class="msym">filter_alt</span></span><span class="stt">Vehicle Funnel</span><svg class="info" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span class="rt legend"><span><i style="background:#2168F6"></i>Selected Period</span><span><i style="background:#C7DBFF"></i>Same Period Last Year</span></span></div>
+  <div class="dsechd"><span class="sic"><span class="msym">filter_alt</span></span><span class="stt">Vehicle Funnel</span><span class="msym info" aria-hidden="true">info</span><span class="rt legend"><span><i style="background:linear-gradient(180deg,#2168F6 0%,#75A5FF 105.3%)"></i>Selected Period</span><span><i style="background:linear-gradient(180deg,#E3530F 0%,#FF9D76 105.3%)"></i>Same Period Last Year</span></span></div>
   <div class="funnel">
     <div class="yax"><span>3000</span><span>2000</span><span>1000</span><span>0</span></div>
     <div class="fplot"><div class="fglines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fgroup"><div class="fpair"><div class="fbar a" style="height:93.333%" tabindex="0" role="img" data-ct="funnel" data-ser="sel" data-v="2800" aria-label="Pre-Evaluation Request, Selected Period: 2,800 vehicles"></div><div class="fbar b" style="height:79.167%" tabindex="0" role="img" data-ct="funnel" data-ser="ly" data-v="2375" aria-label="Pre-Evaluation Request, Same Period Last Year: 2,375 vehicles"></div></div><div class="fx">Pre-Evaluation Request</div></div><div class="fgroup"><div class="fpair"><div class="fbar a" style="height:74.667%" tabindex="0" role="img" data-ct="funnel" data-ser="sel" data-v="2240" aria-label="Evaluation Request, Selected Period: 2,240 vehicles"></div><div class="fbar b" style="height:62.333%" tabindex="0" role="img" data-ct="funnel" data-ser="ly" data-v="1870" aria-label="Evaluation Request, Same Period Last Year: 1,870 vehicles"></div></div><div class="fx">Evaluation Request</div></div><div class="fgroup"><div class="fpair"><div class="fbar a" style="height:62.333%" tabindex="0" role="img" data-ct="funnel" data-ser="sel" data-v="1870" aria-label="Quote Generated, Selected Period: 1,870 vehicles"></div><div class="fbar b" style="height:52.833%" tabindex="0" role="img" data-ct="funnel" data-ser="ly" data-v="1585" aria-label="Quote Generated, Same Period Last Year: 1,585 vehicles"></div></div><div class="fx">Quote Generated</div></div><div class="fgroup"><div class="fpair"><div class="fbar a" style="height:48.167%" tabindex="0" role="img" data-ct="funnel" data-ser="sel" data-v="1445" aria-label="Policy Booked, Selected Period: 1,445 vehicles"></div><div class="fbar b" style="height:40.333%" tabindex="0" role="img" data-ct="funnel" data-ser="ly" data-v="1210" aria-label="Policy Booked, Same Period Last Year: 1,210 vehicles"></div></div><div class="fx">Policy Booked</div></div></div>
@@ -3245,7 +3334,7 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
 </div>
         <div class="d3">
           <div class="dsec">
-  <div class="dsechd"><span class="sic"><span class="msym">diamond_shine</span></span><span class="stt">Leaderboard</span><svg class="info" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
+  <div class="dsechd"><span class="sic"><span class="msym">diamond_shine</span></span><span class="stt">Leaderboard</span><span class="msym info" aria-hidden="true">info</span></div>
   <div class="lbtop">
     <div class="lbbox"><span class="k">Summit club</span><span class="v">Bronze ♦</span></div>
     <div class="lbbox"><span class="k">Rank</span><span class="v">78 <span class="tot">/1343</span> <span class="up2">↑2</span></span></div>
@@ -3253,16 +3342,16 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
   <div class="lbrow "><span class="rk">01</span><span class="nm">Arjun Sharma</span><span class="gwp">GWP: ₹80.2L</span></div><div class="lbrow "><span class="rk">02</span><span class="nm">Priya Patel</span><span class="gwp">GWP: ₹72.4L</span></div><div class="lbrow "><span class="rk">79</span><span class="nm">Deepa Nair</span><span class="gwp">GWP: ₹55.5L</span></div><div class="lbrow me"><span class="rk">78</span><span class="nm">Kumar Varun</span><span class="gwp">GWP: ₹67.8L</span></div>
 </div>
           <div class="dsec">
-  <div class="dsechd"><span class="sic"><span class="msym">donut_large</span></span><span class="stt">Claims Count</span><svg class="info" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
+  <div class="dsechd"><span class="sic"><span class="msym">donut_large</span></span><span class="stt">Claims Count</span><span class="msym info" aria-hidden="true">info</span></div>
   <div class="cdonut" data-ct="donut" role="img" aria-label="Claims count: OD Claims 400 (80%), TP Claims 100 (20%), total 500"><div class="hole"><small>Total Claims</small><b>500</b></div></div>
   <div class="ccbox">
     <div class="ccrow" tabindex="0" data-ct="donut" data-seg="0"><span class="l"><i style="background:#2168F6"></i>OD Claims</span><span class="r"><b>400</b><span class="kpill up"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>+5%</span></span></div>
-    <div class="ccrow" tabindex="0" data-ct="donut" data-seg="1"><span class="l"><i style="background:#C7DBFF"></i>TP Claims</span><span class="r"><b>100</b><span class="kpill down"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7l10 10M15 17H7V9"/></svg>-8%</span></span></div>
+    <div class="ccrow" tabindex="0" data-ct="donut" data-seg="1"><span class="l"><i style="background:#E3530F"></i>TP Claims</span><span class="r"><b>100</b><span class="kpill down"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7l10 10M15 17H7V9"/></svg>-8%</span></span></div>
   </div>
 </div>
           <div class="dsec">
-  <div class="dsechd"><span class="sic"><span class="msym">insert_chart</span></span><span class="stt">OD Claim Statistics</span><svg class="info" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
-  <div class="odbox"><div class="odrow" tabindex="0" data-ct="od" data-l="Total Claims" data-v="400" data-p="100"><div class="top"><span>Total Claims</span><b>400</b></div><div class="odtrack"><div class="odfill" style="width:100%;background:#2168F6"></div></div></div><div class="odrow" tabindex="0" data-ct="od" data-l="Settled Claims" data-v="200" data-p="50"><div class="top"><span>Settled Claims</span><b>200</b></div><div class="odtrack"><div class="odfill" style="width:50%;background:#01A252"></div></div></div><div class="odrow" tabindex="0" data-ct="od" data-l="Pending Claims" data-v="150" data-p="37.5"><div class="top"><span>Pending Claims</span><b>150</b></div><div class="odtrack"><div class="odfill" style="width:37.5%;background:#E49F04"></div></div></div><div class="odrow" tabindex="0" data-ct="od" data-l="Rejected Claims" data-v="50" data-p="12.5"><div class="top"><span>Rejected Claims</span><b>50</b></div><div class="odtrack"><div class="odfill" style="width:12.5%;background:#E00903"></div></div></div></div>
+  <div class="dsechd"><span class="sic"><span class="msym">insert_chart</span></span><span class="stt">OD Claim Statistics</span><span class="msym info" aria-hidden="true">info</span></div>
+  <div class="odbox"><div class="odrow" tabindex="0" data-ct="od" data-l="Total Claims" data-v="400" data-p="100"><div class="top"><span>Total Claims</span><b>400</b></div><div class="odtrack"><div class="odfill" style="width:100%;background:linear-gradient(270deg,#2168F6 0%,#7AA4FA 105.3%)"></div></div></div><div class="odrow" tabindex="0" data-ct="od" data-l="Settled Claims" data-v="200" data-p="50"><div class="top"><span>Settled Claims</span><b>200</b></div><div class="odtrack"><div class="odfill" style="width:50%;background:linear-gradient(270deg,#01A252 0%,#67C797 105.3%)"></div></div></div><div class="odrow" tabindex="0" data-ct="od" data-l="Pending Claims" data-v="150" data-p="37.5"><div class="top"><span>Pending Claims</span><b>150</b></div><div class="odtrack"><div class="odfill" style="width:37.5%;background:linear-gradient(270deg,#E49F04 0%,#EFC568 105.3%)"></div></div></div><div class="odrow" tabindex="0" data-ct="od" data-l="Rejected Claims" data-v="50" data-p="12.5"><div class="top"><span>Rejected Claims</span><b>50</b></div><div class="odtrack"><div class="odfill" style="width:12.5%;background:linear-gradient(270deg,#E00903 0%,#EC6B68 105.3%)"></div></div></div></div>
 </div>
         </div>
         <div class="dsec" style="margin-top:20px">
@@ -3501,7 +3590,7 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
                 </div>
                 <div class="stepact">
                   <input type="file" id="nq-file" multiple hidden onchange="nqFile(this)">
-                  <button class="uploadbtn" id="nq-cta" onclick="nqUpload(event)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg>Upload vehicle details</button>
+                  <button class="btn-ol" id="nq-cta" onclick="nqUpload(event)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg>Upload vehicle details</button>
                   <button class="samplebtn" id="nq-sample"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>Download sample</button>
                 </div>
                 <div class="nq-files" id="nq-files" aria-live="polite"></div>
@@ -3596,7 +3685,7 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
           </div>
           <div class="premfoot">
             <div class="stats">
-              <div class="stat"><div class="k">Estimated Annual Premium<span class="info-tip"><button type="button" class="info-tip-btn" aria-label="About this estimate" aria-expanded="false" aria-describedby="tip-plan-prem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button><span class="info-tip-bubble" role="tooltip" id="tip-plan-prem">This is a tentative estimate. The final premium may change after commission is finalised.</span></span></div><div class="v pricev"><span class="mono" id="plan-prem">₹28,47,500</span><s class="was mono" id="plan-gross" title="Premium before discount">₹29,89,875</s><span class="save-chip" id="plan-save-chip"><span class="msym">sell</span>Saved <span class="mono" id="plan-sav">₹1,42,375</span></span></div></div>
+              <div class="stat"><div class="k">Estimated Annual Premium<span class="info-tip"><button type="button" class="info-tip-btn" aria-label="About this estimate" aria-expanded="false" aria-describedby="tip-plan-prem"><span class="msym" aria-hidden="true">info</span></button><span class="info-tip-bubble" role="tooltip" id="tip-plan-prem">This is a tentative estimate. The final premium may change after commission is finalised.</span></span></div><div class="v pricev"><span class="mono" id="plan-prem">₹28,47,500</span><s class="was mono" id="plan-gross" title="Premium before discount">₹29,89,875</s><span class="save-chip" id="plan-save-chip"><span class="msym">sell</span>Saved <span class="mono" id="plan-sav">₹1,42,375</span></span></div></div>
             </div>
             <div style="display:flex;gap:12px">
               <button class="btn ghost" onclick="go('upload')">Save and exit</button>
@@ -3615,7 +3704,9 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
             <!-- v15: Quote List (redesigned from quote-list-filter-table.html, in the FMS design language) -->
             <div class="card pad">
               <div class="ql-top">
-                <div class="steprow"><div class="stepic"><span class="msym">receipt_long</span></div><div><div class="aotitle">Quote List</div><div class="sub" style="margin-top:4px">View and modify quotes for all fleet vehicles, and update details as needed to book your policy.</div></div></div>              </div>
+                <div class="steprow"><div class="stepic"><span class="msym">receipt_long</span></div><div><div class="aotitle">Quote List</div><div class="sub" style="margin-top:4px">View and modify quotes for all fleet vehicles, and update details as needed to book your policy.</div></div></div>
+                <div class="ql-cta"><button class="btn ghost" type="button" onclick="qlAdd()">Add Vehicles</button><button class="btn primary" type="button" onclick="qlDownload()"><span id="ql-dltxt">Download Quote Summary</span></button></div>
+              </div>
               <div class="qsum ql-sum">
                 <div class="qf"><div class="k">Business Name</div><div class="v name" title="Bhavani Enterprises Pvt. Ltd.">Bhavani Enterprises Pvt. Ltd.</div></div>
                 <div class="qf"><div class="k">Fleet ID</div><div class="v" id="q-evid">FMS_1111</div></div>
@@ -3639,10 +3730,6 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
               <div class="qpager" id="ql-pager"></div>
             </div>
 
-          </div>
-          <div class="flowfoot" id="ql-foot">
-            <button class="btn ghost" type="button" onclick="qlAdd()">Add Vehicles</button>
-            <button class="btn primary" type="button" onclick="qlDownload()"><span id="ql-dltxt">Download Quote Summary</span></button>
           </div>
         </div>
       </section>
@@ -4502,7 +4589,7 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
           </div></div></div>
           <div class="rmcard"><div class="rmcard-bd"><div class="rm-head" style="margin-bottom:4px"><div class="ch-l" style="display:flex;align-items:center;gap:14px"><span class="sec-ic"><span class="msym">payments</span></span><div class="ch-tx"><h2 id="rm-comm-h" style="margin:0;font-size:18px">Enter Commission Values for Vehicle Segments</h2><p id="rm-comm-p" style="margin:4px 0 0;font-size:12px;color:#616161">Please enter commission values for each vehicle segment, with pre-filled discounts already provided in the table.</p></div></div></div><div class="rm-err" id="rm-err" hidden><span><span class="msym" style="font-size:18px;vertical-align:-3px">warning</span> Discount exceeds limit. Reduce commission to proceed.</span><span class="x" onclick="document.getElementById('rm-err').hidden=true"><span class="msym">close</span></span></div><div class="et-wrap"><table class="et rmct"><colgroup><col style="width:6%"><col style="width:26%"><col style="width:12%"><col style="width:13%"><col style="width:11%"><col style="width:16%"><col style="width:16%"></colgroup><thead><tr><th>S.No.</th><th>Segment</th><th>Number of vehicle</th><th>Status</th><th>Discount (%)</th><th>Commission (%)</th><th>Commission (&#8377;)</th></tr></thead><tbody><tr><td>1</td><td>SCV&lt;=2.5T- private</td><td>50</td><td><span class="opill green">Approved</span></td><td>15</td><td><input class="rm-comm" type="number" data-disc="15" oninput="rmValidate()" placeholder="Enter %" aria-label="Commission (%)"></td><td class="rm-amt empty">&mdash;</td></tr><tr><td>2</td><td>GCV&gt;20&lt;=40T truck-Private</td><td>60</td><td><span class="opill green">Approved</span></td><td>15</td><td><input class="rm-comm" type="number" data-disc="15" oninput="rmValidate()" placeholder="Enter %" aria-label="Commission (%)"></td><td class="rm-amt empty">&mdash;</td></tr><tr><td>3</td><td>PCV CC&gt;18 &amp; &lt;36_School Bus- Private</td><td>40</td><td><span class="opill green">Approved</span></td><td>15</td><td><input class="rm-comm" type="number" data-disc="15" oninput="rmValidate()" placeholder="Enter %" aria-label="Commission (%)"></td><td class="rm-amt empty">&mdash;</td></tr><tr><td>4</td><td>SCV&lt;=2.5T- private</td><td>30</td><td><span class="opill green">Approved</span></td><td>15</td><td><input class="rm-comm" type="number" data-disc="15" oninput="rmValidate()" placeholder="Enter %" aria-label="Commission (%)"></td><td class="rm-amt empty">&mdash;</td></tr><tr><td>5</td><td>GCV&gt;20&lt;=40T truck-Private</td><td>20</td><td><span class="opill red">Rejected</span></td><td>15</td><td><input class="rm-comm" data-rej="1" disabled placeholder="&mdash;" aria-label="Commission not applicable (rejected segment)"></td><td class="rm-amt empty">&mdash;</td></tr></tbody><tfoot id="rm-tfoot"><tr class="rm-tot"><td></td><td>Total <span class="mut">&middot; approved vehicles</span></td><td id="rm-t-veh">0</td><td></td><td class="mut" id="rm-t-disc">avg. 0%</td><td class="live empty" id="rm-t-pct">&mdash;</td><td class="live empty" id="rm-t-amt">&mdash;</td></tr></tfoot></table></div></div></div>
         </div>
-        <div class="rmfoot"><div class="stats"><div class="stat"><div class="k">Final Annual Premium<span class="info-tip"><button type="button" class="info-tip-btn" aria-label="How this is calculated" aria-expanded="false" aria-describedby="tip-rm-prem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button><span class="info-tip-bubble" role="tooltip" id="tip-rm-prem">Premium for the approved vehicles after the fleet discount. Rejected segments are not included.</span></span></div><div class="v pricev"><span class="mono" id="rm-prem">&#8377;0</span><s class="was mono" id="rm-gross" title="Premium before discount">&#8377;0</s><span class="save-chip" id="rm-save-chip"><span class="msym">sell</span>Saved <span class="mono" id="rm-sav">&#8377;0</span></span></div></div></div><div class="rm-btns"><button class="rm-close" onclick="go(rmBackTarget())">Close</button><button class="rm-submit" id="rm-foot-submit" disabled onclick="rmSubmit()">Submit</button></div></div>
+        <div class="rmfoot"><div class="stats"><div class="stat"><div class="k">Final Annual Premium<span class="info-tip"><button type="button" class="info-tip-btn" aria-label="How this is calculated" aria-expanded="false" aria-describedby="tip-rm-prem"><span class="msym" aria-hidden="true">info</span></button><span class="info-tip-bubble" role="tooltip" id="tip-rm-prem">Premium for the approved vehicles after the fleet discount. Rejected segments are not included.</span></span></div><div class="v pricev"><span class="mono" id="rm-prem">&#8377;0</span><s class="was mono" id="rm-gross" title="Premium before discount">&#8377;0</s><span class="save-chip" id="rm-save-chip"><span class="msym">sell</span>Saved <span class="mono" id="rm-sav">&#8377;0</span></span></div></div></div><div class="rm-btns"><button class="rm-close" onclick="go(rmBackTarget())">Close</button><button class="rm-submit" id="rm-foot-submit" disabled onclick="rmSubmit()">Submit</button></div></div>
       </section>
     </main>
   </div>
@@ -4856,7 +4943,7 @@ function ctShow(x,y,l,v,s){
 }
 function ctHide(){var t=document.getElementById('ctip');if(t){t.classList.remove('on');t.setAttribute('aria-hidden','true');}}
 function ctFunnel(b){var r=b.getBoundingClientRect(),ly=b.dataset.ser==='ly';ctShow(r.left+r.width/2,r.top,'Vehicle Quantity',(+b.dataset.v).toLocaleString('en-IN'),ctRange(ly));}
-function ctDonut(seg,dn){var d=CT_DONUT[seg],r=dn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,ring=(r.width/2+60)/2;
+function ctDonut(seg,dn){var d=CT_DONUT[seg],r=dn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,ring=(r.width/2+66.6)/2;
   /* anchor at the segment's point nearest the top of the ring, so the card floats above the donut and the centre total stays readable */
   var start=0;for(var i=0;i<seg;i++)start+=CT_DONUT[i].v/CT_DONUT_TOTAL;var span=d.v/CT_DONUT_TOTAL,end=start+span,inset=Math.min(span/2,30/360);
   var at=start===0?start+inset:(end>=0.9999?end-inset:start+span/2),ang=at*2*Math.PI;
@@ -4871,7 +4958,7 @@ function ctFrom(e){
     if(el.dataset.seg!=null)return ctDonut(+el.dataset.seg,dn);
     if(e.clientX==null)return ctDonut(0,dn);
     var r=dn.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy);
-    if(d<60||d>r.width/2){ctHide();return;}
+    if(d<66.6||d>r.width/2){ctHide();return;}
     var a=(Math.atan2(dx,-dy)/(2*Math.PI)+1)%1,acc=0;for(var i=0;i<CT_DONUT.length;i++){acc+=CT_DONUT[i].v/CT_DONUT_TOTAL;if(a<=acc)return ctDonut(i,dn);}}
 }
 document.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')ctFrom(e);},{passive:true});
@@ -4907,7 +4994,7 @@ function fmRender(){
   html+=opts.map(function(o){var on=sel.indexOf(o[0])>-1;
     return '<label class="flt-opt'+(on?' on':'')+'"><input type="checkbox" '+(on?'checked':'')+' data-v="'+fmEsc(o[0])+'" onchange="fmToggle(this)"><span class="t">'+fmEsc(o[0])+'</span></label>';}).join('');
   var box=document.getElementById('flt-opts');box.innerHTML=html;box.setAttribute('aria-label',c.label+' options');
-  var a=document.getElementById('flt-all');if(a)a.indeterminate=some;
+  /* All checkbox has two states only: checked (every option selected) or empty - no partial dash */
 }
 function fmCat(i){FM.cat=i;fmRender();var t=document.querySelector('#flt-nav .flt-tab.on');if(t)t.focus();document.getElementById('flt-opts').scrollTop=0;}
 function fmToggle(el){var k=FM.cfg.cats[FM.cat].key,s=fmSel(k),v=el.getAttribute('data-v').replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&amp;/g,'&'),i=s.indexOf(v);
@@ -6700,7 +6787,7 @@ function buildZdCard() {
 
 const zdInfoIconHTML = `
   <span class="zd-info-wrap">
-    <svg class="zd-info-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <span class="msym zd-info-icon" aria-hidden="true">info</span>
     <span class="zd-info-tooltip">A higher ZD declaration increases this fleet's chances of qualifying for real-time approval.</span>
   </span>`;
 
@@ -7968,6 +8055,65 @@ function relPick(v){if(!relCur)return;relCur.querySelector('.val').textContent=v
   document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if($("ql-book").classList.contains("on")){qlBookClose();return}if(!$("ql-menu").hidden){var b=document.querySelector('.ql-kb[aria-expanded="true"]');closeMenu();if(b)b.focus();}});
   window.addEventListener("scroll",closeMenu,true);window.addEventListener("resize",closeMenu);
   render();
+})();
+</script>
+
+<script>
+/* CTA icons: every primary / secondary CTA gets exactly one trailing Material Symbols icon chosen from its label (same label -> same icon, everywhere).
+   Runs once now and again whenever the app builds CTAs later (pop-ups, re-rendered footers). */
+(function(){
+  var SEL='.btn.primary,.btn.ghost,.btn.ud-ol,.uploadbtn,.btn-sub,.rm-submit,.btn-accept-rec,.btn-reject-rec,.bookbtn,.btn-update,.btn-close,.rm-close,.btn-ol,.ao-cta-edit,.ao-cta-cancel,.ao-cta-update,.viewbtn,.ud-guide,.samplebtn,#landing .role .go';
+  var MAP=[ /* [regex on the lower-case label, icon] - first match wins */
+    [/^enter workspace/,'arrow_forward'],
+    [/^upload vehicle/,'upload'],
+    [/^fetch vehicle/,'cloud_download'],
+    [/^download/,'download'],
+    [/^save/,'save'],
+    [/^get quote/,'currency_rupee'],
+    [/^discard/,'delete_sweep'],
+    [/proceed/,'arrow_forward'],
+    [/^book /,'event_available'],
+    [/^add /,'add'],
+    [/^go to dashboard/,'dashboard'],
+    [/^evaluate another/,'add_circle'],
+    [/^view other cases/,'list_alt'],
+    [/^view/,'visibility'],
+    [/^back to editing/,'edit'],
+    [/^back to quotes/,'list_alt'],
+    [/^back to workspace/,'apps'],
+    [/^submit for verification/,'fact_check'],
+    [/^submit/,'send'],
+    [/^done/,'check'],
+    [/^clear filter/,'filter_alt_off'],
+    [/^clear date/,'event_busy'],
+    [/^(apply|accept|update|confirm|approve|ok)/,'check'],
+    [/^(cancel|close|reject)/,'close'],
+    [/^(edit|modify)/,'edit'],
+    [/guideline/,'lightbulb'],
+    [/^review recommendations/,'wand_stars'],
+    [/^continue/,'arrow_forward']
+  ];
+  function labelOf(b){
+    var c=b.cloneNode(true);
+    c.querySelectorAll('svg,.msym,.ms,.cta-ic').forEach(function(x){x.remove();});
+    return c.textContent.replace(/\s+/g,' ').trim();
+  }
+  function iconFor(l){
+    l=l.toLowerCase();
+    for(var i=0;i<MAP.length;i++)if(MAP[i][0].test(l))return MAP[i][1];
+    return 'arrow_forward';
+  }
+  function run(){
+    document.querySelectorAll(SEL).forEach(function(b){
+      var l=labelOf(b);if(!l)return;                         /* icon-only buttons are left alone */
+      var ic=iconFor(l),cur=b.querySelector(':scope > .cta-ic');
+      if(cur){if(cur.textContent===ic&&b.lastElementChild===cur)return;cur.remove();}
+      var s=document.createElement('span');s.className='msym cta-ic';s.setAttribute('aria-hidden','true');s.textContent=ic;b.appendChild(s);
+    });
+  }
+  var q=false;function later(){if(q)return;q=true;requestAnimationFrame(function(){q=false;run();});}
+  run();
+  new MutationObserver(later).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 </script>
 </body>
