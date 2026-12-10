@@ -2358,10 +2358,10 @@ b,strong{font-weight:600}
    every block is a page-level .dsec card on the grey surface (white, 20px radius, 20px padding, no outline, --shadow via CARD TREATMENT).
    Success colour = platform green (#01A252 / #DFFFE6 / --green-bg #F2FFF5). Nested panels = #FAFAFA fill, no outline, no shadow.
    ===================================================================================================================== */
-#fleet-success.screen.on{display:flex!important;flex-direction:column;min-height:calc(100vh - 82px);min-height:calc(100dvh - 82px)}
+#fleet-success.screen.on,#policy-booked.screen.on{display:flex!important;flex-direction:column;min-height:calc(100vh - 82px);min-height:calc(100dvh - 82px)}
 .fs-page{display:flex;flex-direction:column;gap:20px;padding-bottom:20px}
-#fleet-success .dsec{margin:0}
-#fleet-success .dsechd{margin-bottom:12px}
+#fleet-success .dsec,#policy-booked .dsec{margin:0}
+#fleet-success .dsechd,#policy-booked .dsechd{margin-bottom:12px}
 .fs-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:20px;background:var(--green-bg)!important}
 .fs-hero-tx{position:relative;z-index:2;flex:1;min-width:0}
 .fs-confetti{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
@@ -2399,8 +2399,8 @@ b,strong{font-weight:600}
 .fs-step .t{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px;font-weight:600;line-height:1.3;color:var(--ink2);min-height:26px}
 .fs-step:not(.done):not(.now) .t{color:var(--cell);font-weight:500}
 .fs-step .d{font-size:12px;line-height:1.5;color:var(--muted2);margin-top:2px}
-#fleet-success .flowfoot{position:sticky;bottom:0;z-index:20;margin-top:auto}
-#fleet-success .fs-page{flex:1}
+#fleet-success .flowfoot,#policy-booked .flowfoot{position:sticky;bottom:0;z-index:20;margin-top:auto}
+#fleet-success .fs-page,#policy-booked .fs-page{flex:1}
 .fs-step .d{font-size-adjust:none!important}
 /* "review" tone (sent to an Underwriter): same page, platform amber instead of green, no confetti */
 .fs-hero.review{background:#FFF3E3!important}
@@ -3253,6 +3253,72 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
 #landing .gl-card:not(.agent) .gl-ico.uw{height:96.9px}
 @media(max-width:800px){#landing .gl-grid{grid-template-columns:1fr}#landing .land-body h1.gl-h1{font-size:32px!important}#landing .gl-card.agent .gl-ico{width:120px;height:120px;right:20px}#landing .gl-sh{display:none}}
 @media(prefers-reduced-motion:reduce){#landing .gl-card,#landing .gl-card:hover,#landing .gl-ico,#landing .gl-card:hover .gl-ico{transition:none;transform:none}}
+
+/* gentle levitation on the landing icons (uses the independent `translate` property so the hover lift still works) */
+@keyframes glfloat{0%,100%{translate:0 0}50%{translate:0 -4.3px}}
+#landing .gl-ico{animation:glfloat 5.5s ease-in-out infinite;will-change:translate}
+#landing .gl-card:nth-child(2) .gl-ico{animation-duration:6.2s;animation-delay:-1.8s}
+#landing .gl-card:nth-child(3) .gl-ico{animation-duration:5.8s;animation-delay:-3.4s}
+@media(prefers-reduced-motion:reduce){#landing .gl-ico{animation:none}}
+
+/* ===== POLICY BOOKED (#policy-booked) — reuses the #fleet-success confirmation language ===== */
+#policy-booked .pb-pn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 6px 6px 14px;border-radius:100px;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(33,104,246,.08)}
+#policy-booked .pb-pl{font-size:12px;color:var(--muted2);font-weight:500}
+#policy-booked .pb-pn b{font-size:14px;font-weight:600;color:var(--ink2)}
+#policy-booked .pb-cp,#policy-booked .pb-dl{position:relative;width:28px;height:28px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--bhead,#EDF3FF);color:#2168F6;cursor:pointer;transition:background .15s,color .15s}
+#policy-booked .pb-dl{width:36px;height:36px}
+#policy-booked .pb-cp:hover,#policy-booked .pb-dl:hover{background:#2168F6;color:#fff}
+#policy-booked .pb-cp .msym{font-size:16px}
+#policy-booked .pb-dl .msym{font-size:20px}
+#policy-booked .pb-doc .l{display:flex;align-items:center;gap:12px;color:inherit}
+#policy-booked .pb-di{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--brand);flex:none}
+#policy-booked .pb-di .msym{font-size:20px}
+#policy-booked .pb-dt{display:flex;flex-direction:column;gap:2px}
+#policy-booked .pb-dt b{font-size:14px;font-weight:600;color:var(--ink2)}
+#policy-booked .pb-dt small{font-size:12px;color:var(--muted2)}
+#policy-booked .flowfoot{display:flex;justify-content:flex-end;gap:12px}
+
+#policy-booked .pb-act{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+#policy-booked .pb-act i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+#policy-booked .pb-docs{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+#policy-booked .pb-docs .fs-row:nth-child(2){border-top:0}
+@media(max-width:1000px){#policy-booked .pb-docs{grid-template-columns:1fr}#policy-booked .pb-docs .fs-row:nth-child(2){border-top:1px solid var(--line)}}
+
+/* ===== 12-column grid for every confirmation screen: left card = 8/12, right card = 4/12 ===== */
+.fs-cols{grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:20px}
+.fs-cols>:first-child{grid-column:span 8}
+.fs-cols>:last-child{grid-column:span 4}
+.fs-cols>:only-child{grid-column:1/-1}
+#policy-booked .pb-left{display:flex;flex-direction:column;gap:20px;min-width:0}
+@media(max-width:1000px){.fs-cols>*{grid-column:1/-1!important}}
+
+#policy-booked .pb-docs{grid-template-columns:1fr!important}
+#policy-booked .pb-docs .fs-row:nth-child(2){border-top:1px solid var(--line)!important}
+#policy-booked .pb-tot .l{color:var(--ink2);font-weight:600}
+#policy-booked .pb-tot .v{font-size:16px}
+
+#policy-booked .pb-two{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:start}
+#policy-booked .pb-sub{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2);padding-bottom:4px}
+#policy-booked .pb-two .fs-row{gap:12px}
+@media(max-width:1280px){#policy-booked .pb-two{grid-template-columns:1fr;row-gap:20px}}
+
+/* Policy summary: one continuous list (no side-by-side groups) */
+#policy-booked .pb-two{display:block!important}
+#policy-booked .pb-sub{display:none}
+#policy-booked .pb-two>div+div .fs-row:first-child{border-top:1px solid var(--line)}
+
+/* Policy summary: long values wrap, payment row */
+#policy-booked .pb-two .fs-row .v{text-align:right;min-width:0}
+#policy-booked .pb-two .fs-row .l{flex-shrink:0}
+#policy-booked .pb-two .fs-row .v.pb-pay{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
+
+/* Policy documents: download CTA in platform primary colour */
+#policy-booked .pb-dl{background:var(--brand);color:#fff}
+#policy-booked .pb-dl:hover{background:#C9470B;color:#fff}
+
+/* Policy documents: file icon tiles use the platform icon style (same as section header tiles) */
+#policy-booked .pb-di{background:var(--ic-surface)!important;color:#2168F6!important;border-radius:8px;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+#policy-booked .pb-di .msym{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 20!important;background:var(--ic-glyph)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
 </style>
 </head>
 <body>
@@ -3820,6 +3886,45 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
         <div class="premfoot pol-foot">
           <div class="stat"><div class="k">Total Premium</div><div class="v pricev"><span class="mono" id="pol-prem">₹12,450</span><s class="was mono" id="pol-gross" title="Premium before discount">₹13,072</s><span class="save-chip" id="pol-save-chip"><span class="msym">sell</span>Saved <span class="mono" id="pol-sav">₹622</span></span></div></div>
           <button class="btn primary" onclick="book()">Book Policy</button>
+        </div>
+      </section>
+
+      <!-- POLICY BOOKED — full-page confirmation (same language as #fleet-success) -->
+      <section class="screen" id="policy-booked">
+        <div class="fs-page">
+          <div class="dsec fs-hero" role="status" aria-live="polite">
+            <div class="fs-confetti" id="pb-confetti" aria-hidden="true"></div>
+            <div class="fs-tick" id="pb-tick" aria-hidden="true"></div>
+            <div class="fs-hero-tx">
+              <div class="dtitle">Policy Booked</div>
+              <div class="dsub">Congratulations! The policy has been issued successfully. A copy of the policy has been sent to the registered email.</div>
+            </div>
+          </div>
+          <div class="fs-cols pb-cols">
+            <div class="pb-left">
+              <div class="dsec">
+                <div class="dsechd"><span class="sic"><span class="msym">policy</span></span><span class="stt">Policy summary</span></div>
+                <div class="pb-two">
+                  <div><div class="pb-sub">Insured and vehicle</div><div class="fs-rows" id="pb-veh"></div></div>
+                  <div><div class="pb-sub">Policy</div><div class="fs-rows" id="pb-sum"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="pb-left">
+              <div class="dsec">
+                <div class="dsechd"><span class="sic"><span class="msym">folder_open</span></span><span class="stt">Policy documents</span></div>
+                <div class="fs-rows pb-docs" id="pb-docs"></div>
+              </div>
+              <div class="dsec">
+                <div class="dsechd"><span class="sic"><span class="msym">receipt_long</span></span><span class="stt">Premium breakup</span></div>
+                <div class="fs-rows" id="pb-brk"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flowfoot" id="pb-foot">
+          <button class="btn ghost" type="button" onclick="go('dashboard')">Close</button>
+          <button class="btn primary" type="button" onclick="go('quote')">Book Another Policy</button>
         </div>
       </section>
 
@@ -4784,7 +4889,7 @@ function qsearch(v){v=(v||'').trim().toLowerCase();renderQuotes(quotes.filter(q=
 function qtab(el){el.parentNode.querySelectorAll('.qtab').forEach(t=>t.classList.remove('on'));el.classList.add('on');}
 
 
-const brk=[['Basic OD','₹ 10,233'],['Legal Liability','₹ 5,453'],['Zero Dep','₹ 15,276'],['Consumables','₹ 8,266'],['IL Smart Assist','₹ 9,265'],['Smart Saver Plus','₹ 4,212']];
+const brk=[['Basic OD','₹ 10,233'],['Legal Liability','₹ 5,453'],['Zero Dep','₹ 15,276'],['Consumables','₹ 8,266'],['IL Smart Assist','₹ 9,265']];
 document.getElementById('brk').innerHTML=brk.map(b=>`<div class="brkrow"><span class="bl">${b[0]}</span><span class="bv">${b[1]}</span></div>`).join('')+`<div class="brkrow brktotal"><span class="bl">Total Premium</span><span class="bv">\u20B9 12,450</span></div>`;
 
 /* icon stepper */
@@ -4830,7 +4935,7 @@ function polPrice(){
   var rate=f.gross?f.sav/f.gross:0,gross=rate>0?Math.round(POL_NET/(1-rate)):POL_NET;
   priceWrite('pol',{net:POL_NET,gross:gross,sav:gross-POL_NET});
 }
-function go(id){if(window.ctHide)ctHide();if(id==='policy')polPrice();document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));const map={dashboard:'dashboard',upload:'upload',details:'upload',plan:'upload',quote:'evaluated',policy:'upload',recommend:'upload','fleet-success':'upload',evaluated:'evaluated','upload-docs':'evaluated',calendar:'calendar','uw-pending':'uw-pending','uw-approved':'uw-approved','uw-rejected':'uw-rejected','uw-detail':'uw-pending','rm-pending':'rm-pending','rm-approved':'rm-approved','rm-rejected':'rm-rejected','rm-detail':'rm-pending'};document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===map[id]));if(id==='uw-detail'){var uf=(typeof uwFrom!=='undefined'&&uwFrom)||'uw-pending';document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===uf));setTimeout(function(){try{syncH();}catch(e){}},40);}if(id==='rm-detail'){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===rmFrom));}window.scrollTo({top:0,behavior:'smooth'});}
+function go(id){if(window.ctHide)ctHide();if(id==='policy')polPrice();document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));const map={dashboard:'dashboard',upload:'upload',details:'upload',plan:'upload',quote:'evaluated',policy:'upload',recommend:'upload','fleet-success':'upload','policy-booked':'upload',evaluated:'evaluated','upload-docs':'evaluated',calendar:'calendar','uw-pending':'uw-pending','uw-approved':'uw-approved','uw-rejected':'uw-rejected','uw-detail':'uw-pending','rm-pending':'rm-pending','rm-approved':'rm-approved','rm-rejected':'rm-rejected','rm-detail':'rm-pending'};document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===map[id]));if(id==='uw-detail'){var uf=(typeof uwFrom!=='undefined'&&uwFrom)||'uw-pending';document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===uf));setTimeout(function(){try{syncH();}catch(e){}},40);}if(id==='rm-detail'){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===rmFrom));}window.scrollTo({top:0,behavior:'smooth'});}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){go(t.dataset.go);}});
 function pick(el){el.parentNode.querySelectorAll('.choice').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
 function pick2(el){el.parentNode.querySelectorAll('.evalbtn').forEach(c=>c.classList.remove('on'));el.classList.add('on');nqGate();}
@@ -4909,7 +5014,78 @@ function tabSwitch(el){el.parentNode.querySelectorAll('.tab').forEach(t=>t.class
 function lvlOf(v){return v<34?['Low','#01A252','\u2193']:v<67?['Moderate','#E49F04','\u2193']:['High','#F5503F','\u2191'];}
 function disc(i,v){v=parseInt(v);document.getElementById('pct'+i).textContent=v;var el=document.querySelectorAll('.scard input.sl')[i];if(el)el.style.setProperty('--p',v+'%');var L=lvlOf(v),d=document.getElementById('cd'+i),l=document.getElementById('cl'+i),a=document.getElementById('ca'+i);if(d)d.style.background=L[1];if(l){l.textContent=L[0];l.style.color=L[1];}if(a){a.textContent=L[2];a.style.color=L[1];}}
 function idv(v){v=parseInt(v);document.getElementById('idvval').textContent=Number(v).toLocaleString('en-IN');var el=document.querySelector('.idvbox .sl');if(el)el.style.setProperty('--p',((v-1000000)/2000)+'%');}
-function book(){document.getElementById('pol-body').innerHTML=`<div class="success"><div class="big"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div><h2 class="sc" style="margin:0 0 4px">Policy Booked</h2><p class="sc">Policy for <b class="mono">KA05MJ4821</b> issued · Fleet <b class="mono">FMS_1111</b> · Premium <b class="mono">₹52,705</b></p><div style="display:flex;gap:12px;justify-content:center;margin-top:16px"><button class="btn ghost" data-go="quote">Back to Quotes</button><button class="btn primary" data-go="dashboard">Go to Dashboard</button></div></div>`;}
+function pbEsc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function pbData(){
+  var F={},Q={},g=function(id,d){var e=document.getElementById(id);return (e&&e.textContent.trim())||d;};
+  document.querySelectorAll('#policy .ff').forEach(function(f){var l=f.querySelector('label'),t=f.querySelector('.tx');if(l&&t)F[l.textContent.trim()]=t.textContent.trim();});
+  document.querySelectorAll('#policy .qsum .qf').forEach(function(f){var k=f.querySelector('.k'),v=f.querySelector('.v');if(k&&v)Q[k.textContent.trim()]=v.textContent.trim();});
+  var sv=(g('pol-save-chip','').match(/₹[\d,]+/)||[''])[0];
+  var d=new Date(),pad=function(n){return ('0'+n).slice(-2);};
+  return {no:'3003/402518391/00/B00',type:'Commercial Vehicle Package Policy',txn:Q['Transaction']||'Rollover',
+    start:F['Policy Start Date']||'',end:F['Policy End Date']||'',issued:pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear(),
+    prem:g('pol-prem','₹12,450'),gross:g('pol-gross',''),saved:sv,idv:'₹'+g('idvval','11,00,000'),
+    biz:Q['Business Name']||'Bhavani Enterprises Pvt. Ltd.',reg:Q['Reg Number']||'KA05MJ4821',fleet:Q['Fleet ID']||'FMS_1111',quote:Q['Quote ID']||'IL691147',
+    make:F['Manufacturer']||'',model:F['Model']||'',fuel:F['Fuel Type']||'',chassis:F['Chassis Number']||'',engine:F['Engine Number']||'',body:F['Body Type']||'',ncb:F['NCB on Previous Policy']||'—',insurer:'ICICI Lombard',
+    addons:[].slice.call(document.querySelectorAll('#brk .brkrow:not(.brktotal) .bl')).map(function(e){return e.textContent.trim();}).filter(function(n){return !/^(basic od|legal liability|third party|own damage)/i.test(n);}),
+    payMode:'UPI',txnNo:'TXN'+String(Date.now()).slice(-12)};
+}
+function pbRows(a){return a.map(function(r){return '<div class="fs-row"><span class="l">'+pbEsc(r[0])+'</span><span class="v'+(r[2]?' '+r[2]:'')+'">'+(r[3]?r[1]:pbEsc(r[1]))+'</span></div>';}).join('');}
+function book(){
+  var D=window._pbD=pbData();
+  var price=(D.saved?'<span class="fs-chip">Saved <span class="mono">'+pbEsc(D.saved)+'</span></span>':'')+'<span class="mono">'+pbEsc(D.prem)+'</span>';
+  document.getElementById('pb-veh').innerHTML=pbRows([
+    ['Insured name',D.biz],['Vehicle',(D.make+' '+D.model).trim()||'—'],['Registration number',D.reg,'mono']]);
+  document.getElementById('pb-sum').innerHTML=pbRows([
+    ['Insurer',D.insurer],['Policy number',D.no,'mono'],['Policy type',D.type],['Policy period',(D.start&&D.end)?D.start+' to '+D.end:'—','mono'],
+    ['Insured declared value (IDV)',D.idv,'mono'],['No-claim bonus',D.ncb,'mono'],
+    ['Add-ons / covers selected',D.addons.length?D.addons.join(', '):'None'],
+    ['Payment mode',D.payMode],
+    ['Transaction number',D.txnNo,'mono']]);
+  var br=[].slice.call(document.querySelectorAll('#brk .brkrow')).map(function(r){var tot=r.classList.contains('brktotal'),pre=(tot&&D.saved)?'<div class="fs-row"><span class="l">Discount</span><span class="v mono">&minus; '+pbEsc(D.saved.replace('\u20B9','\u20B9 '))+'</span></div>':'';return pre+'<div class="fs-row'+(tot?' pb-tot':'')+'"><span class="l">'+pbEsc(tot?'Total premium paid':r.querySelector('.bl').textContent)+'</span><span class="v mono">'+pbEsc(r.querySelector('.bv').textContent)+'</span></div>';}).join('');
+  document.getElementById('pb-brk').innerHTML=br;
+  var docs=[['schedule','Policy copy','PDF · 1 page'],['receipt','Premium receipt','PDF · 1 page']];
+  document.getElementById('pb-docs').innerHTML=docs.map(function(x){
+    return '<div class="fs-row pb-doc"><span class="l"><span class="pb-dt"><b>'+x[1]+'</b><small>'+x[2]+'</small></span></span>'
+      +'<button class="pb-dl" type="button" onclick="pbDownload(\''+x[0]+'\')" aria-label="Download '+x[1]+'" data-tip="Download"><span class="msym">download</span></button></div>';}).join('');
+  document.getElementById('pb-tick').innerHTML='<svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+    +'<defs><clipPath id="pb-clip"><circle cx="36" cy="36" r="27"/></clipPath></defs>'
+    +'<circle class="fs-glow" cx="36" cy="36" r="30"/><circle class="fs-ripple" cx="36" cy="36" r="28"/><circle class="fs-track" cx="36" cy="36" r="28"/>'
+    +'<circle class="fs-arc" cx="36" cy="36" r="28"/><circle class="fs-disc" cx="36" cy="36" r="27"/>'
+    +'<g clip-path="url(#pb-clip)"><rect class="fs-sheen" x="-14" y="-6" width="9" height="84"/></g><path class="fs-check" d="M24 37.5l8 8 16-17"/>'
+    +'<path class="fs-spark s1" d="M62 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path class="fs-spark s2" d="M7 52l1.4 3.6 3.6 1.4-3.6 1.4L7 62l-1.4-3.6L2 57l3.6-1.4z"/>'
+    +'<path class="fs-spark s3" d="M66 50l1 2.6 2.6 1-2.6 1L66 57l-1-2.4-2.6-1 2.6-1z"/><path class="fs-spark s4" d="M27 18l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg>';
+  go('policy-booked');
+  if(window.qlBookDone){try{qlBookDone();}catch(e){}}
+  var hero=document.querySelector('#policy-booked .fs-hero');
+  if(hero){hero.classList.remove('fs-play');void hero.offsetWidth;hero.classList.add('fs-play');}
+  var box=document.getElementById('pb-confetti');if(box)box.innerHTML='';
+  setTimeout(function(){fsConfetti('pb-confetti','pb-tick');},780);
+}
+function pbCopy(){var D=window._pbD||{};try{navigator.clipboard.writeText(D.no||'');}catch(e){}if(window.fmsToast)fmsToast('Policy number copied.','success');}
+/* minimal text PDF (no library): A4, Helvetica, one page */
+function pbPdf(title,lines){
+  function e(t){return String(t).replace(/₹/g,'Rs. ').replace(/[–—]/g,'-').replace(/[^\x20-\x7E]/g,'').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');}
+  var c='BT /F2 18 Tf 50 790 Td ('+e(title)+') Tj ET\n0.89 0.33 0.06 rg 50 776 90 3 re f\n0 g BT /F1 10.5 Tf 50 750 Td 17 TL\n';
+  lines.forEach(function(l){if(l==='')c+='T*\n';else if(l.charAt(0)==='#')c+='/F2 11 Tf ('+e(l.slice(1))+') Tj T*\n/F1 10.5 Tf\n';else c+='('+e(l)+') Tj T*\n';});
+  c+='ET';
+  var o=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>','<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 4 0 R/F2 5 0 R>>>>/Contents 6 0 R>>',
+    '<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold>>','<</Length '+c.length+'>>\nstream\n'+c+'\nendstream'];
+  var pdf='%PDF-1.4\n',off=[];o.forEach(function(b,i){off.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+b+'\nendobj\n';});
+  var x=pdf.length;pdf+='xref\n0 '+(o.length+1)+'\n0000000000 65535 f \n';
+  off.forEach(function(q){pdf+=('0000000000'+q).slice(-10)+' 00000 n \n';});
+  pdf+='trailer\n<</Size '+(o.length+1)+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF';
+  return new Blob([pdf],{type:'application/pdf'});
+}
+function pbDownload(kind){
+  var D=window._pbD||pbData(),T={schedule:'Policy Copy',receipt:'Premium Receipt'}[kind]||'Policy Copy',L;
+  var head=['#Policy details','Insurer: '+D.insurer,'Policy number: '+D.no,'Policy type: '+D.type,'Policy period: '+D.start+' to '+D.end,'Insured declared value: '+D.idv,'No-claim bonus: '+D.ncb,'Add-ons / covers: '+(D.addons.join(', ')||'None'),''];
+  var ins=['#Insured and vehicle','Insured: '+D.biz,'Registration number: '+D.reg,'Vehicle: '+(D.make+' '+D.model).trim(),''];
+  if(kind==='receipt')L=['#Premium receipt','Policy number: '+D.no,'Received from: '+D.biz,'Premium before discount: '+D.gross,'Discount: '+D.saved,'Total premium paid: '+D.prem,'Payment mode: '+D.payMode,'Transaction number: '+D.txnNo,'Date: '+D.issued,'','This is a computer generated receipt.'];
+  else if(kind==='wording')L=['#Policy wordings (summary)','Policy number: '+D.no,'','This document is a prototype placeholder for the full policy wordings.','Refer to the issued policy schedule for coverage, limits and exclusions.'];
+  else L=head.concat(ins,['#Premium','Premium before discount: '+D.gross,'Discount: '+D.saved,'Total premium paid: '+D.prem,'Payment mode: '+D.payMode,'Transaction number: '+D.txnNo,'','This is a computer generated prototype document.']);
+  /* prototype: no file is generated or saved */
+  if(window.fmsToast)fmsToast('Downloading '+T.toLowerCase()+' (demo).','info');
+}
 
 const calRows=[
  ['KA05MJ4821','Apex Shield Insurance','08/03/2025','Expires in 15 days','amber','₹62,300'],
@@ -7496,13 +7672,13 @@ function approveFleet() {
 }
 /* soft confetti, top to bottom, clipped inside the top card; runs once per arrival, then cleans up */
 var fsConfT = null;
-function fsConfetti() {
-  var box = document.getElementById('fs-confetti'); if (!box) return;
+function fsConfetti(boxId, tickId) {
+  var box = document.getElementById(boxId || 'fs-confetti'); if (!box) return;
   box.innerHTML = ''; clearTimeout(fsConfT);
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   /* v31: a subtle burst from behind the badge — ~24 small pieces (dots, short strips, tiny stars) fan out 40–130px,
      drift down a little and fade within ~1.6s. Nothing falls across the whole card. */
-  var hero = box.parentNode, hb = hero.getBoundingClientRect(), tk = document.getElementById('fs-tick');
+  var hero = box.parentNode, hb = hero.getBoundingClientRect(), tk = document.getElementById(tickId || 'fs-tick');
   var tb = tk ? tk.getBoundingClientRect() : hb, cx = tb.left - hb.left + tb.width / 2, cy = tb.top - hb.top + tb.height / 2;
   var cols = ['#01A252', '#7FD3A6', '#E3530F', '#FFB693', '#75A5FF', '#FFD6C2'];
   var n = 24;
@@ -8040,6 +8216,8 @@ function relPick(v){if(!relCur)return;relCur.querySelector('.val').textContent=v
   var bookTrig=null;
   function openBook(id,btn){
     var v=BYID[id],P=project(v,TODAY);if(P.action.state!=="enabled")return;
+    /* no confirmation pop-up: go straight to the booking page; the quote is marked booked once the policy is booked */
+    S.pendingBook=id;go("policy");window.scrollTo(0,0);return;
     S.modal=id;bookTrig=btn;
     var row=function(l,r){return '<div class="appr-row"><span class="l">'+l+'</span><span class="r">'+r+'</span></div>'},h,ttl;
     if(P.action.flow==="initial"){ttl="Book Policy";$("ql-bp").textContent="This is the first policy booked for this vehicle.";
@@ -8051,6 +8229,12 @@ function relPick(v){if(!relCur)return;relCur.querySelector('.val').textContent=v
     $("ql-book").classList.add("on");document.body.style.overflow="hidden";setTimeout(function(){$("ql-bok").focus()},30);
   }
   window.qlBookClose=function(){var m=$("ql-book");if(!m.classList.contains("on"))return;m.classList.remove("on");document.body.style.overflow="";S.modal=null;if(bookTrig&&document.body.contains(bookTrig))bookTrig.focus();bookTrig=null;};
+  window.qlBookDone=function(){
+    var id=S.pendingBook;if(!id)return;S.pendingBook=null;
+    var P=project(BYID[id],TODAY),initial=P.action.flow==="initial";
+    var r=dispatch((initial?"INITIAL_BOOKING_":"RENEWAL_BOOKING_")+"SUCCEEDED",id,TODAY);
+    if(r&&r.ok)render();
+  };
   window.qlBookConfirm=function(){
     var id=S.modal;if(!id)return;var P=project(BYID[id],TODAY),initial=P.action.flow==="initial";
     window.qlBookClose();
@@ -8102,7 +8286,7 @@ function relPick(v){if(!relCur)return;relCur.querySelector('.val').textContent=v
     [/^get quote/,'receipt_long'],
     [/^discard/,'alt_route'],
     [/proceed/,'arrow_forward'],
-    [/^book /,'event_available'],
+    [/^book /,'arrow_forward'],
     [/^add /,'add'],
     [/^go to dashboard/,'space_dashboard'],
     [/^evaluate another/,'note_add'],
