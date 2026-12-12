@@ -3319,6 +3319,15 @@ body:not(.cta-away) :is(.flowfoot,.premfoot,.rec-foot,.pol-foot,.sfoot,.rmfoot){
 /* Policy documents: file icon tiles use the platform icon style (same as section header tiles) */
 #policy-booked .pb-di{background:var(--ic-surface)!important;color:#2168F6!important;border-radius:8px;box-shadow:0 1px 1px rgba(0,0,0,.05)}
 #policy-booked .pb-di .msym{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 20!important;background:var(--ic-glyph)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+
+/* Pop-ups: very soft blue gradient across the top (header area), fading to white */
+.rc-dialog{
+  background:
+    radial-gradient(120% 90px at 18% 0,rgba(117,165,255,.053) 0,rgba(117,165,255,0) 100%),
+    radial-gradient(110% 100px at 86% 0,rgba(104,150,235,.045) 0,rgba(104,150,235,0) 100%),
+    linear-gradient(180deg,rgba(150,190,250,.06) 0,rgba(202,227,249,.041) 55px,rgba(237,243,255,.019) 120px,rgba(255,255,255,0) 185px),
+    #fff !important;
+}
 </style>
 </head>
 <body>
